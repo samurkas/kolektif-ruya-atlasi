@@ -1,0 +1,1821 @@
+{
+  "version": "1.0.0",
+  "dream_count": 29937,
+  "cases": [
+    {
+      "case_id": 0,
+      "text_tr": "Rüyamda çok yüksek bir binanın çatısından aşağı düştüm ve tam yere çarpacakken uyandım.",
+      "token_ids": [
+        0,
+        1233,
+        552,
+        149,
+        182,
+        850,
+        121,
+        2601,
+        2903,
+        2860,
+        554,
+        1164,
+        21,
+        119,
+        1124,
+        476,
+        1881,
+        1796,
+        457,
+        527,
+        561,
+        236,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.506005,
+        -0.073975,
+        -0.200208,
+        -0.089051,
+        -0.030342,
+        -0.129825,
+        -0.060727,
+        -0.149513,
+        0.086818,
+        0.064438,
+        -0.095456,
+        0.022965,
+        0.034185,
+        0.001768,
+        -0.164797,
+        0.116538
+      ],
+      "coords_3d": [
+        -1.6209,
+        67.8746,
+        38.8387
+      ],
+      "emotions": [
+        0.53837,
+        0.19629,
+        0.00972,
+        0.08399,
+        0.02901
+      ],
+      "predicted_topic_id": 13,
+      "top5": [
+        {
+          "dream_id": 28169,
+          "raw_cosine": 0.807964,
+          "match_percent": 87.43,
+          "persona_sentence_tr": "1947–1950'de yaşamış 20'li yaşlarında bir üniversite öğrencisi erkeğin"
+        },
+        {
+          "dream_id": 29769,
+          "raw_cosine": 0.79768,
+          "match_percent": 84.24,
+          "persona_sentence_tr": "1947–1950'de yaşamış 20'li yaşlarında bir üniversite öğrencisi kadının"
+        },
+        {
+          "dream_id": 23062,
+          "raw_cosine": 0.788876,
+          "match_percent": 81.51,
+          "persona_sentence_tr": "1970'te yaşamış Perulu bir erkek öğrencinin"
+        },
+        {
+          "dream_id": 21216,
+          "raw_cosine": 0.784216,
+          "match_percent": 80.32,
+          "persona_sentence_tr": "1998'de yaşamış ABD Ortabatı'da yaşayan bir gencin"
+        },
+        {
+          "dream_id": 21657,
+          "raw_cosine": 0.778836,
+          "match_percent": 79.33,
+          "persona_sentence_tr": "1963'te yaşamış bir erkeğin"
+        }
+      ]
+    },
+    {
+      "case_id": 1,
+      "text_tr": "Sınav salonuna geç kalmıştım, kalemim yoktu ve soruları hiç okuyamıyordum.",
+      "token_ids": [
+        0,
+        10249,
+        3282,
+        298,
+        983,
+        5176,
+        374,
+        4,
+        3009,
+        279,
+        21,
+        492,
+        396,
+        119,
+        4473,
+        975,
+        1870,
+        150,
+        1413,
+        159,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.142582,
+        -0.000168,
+        0.292251,
+        -0.255457,
+        -0.139272,
+        -0.230413,
+        -0.246304,
+        0.018258,
+        0.016013,
+        -0.041568,
+        0.083927,
+        -0.114784,
+        -0.004265,
+        -0.05435,
+        0.109961,
+        0.022803
+      ],
+      "coords_3d": [
+        -31.1162,
+        9.5213,
+        -87.4433
+      ],
+      "emotions": [
+        0.29091,
+        0.14077,
+        0.12543,
+        0.1538,
+        0.02007
+      ],
+      "predicted_topic_id": 45,
+      "top5": [
+        {
+          "dream_id": 13304,
+          "raw_cosine": 0.810596,
+          "match_percent": 88.25,
+          "persona_sentence_tr": "1996'da yaşamış bir kadının"
+        },
+        {
+          "dream_id": 12810,
+          "raw_cosine": 0.7989,
+          "match_percent": 84.62,
+          "persona_sentence_tr": "2001'de yaşamış bir kadının"
+        },
+        {
+          "dream_id": 26435,
+          "raw_cosine": 0.787727,
+          "match_percent": 81.15,
+          "persona_sentence_tr": "1947–1950'de yaşamış 20'li yaşlarında bir üniversite öğrencisi kadının"
+        },
+        {
+          "dream_id": 2916,
+          "raw_cosine": 0.77492,
+          "match_percent": 78.61,
+          "persona_sentence_tr": "2004'te yaşamış emekli bir beşeri bilimler profesörünün (Phil)"
+        },
+        {
+          "dream_id": 8718,
+          "raw_cosine": 0.763872,
+          "match_percent": 76.57,
+          "persona_sentence_tr": "2010'da yaşamış 12–25 yaş arasında genç bir kadının (Izzy)"
+        }
+      ]
+    },
+    {
+      "case_id": 2,
+      "text_tr": "Bütün dişlerim avucuma dökülmeye başladı, aynaya bakıp ağlıyordum.",
+      "token_ids": [
+        0,
+        3336,
+        2973,
+        1256,
+        2377,
+        4239,
+        283,
+        2890,
+        3173,
+        392,
+        355,
+        4,
+        118,
+        6778,
+        294,
+        330,
+        2660,
+        589,
+        159,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.156789,
+        -0.014657,
+        -0.006961,
+        -0.038561,
+        -0.151289,
+        -0.303527,
+        0.068228,
+        0.027137,
+        0.108029,
+        -0.15212,
+        -0.008386,
+        0.009899,
+        -0.060718,
+        -0.040975,
+        -0.076127,
+        -0.052422
+      ],
+      "coords_3d": [
+        31.7549,
+        48.4778,
+        -64.2133
+      ],
+      "emotions": [
+        0.33991,
+        0.09153,
+        0.05742,
+        0.2056,
+        0.01833
+      ],
+      "predicted_topic_id": 25,
+      "top5": [
+        {
+          "dream_id": 29429,
+          "raw_cosine": 0.8253,
+          "match_percent": 91.79,
+          "persona_sentence_tr": "1947–1950'de yaşamış 20'li yaşlarında bir üniversite öğrencisi kadının"
+        },
+        {
+          "dream_id": 4110,
+          "raw_cosine": 0.814231,
+          "match_percent": 89.38,
+          "persona_sentence_tr": "2003'te yaşamış 12–25 yaş arasında genç bir kadının (Izzy)"
+        },
+        {
+          "dream_id": 11555,
+          "raw_cosine": 0.811344,
+          "match_percent": 88.48,
+          "persona_sentence_tr": "2003'te yaşamış 22–25 yaşında yeni mezun bir genç yetişkinin (Madeline)"
+        },
+        {
+          "dream_id": 22282,
+          "raw_cosine": 0.803135,
+          "match_percent": 85.93,
+          "persona_sentence_tr": "1918'de yaşamış bir fizyoloji araştırmacısının"
+        },
+        {
+          "dream_id": 3661,
+          "raw_cosine": 0.798294,
+          "match_percent": 84.43,
+          "persona_sentence_tr": "2013'te yaşamış 12–25 yaş arasında genç bir kadının (Izzy)"
+        }
+      ]
+    },
+    {
+      "case_id": 3,
+      "text_tr": "Gece karanlıkta bir ormanda dev bir köpek beni kovalıyordu.",
+      "token_ids": [
+        0,
+        1979,
+        1209,
+        244,
+        121,
+        179,
+        3381,
+        5437,
+        121,
+        1549,
+        267,
+        2916,
+        589,
+        181,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.163592,
+        0.119454,
+        -0.318534,
+        0.055459,
+        0.117079,
+        -0.052724,
+        0.008305,
+        -0.165622,
+        0.091068,
+        0.103239,
+        0.114402,
+        -0.224095,
+        -0.124947,
+        -0.116187,
+        0.001107,
+        0.113691
+      ],
+      "coords_3d": [
+        -2.0171,
+        0.4748,
+        90.7215
+      ],
+      "emotions": [
+        0.75556,
+        0.08592,
+        0.01817,
+        0.16913,
+        0.01383
+      ],
+      "predicted_topic_id": 12,
+      "top5": [
+        {
+          "dream_id": 10668,
+          "raw_cosine": 0.834563,
+          "match_percent": 92.0,
+          "persona_sentence_tr": "1998'de yaşamış 12–21 yaşlarında genç bir kızın (Melissa)"
+        },
+        {
+          "dream_id": 16276,
+          "raw_cosine": 0.815474,
+          "match_percent": 89.76,
+          "persona_sentence_tr": "1949'da yaşamış rüyalarıyla at yarışı tahmin etmeye çalışan bir fabrika işçisinin"
+        },
+        {
+          "dream_id": 15939,
+          "raw_cosine": 0.805279,
+          "match_percent": 86.6,
+          "persona_sentence_tr": "1949'da yaşamış rüyalarıyla at yarışı tahmin etmeye çalışan bir fabrika işçisinin"
+        },
+        {
+          "dream_id": 25767,
+          "raw_cosine": 0.784698,
+          "match_percent": 80.41,
+          "persona_sentence_tr": "1947–1950'de yaşamış 20'li yaşlarında bir üniversite öğrencisi kadının"
+        },
+        {
+          "dream_id": 29032,
+          "raw_cosine": 0.760812,
+          "match_percent": 76.01,
+          "persona_sentence_tr": "1947–1950'de yaşamış 20'li yaşlarında bir üniversite öğrencisi kadının"
+        }
+      ]
+    },
+    {
+      "case_id": 4,
+      "text_tr": "Kollarımı açıp deniz kenarındaki şehrin üzerinde sessizce uçtum.",
+      "token_ids": [
+        0,
+        3930,
+        792,
+        2947,
+        36,
+        3046,
+        977,
+        22,
+        2096,
+        5252,
+        496,
+        2790,
+        409,
+        1154,
+        645,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.207368,
+        0.096467,
+        -0.19037,
+        -0.050025,
+        0.07874,
+        -0.039297,
+        -0.219022,
+        -0.045739,
+        0.173794,
+        -0.159859,
+        -0.00687,
+        0.101809,
+        0.040259,
+        -0.105031,
+        -0.12049,
+        -0.045965
+      ],
+      "coords_3d": [
+        18.2279,
+        1.9606,
+        72.4911
+      ],
+      "emotions": [
+        0.83606,
+        0.24849,
+        0.0042,
+        0.04535,
+        0.01559
+      ],
+      "predicted_topic_id": 9,
+      "top5": [
+        {
+          "dream_id": 21246,
+          "raw_cosine": 0.743842,
+          "match_percent": 73.53,
+          "persona_sentence_tr": "1998'de yaşamış ABD Ortabatı'da yaşayan bir gencin"
+        },
+        {
+          "dream_id": 19610,
+          "raw_cosine": 0.716823,
+          "match_percent": 71.02,
+          "persona_sentence_tr": "1963'te yaşamış bir erkeğin (Norman)"
+        },
+        {
+          "dream_id": 16233,
+          "raw_cosine": 0.705147,
+          "match_percent": 69.96,
+          "persona_sentence_tr": "1949'da yaşamış rüyalarıyla at yarışı tahmin etmeye çalışan bir fabrika işçisinin"
+        },
+        {
+          "dream_id": 15805,
+          "raw_cosine": 0.697043,
+          "match_percent": 69.23,
+          "persona_sentence_tr": "1949'da yaşamış rüyalarıyla at yarışı tahmin etmeye çalışan bir fabrika işçisinin"
+        },
+        {
+          "dream_id": 15311,
+          "raw_cosine": 0.696751,
+          "match_percent": 69.21,
+          "persona_sentence_tr": "1998'de yaşamış bir kadının"
+        }
+      ]
+    },
+    {
+      "case_id": 5,
+      "text_tr": "Eski çocukluk evimizin bodrumunda daha önce hiç görmediğim gizli bir oda buldum.",
+      "token_ids": [
+        0,
+        1426,
+        702,
+        1258,
+        424,
+        3422,
+        2901,
+        1193,
+        585,
+        237,
+        415,
+        975,
+        847,
+        722,
+        2681,
+        121,
+        436,
+        840,
+        21,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.225844,
+        0.038996,
+        0.012792,
+        -0.194428,
+        0.086487,
+        -0.183693,
+        0.116871,
+        -0.376573,
+        0.111681,
+        0.178335,
+        0.024097,
+        -0.129296,
+        0.129119,
+        -0.020312,
+        0.126922,
+        0.142604
+      ],
+      "coords_3d": [
+        10.5468,
+        0.7271,
+        13.6016
+      ],
+      "emotions": [
+        0.08388,
+        0.18812,
+        0.01599,
+        0.16613,
+        0.03679
+      ],
+      "predicted_topic_id": 24,
+      "top5": [
+        {
+          "dream_id": 15186,
+          "raw_cosine": 0.794601,
+          "match_percent": 83.28,
+          "persona_sentence_tr": "1992'de yaşamış orta yaşlı bir kadının (Arlie)"
+        },
+        {
+          "dream_id": 15128,
+          "raw_cosine": 0.766765,
+          "match_percent": 77.11,
+          "persona_sentence_tr": "1992'de yaşamış orta yaşlı bir kadının (Arlie)"
+        },
+        {
+          "dream_id": 25252,
+          "raw_cosine": 0.746342,
+          "match_percent": 73.76,
+          "persona_sentence_tr": "1998–2011 arasında 12–25 yaşlarında rüyalarını tutan genç bir kadının (Izzy)"
+        },
+        {
+          "dream_id": 16795,
+          "raw_cosine": 0.745451,
+          "match_percent": 73.68,
+          "persona_sentence_tr": "1949'da yaşamış rüyalarıyla at yarışı tahmin etmeye çalışan bir fabrika işçisinin"
+        },
+        {
+          "dream_id": 19347,
+          "raw_cosine": 0.736482,
+          "match_percent": 72.84,
+          "persona_sentence_tr": "1963'te yaşamış bir erkeğin (Norman)"
+        }
+      ]
+    },
+    {
+      "case_id": 6,
+      "text_tr": "Dev okyanus dalgaları sahile vuruyordu, suya düşüp nefes almaya çalıştım.",
+      "token_ids": [
+        0,
+        9792,
+        1801,
+        561,
+        884,
+        1036,
+        946,
+        204,
+        6969,
+        11,
+        1165,
+        19,
+        288,
+        4,
+        499,
+        150,
+        1279,
+        92,
+        36,
+        3694,
+        1373,
+        846,
+        21,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.145258,
+        0.087479,
+        -0.232898,
+        -0.051118,
+        -0.139054,
+        -0.058666,
+        -0.114076,
+        -0.093358,
+        0.1877,
+        -0.292511,
+        -0.075258,
+        0.142123,
+        0.179472,
+        -0.043259,
+        -0.063739,
+        0.069527
+      ],
+      "coords_3d": [
+        36.9123,
+        20.4273,
+        94.2502
+      ],
+      "emotions": [
+        0.61738,
+        0.11064,
+        0.02822,
+        0.08439,
+        0.02335
+      ],
+      "predicted_topic_id": 9,
+      "top5": [
+        {
+          "dream_id": 29654,
+          "raw_cosine": 0.878227,
+          "match_percent": 92.98,
+          "persona_sentence_tr": "1998–2011 arasında 12–25 yaşlarında rüyalarını tutan genç bir kadının (Izzy)"
+        },
+        {
+          "dream_id": 8642,
+          "raw_cosine": 0.870024,
+          "match_percent": 92.79,
+          "persona_sentence_tr": "2004'te yaşamış 12–25 yaş arasında genç bir kadının (Izzy)"
+        },
+        {
+          "dream_id": 6967,
+          "raw_cosine": 0.849753,
+          "match_percent": 92.34,
+          "persona_sentence_tr": "1996'da yaşamış bir kadının"
+        },
+        {
+          "dream_id": 15986,
+          "raw_cosine": 0.849527,
+          "match_percent": 92.33,
+          "persona_sentence_tr": "1949'da yaşamış rüyalarıyla at yarışı tahmin etmeye çalışan bir fabrika işçisinin"
+        },
+        {
+          "dream_id": 22971,
+          "raw_cosine": 0.847225,
+          "match_percent": 92.28,
+          "persona_sentence_tr": "1970'te yaşamış Perulu bir erkek öğrencinin"
+        }
+      ]
+    },
+    {
+      "case_id": 7,
+      "text_tr": "Yıllar önce kaybettiğim dedem mutfakta çay içiyordu ve bana gülümsedi.",
+      "token_ids": [
+        0,
+        5737,
+        184,
+        415,
+        3692,
+        678,
+        21,
+        143,
+        4776,
+        3254,
+        244,
+        6072,
+        1206,
+        576,
+        119,
+        230,
+        1253,
+        577,
+        477,
+        203,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.031166,
+        0.001113,
+        0.13782,
+        -0.025221,
+        0.136278,
+        -0.005113,
+        0.137223,
+        -0.020136,
+        0.165593,
+        0.04421,
+        -0.10658,
+        -0.197996,
+        0.0721,
+        0.111584,
+        -0.13682,
+        -0.0473
+      ],
+      "coords_3d": [
+        6.1909,
+        14.3937,
+        -34.9553
+      ],
+      "emotions": [
+        0.01137,
+        0.04691,
+        0.02575,
+        0.02303,
+        0.81451
+      ],
+      "predicted_topic_id": 45,
+      "top5": [
+        {
+          "dream_id": 21738,
+          "raw_cosine": 0.716631,
+          "match_percent": 71.0,
+          "persona_sentence_tr": "1963'te yaşamış bir erkeğin"
+        },
+        {
+          "dream_id": 7226,
+          "raw_cosine": 0.697883,
+          "match_percent": 69.31,
+          "persona_sentence_tr": "1997'de yaşamış görme engelli bir kadının"
+        },
+        {
+          "dream_id": 15412,
+          "raw_cosine": 0.697136,
+          "match_percent": 69.24,
+          "persona_sentence_tr": "1995'te yaşamış genç bir kadının (Vickie)"
+        },
+        {
+          "dream_id": 22181,
+          "raw_cosine": 0.689656,
+          "match_percent": 68.57,
+          "persona_sentence_tr": "1963'te yaşamış bir erkeğin"
+        },
+        {
+          "dream_id": 20174,
+          "raw_cosine": 0.687387,
+          "match_percent": 68.36,
+          "persona_sentence_tr": "1963'te yaşamış bir erkeğin (Norman)"
+        }
+      ]
+    },
+    {
+      "case_id": 8,
+      "text_tr": "Direksiyonu tutamadığım bir arabayla dik yokuştan hızla aşağı iniyordum.",
+      "token_ids": [
+        0,
+        15705,
+        4223,
+        19,
+        7887,
+        2211,
+        21,
+        121,
+        297,
+        729,
+        1385,
+        44316,
+        87,
+        626,
+        4104,
+        554,
+        123,
+        576,
+        21,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.034294,
+        0.147173,
+        -0.25249,
+        -0.1717,
+        0.135529,
+        -0.108287,
+        -0.315242,
+        0.115829,
+        0.037804,
+        -0.093986,
+        -0.060508,
+        -0.013226,
+        -0.102614,
+        -0.15843,
+        -0.125302,
+        0.286856
+      ],
+      "coords_3d": [
+        7.5739,
+        -64.6359,
+        41.6824
+      ],
+      "emotions": [
+        0.71532,
+        0.12816,
+        0.01346,
+        0.08322,
+        0.03217
+      ],
+      "predicted_topic_id": 18,
+      "top5": [
+        {
+          "dream_id": 16809,
+          "raw_cosine": 0.887776,
+          "match_percent": 93.19,
+          "persona_sentence_tr": "1949'da yaşamış rüyalarıyla at yarışı tahmin etmeye çalışan bir fabrika işçisinin"
+        },
+        {
+          "dream_id": 29773,
+          "raw_cosine": 0.879294,
+          "match_percent": 93.0,
+          "persona_sentence_tr": "1947–1950'de yaşamış 20'li yaşlarında bir üniversite öğrencisi kadının"
+        },
+        {
+          "dream_id": 14842,
+          "raw_cosine": 0.859012,
+          "match_percent": 92.55,
+          "persona_sentence_tr": "1991'de yaşamış bir erkeğin (Chuck)"
+        },
+        {
+          "dream_id": 16059,
+          "raw_cosine": 0.852836,
+          "match_percent": 92.41,
+          "persona_sentence_tr": "1949'da yaşamış rüyalarıyla at yarışı tahmin etmeye çalışan bir fabrika işçisinin"
+        },
+        {
+          "dream_id": 13393,
+          "raw_cosine": 0.846081,
+          "match_percent": 92.26,
+          "persona_sentence_tr": "2004'te yaşamış 22–25 yaşında yeni mezun bir genç yetişkinin (Madeline)"
+        }
+      ]
+    },
+    {
+      "case_id": 9,
+      "text_tr": "Tren istasyonunda biletimi kaybettim ve hareket eden trenin arkasından koştum.",
+      "token_ids": [
+        0,
+        5666,
+        1178,
+        2684,
+        511,
+        2994,
+        1146,
+        3692,
+        21,
+        119,
+        940,
+        2102,
+        1802,
+        218,
+        1214,
+        15,
+        324,
+        87,
+        645,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.12786,
+        0.146522,
+        -0.010317,
+        -0.23535,
+        0.174718,
+        -0.111076,
+        -0.299894,
+        0.032014,
+        0.114146,
+        0.02659,
+        -0.030235,
+        0.002166,
+        -0.178531,
+        -0.080362,
+        -0.018541,
+        -0.014227
+      ],
+      "coords_3d": [
+        -5.5311,
+        -60.3061,
+        14.1657
+      ],
+      "emotions": [
+        0.35871,
+        0.43295,
+        0.23084,
+        0.10421,
+        0.03374
+      ],
+      "predicted_topic_id": 14,
+      "top5": [
+        {
+          "dream_id": 29670,
+          "raw_cosine": 0.838553,
+          "match_percent": 92.09,
+          "persona_sentence_tr": "1998–2011 arasında 12–25 yaşlarında rüyalarını tutan genç bir kadının (Izzy)"
+        },
+        {
+          "dream_id": 13491,
+          "raw_cosine": 0.829765,
+          "match_percent": 91.89,
+          "persona_sentence_tr": "1989'da yaşamış bir kadının"
+        },
+        {
+          "dream_id": 13987,
+          "raw_cosine": 0.816151,
+          "match_percent": 89.97,
+          "persona_sentence_tr": "1912'de yaşamış bir kadının (Dorothea, 53 yıllık günlük)"
+        },
+        {
+          "dream_id": 28891,
+          "raw_cosine": 0.814769,
+          "match_percent": 89.55,
+          "persona_sentence_tr": "2016–2017'de rüyalarını kaydeden 60'lı yaşlarındaki bir Vietnam Savaşı gazisinin"
+        },
+        {
+          "dream_id": 21346,
+          "raw_cosine": 0.805763,
+          "match_percent": 86.75,
+          "persona_sentence_tr": "1968'de yaşamış bir rüyacının (Chris)"
+        }
+      ]
+    },
+    {
+      "case_id": 10,
+      "text_tr": "Savaş alanında sirenler çalıyordu, siperde saklanıp gökyüzüne bakıyordum.",
+      "token_ids": [
+        0,
+        6357,
+        3523,
+        1652,
+        1509,
+        192,
+        635,
+        589,
+        181,
+        4,
+        1652,
+        2385,
+        154,
+        725,
+        4029,
+        330,
+        3034,
+        1991,
+        2577,
+        277,
+        294,
+        254,
+        159,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.143822,
+        0.186801,
+        -0.229664,
+        0.01574,
+        -0.049705,
+        -0.037609,
+        -0.104952,
+        -0.16926,
+        0.093903,
+        0.118343,
+        0.092326,
+        0.149416,
+        0.060768,
+        0.054198,
+        -0.120191,
+        0.119918
+      ],
+      "coords_3d": [
+        0.6176,
+        -28.4235,
+        93.8479
+      ],
+      "emotions": [
+        0.38388,
+        0.14133,
+        0.00354,
+        0.12036,
+        0.02308
+      ],
+      "predicted_topic_id": 26,
+      "top5": [
+        {
+          "dream_id": 29453,
+          "raw_cosine": 0.793844,
+          "match_percent": 83.05,
+          "persona_sentence_tr": "1947–1950'de yaşamış 20'li yaşlarında bir üniversite öğrencisi erkeğin"
+        },
+        {
+          "dream_id": 20175,
+          "raw_cosine": 0.782018,
+          "match_percent": 79.92,
+          "persona_sentence_tr": "1963'te yaşamış bir erkeğin (Norman)"
+        },
+        {
+          "dream_id": 19219,
+          "raw_cosine": 0.777919,
+          "match_percent": 79.16,
+          "persona_sentence_tr": "1963'te yaşamış bir erkeğin (Norman)"
+        },
+        {
+          "dream_id": 13394,
+          "raw_cosine": 0.759775,
+          "match_percent": 75.82,
+          "persona_sentence_tr": "2000'de yaşamış bir lise öğrencisinin (Madeline)"
+        },
+        {
+          "dream_id": 28088,
+          "raw_cosine": 0.74355,
+          "match_percent": 73.5,
+          "persona_sentence_tr": "1998–2011 arasında 12–25 yaşlarında rüyalarını tutan genç bir kadının (Izzy)"
+        }
+      ]
+    },
+    {
+      "case_id": 11,
+      "text_tr": "Hiçbir şey göremediğim karanlık bir koridorda yankılanan ayak seslerini takip ettim.",
+      "token_ids": [
+        0,
+        2475,
+        689,
+        201,
+        915,
+        1174,
+        21,
+        1209,
+        121,
+        1376,
+        149,
+        1294,
+        1443,
+        4517,
+        1687,
+        1048,
+        653,
+        1292,
+        306,
+        173,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.159345,
+        -0.015671,
+        -0.055646,
+        -0.074999,
+        0.060071,
+        -0.196744,
+        -0.170577,
+        -0.311488,
+        0.185302,
+        0.225628,
+        0.162034,
+        0.074339,
+        -0.037613,
+        -0.100809,
+        0.049993,
+        0.064948
+      ],
+      "coords_3d": [
+        9.7561,
+        -0.8854,
+        27.1626
+      ],
+      "emotions": [
+        0.63274,
+        0.21388,
+        0.00956,
+        0.09907,
+        0.01675
+      ],
+      "predicted_topic_id": 28,
+      "top5": [
+        {
+          "dream_id": 13055,
+          "raw_cosine": 0.805487,
+          "match_percent": 86.66,
+          "persona_sentence_tr": "1903'te yaşamış bir fizyoloji araştırmacısının"
+        },
+        {
+          "dream_id": 4128,
+          "raw_cosine": 0.773152,
+          "match_percent": 78.28,
+          "persona_sentence_tr": "2015'te yaşamış 12–25 yaş arasında genç bir kadının (Izzy)"
+        },
+        {
+          "dream_id": 29277,
+          "raw_cosine": 0.763794,
+          "match_percent": 76.56,
+          "persona_sentence_tr": "2016–2017'de rüyalarını kaydeden 60'lı yaşlarındaki bir Vietnam Savaşı gazisinin"
+        },
+        {
+          "dream_id": 28895,
+          "raw_cosine": 0.755851,
+          "match_percent": 75.1,
+          "persona_sentence_tr": "2016–2017'de rüyalarını kaydeden 60'lı yaşlarındaki bir Vietnam Savaşı gazisinin"
+        },
+        {
+          "dream_id": 22317,
+          "raw_cosine": 0.748701,
+          "match_percent": 73.98,
+          "persona_sentence_tr": "1918'de yaşamış bir fizyoloji araştırmacısının"
+        }
+      ]
+    },
+    {
+      "case_id": 12,
+      "text_tr": "Bir konser salonunda sahneye çıkıp daha önce hiç çalmadığım bir piyanoyu çaldım.",
+      "token_ids": [
+        0,
+        137,
+        3806,
+        1894,
+        585,
+        1216,
+        202,
+        832,
+        330,
+        237,
+        415,
+        975,
+        1021,
+        2211,
+        21,
+        121,
+        2397,
+        561,
+        17,
+        1736,
+        1021,
+        236,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.100946,
+        -0.028092,
+        0.161663,
+        -0.078573,
+        -0.04224,
+        0.014409,
+        -0.199237,
+        -0.067677,
+        0.134426,
+        0.029214,
+        -0.038171,
+        0.161325,
+        0.190215,
+        -0.005752,
+        -0.09086,
+        0.228971
+      ],
+      "coords_3d": [
+        -25.0465,
+        34.4957,
+        -63.2182
+      ],
+      "emotions": [
+        0.04986,
+        0.44535,
+        0.02723,
+        0.10309,
+        0.17067
+      ],
+      "predicted_topic_id": 53,
+      "top5": [
+        {
+          "dream_id": 10865,
+          "raw_cosine": 0.8101,
+          "match_percent": 88.1,
+          "persona_sentence_tr": "1985'te yaşamış bir kadının"
+        },
+        {
+          "dream_id": 10906,
+          "raw_cosine": 0.782803,
+          "match_percent": 80.06,
+          "persona_sentence_tr": "1989'da yaşamış bir kadının"
+        },
+        {
+          "dream_id": 27748,
+          "raw_cosine": 0.776875,
+          "match_percent": 78.97,
+          "persona_sentence_tr": "1980'lerde rüyalarını tutan bir erkeğin (Lawrence)"
+        },
+        {
+          "dream_id": 12758,
+          "raw_cosine": 0.772683,
+          "match_percent": 78.2,
+          "persona_sentence_tr": "1993'te yaşamış bir kadının"
+        },
+        {
+          "dream_id": 28926,
+          "raw_cosine": 0.768179,
+          "match_percent": 77.37,
+          "persona_sentence_tr": "1950'lerde yaşamış görme engelli bir kadının"
+        }
+      ]
+    },
+    {
+      "case_id": 13,
+      "text_tr": "Kış ortasında bembeyaz karlı bir dağın zirvesinde küçük bir kulübeye sığındım.",
+      "token_ids": [
+        0,
+        920,
+        1255,
+        2536,
+        24998,
+        1097,
+        7823,
+        754,
+        249,
+        121,
+        166,
+        3555,
+        7988,
+        1012,
+        309,
+        121,
+        6044,
+        7498,
+        2576,
+        7787,
+        236,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.072617,
+        0.090559,
+        -0.278628,
+        -0.117319,
+        0.032578,
+        0.014895,
+        -0.0576,
+        -0.256828,
+        0.242089,
+        -0.023519,
+        -0.0674,
+        -0.135476,
+        -0.03806,
+        -0.107262,
+        0.017245,
+        0.1071
+      ],
+      "coords_3d": [
+        17.7076,
+        -9.2341,
+        73.3819
+      ],
+      "emotions": [
+        0.28713,
+        0.04482,
+        0.01744,
+        0.19522,
+        0.04069
+      ],
+      "predicted_topic_id": 7,
+      "top5": [
+        {
+          "dream_id": 16205,
+          "raw_cosine": 0.78044,
+          "match_percent": 79.63,
+          "persona_sentence_tr": "1949'da yaşamış rüyalarıyla at yarışı tahmin etmeye çalışan bir fabrika işçisinin"
+        },
+        {
+          "dream_id": 19925,
+          "raw_cosine": 0.774626,
+          "match_percent": 78.56,
+          "persona_sentence_tr": "1963'te yaşamış bir erkeğin (Norman)"
+        },
+        {
+          "dream_id": 17249,
+          "raw_cosine": 0.770924,
+          "match_percent": 77.87,
+          "persona_sentence_tr": "1946'da yaşamış 20'li yaşlarında bir üniversite öğrencisi kadının"
+        },
+        {
+          "dream_id": 29763,
+          "raw_cosine": 0.759789,
+          "match_percent": 75.82,
+          "persona_sentence_tr": "1947–1950'de yaşamış 20'li yaşlarında bir üniversite öğrencisi kadının"
+        },
+        {
+          "dream_id": 28957,
+          "raw_cosine": 0.759089,
+          "match_percent": 75.69,
+          "persona_sentence_tr": "Geçmişte yaşamış bir erkeğin"
+        }
+      ]
+    },
+    {
+      "case_id": 14,
+      "text_tr": "Yere düşen cüzdanımı ve telefonumu kalabalık bir çarşıda aradım.",
+      "token_ids": [
+        0,
+        2871,
+        11,
+        1279,
+        274,
+        6,
+        1773,
+        5588,
+        868,
+        119,
+        3907,
+        475,
+        2592,
+        121,
+        3917,
+        1905,
+        149,
+        959,
+        236,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.032309,
+        0.112548,
+        0.104764,
+        -0.227316,
+        -0.006942,
+        -0.141679,
+        -0.064444,
+        0.00425,
+        0.236647,
+        0.052936,
+        -0.150008,
+        0.055928,
+        -0.12023,
+        0.024958,
+        -0.006289,
+        -0.096707
+      ],
+      "coords_3d": [
+        -14.806,
+        -39.8872,
+        -51.3422
+      ],
+      "emotions": [
+        0.11858,
+        0.07485,
+        0.01658,
+        0.23453,
+        0.03172
+      ],
+      "predicted_topic_id": 33,
+      "top5": [
+        {
+          "dream_id": 7303,
+          "raw_cosine": 0.779769,
+          "match_percent": 79.5,
+          "persona_sentence_tr": "2005'te yaşamış 12–25 yaş arasında genç bir kadının (Izzy)"
+        },
+        {
+          "dream_id": 29637,
+          "raw_cosine": 0.733817,
+          "match_percent": 72.6,
+          "persona_sentence_tr": "1950'lerde yaşamış görme engelli bir kadının"
+        },
+        {
+          "dream_id": 7593,
+          "raw_cosine": 0.731821,
+          "match_percent": 72.41,
+          "persona_sentence_tr": "2003'te yaşamış 22–25 yaşında yeni mezun bir genç yetişkinin (Madeline)"
+        },
+        {
+          "dream_id": 14561,
+          "raw_cosine": 0.7272,
+          "match_percent": 71.98,
+          "persona_sentence_tr": "1912'de yaşamış bir kadının (Dorothea, 53 yıllık günlük)"
+        },
+        {
+          "dream_id": 20075,
+          "raw_cosine": 0.721478,
+          "match_percent": 71.45,
+          "persona_sentence_tr": "1963'te yaşamış bir erkeğin (Norman)"
+        }
+      ]
+    },
+    {
+      "case_id": 15,
+      "text_tr": "Evlilik törenine geç kalmıştım ve üzerimde okul üniformam vardı.",
+      "token_ids": [
+        0,
+        967,
+        280,
+        531,
+        4673,
+        274,
+        748,
+        983,
+        5176,
+        374,
+        119,
+        4339,
+        21,
+        154,
+        618,
+        3480,
+        263,
+        6200,
+        21,
+        161,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.085289,
+        0.077285,
+        0.22208,
+        -0.078247,
+        0.034863,
+        -0.089988,
+        -0.189181,
+        -0.053601,
+        0.089194,
+        -0.072718,
+        0.049951,
+        -0.122973,
+        0.04657,
+        0.084071,
+        -0.117157,
+        -0.001602
+      ],
+      "coords_3d": [
+        4.5408,
+        53.902,
+        -61.2172
+      ],
+      "emotions": [
+        0.08076,
+        0.1626,
+        0.07375,
+        0.23498,
+        0.09316
+      ],
+      "predicted_topic_id": 6,
+      "top5": [
+        {
+          "dream_id": 11080,
+          "raw_cosine": 0.762196,
+          "match_percent": 76.27,
+          "persona_sentence_tr": "2003'te yaşamış bir kadının"
+        },
+        {
+          "dream_id": 8666,
+          "raw_cosine": 0.760717,
+          "match_percent": 75.99,
+          "persona_sentence_tr": "2006'da yaşamış 12–25 yaş arasında genç bir kadının (Izzy)"
+        },
+        {
+          "dream_id": 6607,
+          "raw_cosine": 0.754334,
+          "match_percent": 74.82,
+          "persona_sentence_tr": "2006'da yaşamış bir kadının"
+        },
+        {
+          "dream_id": 29900,
+          "raw_cosine": 0.751202,
+          "match_percent": 74.24,
+          "persona_sentence_tr": "1990'larda düğün hazırlığı dönemindeki bir kadının"
+        },
+        {
+          "dream_id": 15184,
+          "raw_cosine": 0.737498,
+          "match_percent": 72.94,
+          "persona_sentence_tr": "1992'de yaşamış orta yaşlı bir kadının (Arlie)"
+        }
+      ]
+    },
+    {
+      "case_id": 16,
+      "text_tr": "Bahçede yeşil bir yılan gördüm ama korkmak yerine onu uzaktan izledim.",
+      "token_ids": [
+        0,
+        6149,
+        154,
+        1558,
+        121,
+        1517,
+        440,
+        290,
+        147,
+        1079,
+        308,
+        1379,
+        258,
+        970,
+        626,
+        1966,
+        213,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.173998,
+        0.103045,
+        -0.315878,
+        -0.054232,
+        0.080854,
+        -0.01374,
+        0.082978,
+        -0.146733,
+        0.148763,
+        0.089669,
+        0.174353,
+        -0.206238,
+        -0.086377,
+        -0.087072,
+        0.077607,
+        -0.016223
+      ],
+      "coords_3d": [
+        5.6838,
+        0.3976,
+        90.5316
+      ],
+      "emotions": [
+        0.55684,
+        0.18793,
+        0.04441,
+        0.08855,
+        0.0385
+      ],
+      "predicted_topic_id": 12,
+      "top5": [
+        {
+          "dream_id": 17227,
+          "raw_cosine": 0.778989,
+          "match_percent": 79.36,
+          "persona_sentence_tr": "1946'da yaşamış 20'li yaşlarında bir üniversite öğrencisi kadının"
+        },
+        {
+          "dream_id": 9428,
+          "raw_cosine": 0.774284,
+          "match_percent": 78.49,
+          "persona_sentence_tr": "1996'da yaşamış bir kadının"
+        },
+        {
+          "dream_id": 21303,
+          "raw_cosine": 0.773447,
+          "match_percent": 78.34,
+          "persona_sentence_tr": "1968'de yaşamış bir rüyacının (Chris)"
+        },
+        {
+          "dream_id": 26837,
+          "raw_cosine": 0.750002,
+          "match_percent": 74.1,
+          "persona_sentence_tr": "Geçmişte yaşamış bir erkeğin"
+        },
+        {
+          "dream_id": 15908,
+          "raw_cosine": 0.747104,
+          "match_percent": 73.83,
+          "persona_sentence_tr": "1949'da yaşamış rüyalarıyla at yarışı tahmin etmeye çalışan bir fabrika işçisinin"
+        }
+      ]
+    },
+    {
+      "case_id": 17,
+      "text_tr": "Karanlık bir gölde küçük bir tekneyle kürek çekerek ışıklı adaya gidiyordum.",
+      "token_ids": [
+        0,
+        2610,
+        15,
+        469,
+        121,
+        1787,
+        154,
+        309,
+        121,
+        442,
+        277,
+        668,
+        3966,
+        818,
+        780,
+        1449,
+        1422,
+        249,
+        118,
+        5904,
+        398,
+        159,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.112376,
+        0.081299,
+        -0.287238,
+        -0.09111,
+        0.003763,
+        0.103489,
+        -0.051739,
+        -0.180823,
+        0.193374,
+        -0.11197,
+        -0.028517,
+        0.045485,
+        0.076753,
+        -0.095862,
+        0.006194,
+        0.033017
+      ],
+      "coords_3d": [
+        47.0922,
+        5.1332,
+        100.2675
+      ],
+      "emotions": [
+        0.54321,
+        0.09945,
+        0.00894,
+        0.08087,
+        0.04079
+      ],
+      "predicted_topic_id": 9,
+      "top5": [
+        {
+          "dream_id": 13930,
+          "raw_cosine": 0.812536,
+          "match_percent": 88.85,
+          "persona_sentence_tr": "1912'de yaşamış bir kadının (Dorothea, 53 yıllık günlük)"
+        },
+        {
+          "dream_id": 13121,
+          "raw_cosine": 0.799035,
+          "match_percent": 84.66,
+          "persona_sentence_tr": "1996'da yaşamış bir erkeğin (Kenneth)"
+        },
+        {
+          "dream_id": 17251,
+          "raw_cosine": 0.788601,
+          "match_percent": 81.42,
+          "persona_sentence_tr": "1946'da yaşamış 20'li yaşlarında bir üniversite öğrencisi kadının"
+        },
+        {
+          "dream_id": 29764,
+          "raw_cosine": 0.780887,
+          "match_percent": 79.71,
+          "persona_sentence_tr": "1947–1950'de yaşamış 20'li yaşlarında bir üniversite öğrencisi kadının"
+        },
+        {
+          "dream_id": 29628,
+          "raw_cosine": 0.77707,
+          "match_percent": 79.01,
+          "persona_sentence_tr": "Geçmişte yaşamış bir erkeğin"
+        }
+      ]
+    },
+    {
+      "case_id": 18,
+      "text_tr": "Hastane koridorunda doktorların konuştuğunu duydum ama kendi adımı hatırlayamadım.",
+      "token_ids": [
+        0,
+        4021,
+        277,
+        1376,
+        585,
+        2809,
+        570,
+        1542,
+        3242,
+        19,
+        871,
+        159,
+        147,
+        927,
+        1405,
+        868,
+        471,
+        150,
+        923,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.210883,
+        -0.056904,
+        0.171128,
+        -0.049278,
+        0.017221,
+        -0.238888,
+        -0.092986,
+        -0.02846,
+        0.170064,
+        0.090761,
+        0.040395,
+        0.076337,
+        -0.022123,
+        0.025576,
+        -0.06462,
+        0.003712
+      ],
+      "coords_3d": [
+        18.1378,
+        39.4142,
+        -98.1615
+      ],
+      "emotions": [
+        0.11482,
+        0.12548,
+        0.03743,
+        0.21906,
+        0.06605
+      ],
+      "predicted_topic_id": 30,
+      "top5": [
+        {
+          "dream_id": 19491,
+          "raw_cosine": 0.793345,
+          "match_percent": 82.89,
+          "persona_sentence_tr": "1963'te yaşamış bir erkeğin (Norman)"
+        },
+        {
+          "dream_id": 19817,
+          "raw_cosine": 0.788842,
+          "match_percent": 81.5,
+          "persona_sentence_tr": "1963'te yaşamış bir erkeğin (Norman)"
+        },
+        {
+          "dream_id": 19771,
+          "raw_cosine": 0.787427,
+          "match_percent": 81.06,
+          "persona_sentence_tr": "1963'te yaşamış bir erkeğin (Norman)"
+        },
+        {
+          "dream_id": 19383,
+          "raw_cosine": 0.779683,
+          "match_percent": 79.49,
+          "persona_sentence_tr": "1963'te yaşamış bir erkeğin (Norman)"
+        },
+        {
+          "dream_id": 19296,
+          "raw_cosine": 0.774945,
+          "match_percent": 78.61,
+          "persona_sentence_tr": "1963'te yaşamış bir erkeğin (Norman)"
+        }
+      ]
+    },
+    {
+      "case_id": 19,
+      "text_tr": "Gökyüzünde iki ay ve mor bulutlar vardı, yıldızlar yere kadar alçalmıştı.",
+      "token_ids": [
+        0,
+        6665,
+        23,
+        2577,
+        607,
+        305,
+        1300,
+        119,
+        4645,
+        1621,
+        14,
+        184,
+        161,
+        4,
+        4555,
+        184,
+        476,
+        313,
+        509,
+        781,
+        31,
+        715,
+        5,
+        2
+      ],
+      "embedding_preview_16": [
+        0.141595,
+        0.128655,
+        -0.16162,
+        -0.052485,
+        -0.0039,
+        0.147211,
+        -0.00403,
+        -0.178519,
+        0.061933,
+        -0.037799,
+        0.152884,
+        0.059785,
+        0.004114,
+        -0.055633,
+        -0.008222,
+        0.08406
+      ],
+      "coords_3d": [
+        24.7382,
+        -1.2106,
+        74.9422
+      ],
+      "emotions": [
+        0.06229,
+        0.15668,
+        0.03092,
+        0.09945,
+        0.1154
+      ],
+      "predicted_topic_id": 49,
+      "top5": [
+        {
+          "dream_id": 13896,
+          "raw_cosine": 0.803736,
+          "match_percent": 86.12,
+          "persona_sentence_tr": "1912'de yaşamış bir kadının (Dorothea, 53 yıllık günlük)"
+        },
+        {
+          "dream_id": 13599,
+          "raw_cosine": 0.7575,
+          "match_percent": 75.4,
+          "persona_sentence_tr": "1998'de yaşamış bir erkeğin (Kenneth)"
+        },
+        {
+          "dream_id": 13543,
+          "raw_cosine": 0.730311,
+          "match_percent": 72.27,
+          "persona_sentence_tr": "1996'da yaşamış bir erkeğin (Kenneth)"
+        },
+        {
+          "dream_id": 7369,
+          "raw_cosine": 0.729237,
+          "match_percent": 72.17,
+          "persona_sentence_tr": "2006'da yaşamış 12–25 yaş arasında genç bir kadının (Izzy)"
+        },
+        {
+          "dream_id": 23331,
+          "raw_cosine": 0.729159,
+          "match_percent": 72.16,
+          "persona_sentence_tr": "1996'da yaşamış bir erkeğin (Kenneth)"
+        }
+      ]
+    }
+  ]
+}

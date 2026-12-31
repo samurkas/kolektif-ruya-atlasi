@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0-seed",
+  "method": "piecewise_linear_quantile",
+  "knots_cosine": [
+    0.0,
+    0.15,
+    0.3,
+    0.45,
+    0.55,
+    0.65,
+    0.72,
+    0.8,
+    0.88,
+    0.94,
+    0.99
+  ],
+  "knots_percent": [
+    8.0,
+    22.0,
+    38.0,
+    56.0,
+    68.0,
+    79.0,
+    86.0,
+    91.5,
+    95.5,
+    98.0,
+    99.5
+  ],
+  "stats": {
+    "random_median": 0.28,
+    "top5_median": 0.72,
+    "top1_median": 0.8,
+    "top1_p90": 0.88
+  }
+}

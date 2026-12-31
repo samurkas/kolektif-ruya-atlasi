@@ -1,0 +1,416 @@
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/theme/cosmic_theme.dart';
+import '../../galaxy_3d/galaxy_controller.dart';
+
+/// Ekran 1 — Kozmos Kurulum, Paket Yönetimi ve %100 Cihaz İçi Gizlilik Ekranı.
+class OnboardingScreen extends ConsumerStatefulWidget {
+  const OnboardingScreen({
+    super.key,
+    this.isModalSettings = false,
+  });
+
+  final bool isModalSettings;
+
+  @override
+  ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
+  final _urlCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _urlCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final state = ref.watch(atlasControllerProvider);
+    final notifier = ref.read(atlasControllerProvider.notifier);
+    final status = state.bundleStatus;
+
+    return Scaffold(
+      appBar: widget.isModalSettings
+          ? AppBar(
+              title: const Text('Kozmos Paketi & Gizlilik'),
+            )
+          : null,
+      body: DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: RadialGradient(
+            center: Alignment(0, -0.45),
+            radius: 1.15,
+            colors: [
+              Color(0xFF1A2247),
+              CosmicTheme.deepSpace,
+            ],
+          ),
+        ),
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (!widget.isModalSettings) ...[
+                  const SizedBox(height: 14),
+                  Center(
+                    child: Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(28),
+                        boxShadow: [
+                          BoxShadow(
+                            color: CosmicTheme.starGold.withValues(alpha: 0.25),
+                            blurRadius: 28,
+                            spreadRadius: 2,
+                          ),
+                        ],
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(24),
+                        child: Image.asset(
+                          'assets/images/app_logo.png',
+                          width: 112,
+                          height: 112,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    'Kolektif Rüya Atlası',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.4,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    '1930\'lardan günümüze 29.937 gerçek insan rüyasını 3B uzayda keşfet ve sabah rüyanın tarihsel ikizini bul.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      color: CosmicTheme.mutedText,
+                      height: 1.45,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                ],
+
+                // Gizlilik güvencesi rozeti
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: CosmicTheme.cosmicCyan.withValues(alpha: 0.10),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: CosmicTheme.cosmicCyan.withValues(alpha: 0.35),
+                    ),
+                  ),
+                  child: const Row(
+                    children: [
+                      Icon(
+                        Icons.verified_user_outlined,
+                        color: CosmicTheme.cosmicCyan,
+                      ),
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          '%100 Cihaz İçi Yapay Zeka · Rüyalarınız asla sunucuya gönderilmez veya paylaşılmaz. Tüm analiz ve günlük yalnızca telefonunuzda saklanır.',
+                          style: TextStyle(fontSize: 12, height: 1.38),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+
+                // Aktif arşiv bilgisi
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(
+                              status?.isDemoSeed == false
+                                  ? Icons.check_circle
+                                  : Icons.blur_on,
+                              color: status?.isDemoSeed == false
+                                  ? Colors.greenAccent
+                                  : CosmicTheme.starGold,
+                              size: 20,
+                            ),
+                            const SizedBox(width: 8),
+                            const Text(
+                              'Aktif Kozmos Durumu',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 14.5,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        _StatusLine(
+                          label: 'Yüklü Rüya Arşivi',
+                          value: '${status?.dreamCount ?? 0} gerçek rüya',
+                        ),
+                        _StatusLine(
+                          label: 'Yapay Zeka Motoru',
+                          value: status?.hasOnnxModels == true
+                              ? 'INT8 ONNX (Tam Çevrimdışı)'
+                              : 'Yerleşik Önizleme',
+                        ),
+                        _StatusLine(
+                          label: 'Paket Sürümü',
+                          value: status?.version ?? '-',
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 18),
+
+                // Ana başlama butonu
+                ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: CosmicTheme.starGold,
+                    foregroundColor: CosmicTheme.deepSpace,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                  ),
+                  icon: const Icon(Icons.explore),
+                  label: Text(
+                    widget.isModalSettings
+                        ? 'Galaksiye Dön'
+                        : 'Kozmosu Keşfetmeye Başla',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 15.5,
+                    ),
+                  ),
+                  onPressed: state.isBusy
+                      ? null
+                      : () async {
+                          await notifier.markOnboardingComplete();
+                          if (widget.isModalSettings && context.mounted) {
+                            Navigator.of(context).pop();
+                          }
+                        },
+                ),
+                const SizedBox(height: 16),
+
+                // Gelişmiş / Harici paket güncelleme
+                Card(
+                  child: ExpansionTile(
+                    initiallyExpanded: widget.isModalSettings,
+                    shape: const Border(),
+                    collapsedShape: const Border(),
+                    title: const Text(
+                      'Gelişmiş: Harici Paket Güncelleme',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 13.5,
+                      ),
+                    ),
+                    subtitle: const Text(
+                      'Yeni eğitilmiş .tar.gz veya URL paketi yükleyin',
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        color: CosmicTheme.mutedText,
+                      ),
+                    ),
+                    childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                    children: [
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          icon: const Icon(Icons.folder_open),
+                          label: const Text('Telefondan .tar.gz Paketi Seç'),
+                          onPressed: state.isBusy
+                              ? null
+                              : () async {
+                                  final picked = await FilePicker.pickFile(
+                                    dialogTitle:
+                                        'dream_atlas_mobile_bundle_v1.tar.gz seçin',
+                                    type: FileType.custom,
+                                    allowedExtensions: ['gz', 'tgz'],
+                                  );
+                                  if (picked?.path == null) return;
+                                  await notifier
+                                      .importBundleTarGz(picked!.path!);
+                                },
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      TextField(
+                        controller: _urlCtrl,
+                        decoration: const InputDecoration(
+                          hintText:
+                              'https://.../dream_atlas_mobile_bundle_v1.tar.gz',
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          icon: const Icon(Icons.cloud_download_outlined),
+                          label: const Text('Bağlantıdan İndir ve SHA-256 Doğrula'),
+                          onPressed: state.isBusy
+                              ? null
+                              : () async {
+                                  final url = _urlCtrl.text.trim();
+                                  if (url.isEmpty) return;
+                                  await notifier.downloadBundleUrl(url);
+                                },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                if (state.statusMessage != null || state.isBusy) ...[
+                  const SizedBox(height: 12),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: CosmicTheme.starGold,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Flexible(
+                        child: Text(
+                          state.statusMessage ?? 'İşleniyor...',
+                          style: const TextStyle(fontSize: 12.5),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+                if (state.errorMessage != null) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    state.errorMessage!,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Colors.redAccent,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+
+                if (widget.isModalSettings) ...[
+                  const SizedBox(height: 20),
+                  const Divider(color: Colors.white12),
+                  const SizedBox(height: 10),
+                  TextButton.icon(
+                    style: TextButton.styleFrom(
+                      foregroundColor: Colors.redAccent,
+                    ),
+                    icon: const Icon(Icons.delete_forever_outlined),
+                    label: Text(
+                      'Kişisel Rüya Günlüğümü Temizle (${state.journalEntries.length} kayıt)',
+                    ),
+                    onPressed: state.journalEntries.isEmpty
+                        ? null
+                        : () => _confirmClearJournal(context, notifier),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _confirmClearJournal(
+    BuildContext context,
+    AtlasController notifier,
+  ) async {
+    final approved = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: CosmicTheme.nebulaSurface,
+        title: const Text('Tüm Günlük Kayıtları Silinsin mi?'),
+        content: const Text(
+          'Cihazınızda saklanan tüm kişisel rüya kayıtları ve takımyıldızı noktaları kalıcı olarak silinecek. Bu işlem geri alınamaz.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Vazgeç'),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.redAccent,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Kalıcı Olarak Sil'),
+          ),
+        ],
+      ),
+    );
+    if (approved == true) {
+      await notifier.clearAllLocalData();
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Yerel rüya günlüğü temizlendi.')),
+        );
+      }
+    }
+  }
+}
+
+class _StatusLine extends StatelessWidget {
+  const _StatusLine({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              label,
+              style: const TextStyle(
+                color: CosmicTheme.mutedText,
+                fontSize: 12.5,
+              ),
+            ),
+          ),
+          Text(
+            value,
+            style: const TextStyle(
+              fontWeight: FontWeight.w600,
+              fontSize: 12.5,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
