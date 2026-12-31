@@ -57,32 +57,41 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (!widget.isModalSettings) ...[
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   Center(
                     child: Container(
-                      padding: const EdgeInsets.all(4),
+                      padding: const EdgeInsets.all(3),
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(28),
+                        borderRadius: BorderRadius.circular(30),
+                        border: Border.all(
+                          color: CosmicTheme.starGold.withValues(alpha: 0.65),
+                          width: 2,
+                        ),
                         boxShadow: [
                           BoxShadow(
                             color: CosmicTheme.starGold.withValues(alpha: 0.25),
-                            blurRadius: 28,
-                            spreadRadius: 2,
+                            blurRadius: 30,
+                            spreadRadius: 3,
+                          ),
+                          BoxShadow(
+                            color: CosmicTheme.cosmicCyan.withValues(alpha: 0.16),
+                            blurRadius: 42,
+                            spreadRadius: 1,
                           ),
                         ],
                       ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(24),
+                        borderRadius: BorderRadius.circular(26),
                         child: Image.asset(
                           'assets/images/app_logo.png',
-                          width: 112,
-                          height: 112,
+                          width: 108,
+                          height: 108,
                           fit: BoxFit.cover,
                         ),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 18),
                   const Text(
                     'Kolektif Rüya Atlası',
                     textAlign: TextAlign.center,
@@ -93,10 +102,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    '1930\'lardan günümüze 29.937 gerçek insan rüyasını 3B uzayda keşfet ve sabah rüyanın tarihsel ikizini bul.',
+                  Text(
+                    '1930\'lardan günümüze ${status?.dreamCount ?? 29937} gerçek insan rüyasını 3B uzayda keşfet ve sabah rüyanın tarihsel ikizini bul.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 13.5,
                       color: CosmicTheme.mutedText,
                       height: 1.45,
@@ -124,7 +133,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          '%100 Cihaz İçi Yapay Zeka · Rüyalarınız asla sunucuya gönderilmez veya paylaşılmaz. Tüm analiz ve günlük yalnızca telefonunuzda saklanır.',
+                          '%100 Cihaz İçi Yapay Zeka · Rüyalarınız asla telefonunuzdan dışarı çıkmaz. Tüm analiz ve günlük yalnızca cihazınızda saklanır.',
                           style: TextStyle(fontSize: 12, height: 1.38),
                         ),
                       ),
@@ -163,17 +172,17 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         ),
                         const SizedBox(height: 10),
                         _StatusLine(
-                          label: 'Yüklü Rüya Arşivi',
-                          value: '${status?.dreamCount ?? 0} gerçek rüya',
+                          label: 'Yüklü Gerçek Rüya Sayısı',
+                          value: '${status?.dreamCount ?? 0} rüya',
                         ),
                         _StatusLine(
                           label: 'Yapay Zeka Motoru',
                           value: status?.hasOnnxModels == true
-                              ? 'INT8 ONNX (Tam Çevrimdışı)'
-                              : 'Yerleşik Önizleme',
+                              ? 'INT8 ONNX (Tam Kalite · Çevrimdışı)'
+                              : 'Hazırlanıyor',
                         ),
                         _StatusLine(
-                          label: 'Paket Sürümü',
+                          label: 'Arşiv Sürümü',
                           value: status?.version ?? '-',
                         ),
                       ],
@@ -211,79 +220,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           }
                         },
                 ),
-                const SizedBox(height: 16),
-
-                // Gelişmiş / Harici paket güncelleme
-                Card(
-                  child: ExpansionTile(
-                    initiallyExpanded: widget.isModalSettings,
-                    shape: const Border(),
-                    collapsedShape: const Border(),
-                    title: const Text(
-                      'Gelişmiş: Harici Paket Güncelleme',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 13.5,
-                      ),
-                    ),
-                    subtitle: const Text(
-                      'Yeni eğitilmiş .tar.gz veya URL paketi yükleyin',
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        color: CosmicTheme.mutedText,
-                      ),
-                    ),
-                    childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                    children: [
-                      SizedBox(
-                        width: double.infinity,
-                        child: OutlinedButton.icon(
-                          icon: const Icon(Icons.folder_open),
-                          label: const Text('Telefondan .tar.gz Paketi Seç'),
-                          onPressed: state.isBusy
-                              ? null
-                              : () async {
-                                  final picked = await FilePicker.pickFile(
-                                    dialogTitle:
-                                        'dream_atlas_mobile_bundle_v1.tar.gz seçin',
-                                    type: FileType.custom,
-                                    allowedExtensions: ['gz', 'tgz'],
-                                  );
-                                  if (picked?.path == null) return;
-                                  await notifier
-                                      .importBundleTarGz(picked!.path!);
-                                },
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      TextField(
-                        controller: _urlCtrl,
-                        decoration: const InputDecoration(
-                          hintText:
-                              'https://.../dream_atlas_mobile_bundle_v1.tar.gz',
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      SizedBox(
-                        width: double.infinity,
-                        child: OutlinedButton.icon(
-                          icon: const Icon(Icons.cloud_download_outlined),
-                          label: const Text('Bağlantıdan İndir ve SHA-256 Doğrula'),
-                          onPressed: state.isBusy
-                              ? null
-                              : () async {
-                                  final url = _urlCtrl.text.trim();
-                                  if (url.isEmpty) return;
-                                  await notifier.downloadBundleUrl(url);
-                                },
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                const SizedBox(height: 14),
 
                 if (state.statusMessage != null || state.isBusy) ...[
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 8),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -304,9 +244,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       ),
                     ],
                   ),
+                  const SizedBox(height: 8),
                 ],
                 if (state.errorMessage != null) ...[
-                  const SizedBox(height: 12),
                   Text(
                     state.errorMessage!,
                     textAlign: TextAlign.center,
@@ -315,12 +255,79 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       fontSize: 12,
                     ),
                   ),
+                  const SizedBox(height: 8),
                 ],
+
+                // Gelişmiş harici paket güncelleme
+                Card(
+                  child: ExpansionTile(
+                    initiallyExpanded: false,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    collapsedShape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    title: const Text(
+                      'Gelişmiş: Harici Paket Güncelleme (.tar.gz / URL)',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    subtitle: const Text(
+                      'Özel Colab paketi yüklemek isterseniz açın',
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: CosmicTheme.mutedText,
+                      ),
+                    ),
+                    childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                    children: [
+                      OutlinedButton.icon(
+                        icon: const Icon(Icons.folder_open),
+                        label: const Text('Telefondan .tar.gz Seç'),
+                        onPressed: state.isBusy
+                            ? null
+                            : () async {
+                                final picked = await FilePicker.pickFile(
+                                  dialogTitle:
+                                      'dream_atlas_mobile_bundle_v1.tar.gz seçin',
+                                  type: FileType.custom,
+                                  allowedExtensions: ['gz', 'tgz'],
+                                );
+                                if (picked?.path == null) return;
+                                await notifier.importBundleTarGz(picked!.path!);
+                              },
+                      ),
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: _urlCtrl,
+                        decoration: const InputDecoration(
+                          hintText:
+                              'https://.../dream_atlas_mobile_bundle_v1.tar.gz',
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      OutlinedButton.icon(
+                        icon: const Icon(Icons.cloud_download_outlined),
+                        label: const Text('URL\'den İndir ve SHA-256 Doğrula'),
+                        onPressed: state.isBusy
+                            ? null
+                            : () async {
+                                final url = _urlCtrl.text.trim();
+                                if (url.isEmpty) return;
+                                await notifier.downloadBundleUrl(url);
+                              },
+                      ),
+                    ],
+                  ),
+                ),
 
                 if (widget.isModalSettings) ...[
                   const SizedBox(height: 20),
                   const Divider(color: Colors.white12),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
                   TextButton.icon(
                     style: TextButton.styleFrom(
                       foregroundColor: Colors.redAccent,

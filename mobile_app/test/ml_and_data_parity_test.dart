@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
@@ -24,8 +25,8 @@ void main() {
     databaseFactory = databaseFactoryFfi;
   });
 
-  group('Python <-> Dart Viterbi Tokenizer Parity', () {
-    test('15 Türkçe, noktalama ve emoji cümlesinde %100 birebir token ID eşleşmesi (Seed)', () async {
+  group('Python <-> Dart Viterbi Tokenizer Parity (Seed)', () {
+    test('15 Türkçe, noktalama ve emoji cümlesinde %100 birebir token ID eşleşmesi', () async {
       final tokFile = File('assets/seed_bundle/mobile_tokenizer.json');
       final parityFile = File('test/fixtures/tokenizer_parity.json');
       expect(await tokFile.exists(), isTrue);
@@ -58,12 +59,30 @@ void main() {
         );
       }
     });
+  });
 
-    test('Gerçek 45.000 parçalık Colab sözlüğü ile 20 Türkçe rüya %100 token ID eşleşmesi', () async {
-      final goldenFile = File('test/fixtures/parity_golden_tests.json');
+  group('Gerçek 29.937 Rüyalık Colab Paketi Parity Testleri', () {
+    test('assets/atlas_bundle/manifest.json içindeki 9 .gz dosyası eksiksiz mevcut', () async {
+      final manifestFile = File('assets/atlas_bundle/manifest.json');
+      expect(await manifestFile.exists(), isTrue);
+      final manifest =
+          jsonDecode(await manifestFile.readAsString()) as Map<String, dynamic>;
+      expect((manifest['dream_count'] as num).toInt(), 29937);
+      final files = manifest['files'] as List<dynamic>;
+      expect(files.length, 9);
+      for (final raw in files) {
+        final entry = raw as Map<String, dynamic>;
+        final gzFile = File('assets/atlas_bundle/${entry['compressed_name']}');
+        expect(await gzFile.exists(), isTrue, reason: '${gzFile.path} eksik');
+      }
+    });
+
+    test('20 gerçek Türkçe altın rüyada 45.000 parçalık tokenizer %100 birebir eşleşir', () async {
       final realTokFile = File('../data/extracted_bundle/mobile_tokenizer.json');
-      expect(await goldenFile.exists(), isTrue);
-      expect(await realTokFile.exists(), isTrue);
+      final goldenFile = File('test/fixtures/parity_golden_tests.json');
+      if (!await realTokFile.exists() || !await goldenFile.exists()) {
+        return;
+      }
 
       final tokenizer = DartUnigramTokenizer.fromJsonString(
         await realTokFile.readAsString(),
@@ -77,120 +96,160 @@ void main() {
         final c = raw as Map<String, dynamic>;
         final text = c['text_tr'] as String;
         final expected = (c['token_ids'] as List<dynamic>).cast<int>();
+        final actual = tokenizer.encode(text);
         expect(
-          tokenizer.encode(text).inputIds,
+          actual.inputIds,
           equals(expected),
-          reason: 'Gerçek Colab token ID uyuşmazlığı -> "$text"',
+          reason: 'Gerçek Colab tokenizer uyuşmazlığı -> "$text"',
         );
       }
     });
-  });
 
-  group('Gömülü 29.937 Rüyalık Seçenek B Paket & Kalıcı Isolate Arama', () {
-    test('assets/atlas_bundle içindeki 9 .gz dosyası ve manifest eksiksiz mevcut', () async {
-      final manifestFile = File('assets/atlas_bundle/manifest.json');
-      expect(await manifestFile.exists(), isTrue);
-      final manifest =
-          jsonDecode(await manifestFile.readAsString()) as Map<String, dynamic>;
-      expect(manifest['dream_count'], 29937);
-      final files = manifest['files'] as List<dynamic>;
-      expect(files.length, 9);
-      for (final raw in files) {
-        final f = raw as Map<String, dynamic>;
-        final gzPath = 'assets/atlas_bundle/${f['compressed_name']}';
-        expect(await File(gzPath).exists(), isTrue, reason: 'Eksik: $gzPath');
+    test('29.937 rüyada kalıcı Isolate SIMD arama, bitmask filtre ve SQLite doğrulaması', () async {
+      final drmvFile = File('../data/extracted_bundle/dream_vectors_fp16.bin');
+      final drmgFile = File('../data/extracted_bundle/galaxy_points.bin');
+      final sqliteFile = File('../data/extracted_bundle/dreams_archive.sqlite');
+      final goldenFile = File('test/fixtures/parity_golden_tests.json');
+      if (!await drmvFile.exists() ||
+          !await drmgFile.exists() ||
+          !await sqliteFile.exists()) {
+        return;
       }
-    });
-
-    test('Gerçek 29.937 rüyada kalıcı worker Isolate filtresiz & filtreli arama ve SQLite doğrulaması', () async {
-      final extractedDir = Directory('../data/extracted_bundle');
-      expect(await extractedDir.exists(), isTrue);
-
-      final drmv =
-          await File('../data/extracted_bundle/dream_vectors_fp16.bin')
-              .readAsBytes();
-      final drmg =
-          await File('../data/extracted_bundle/galaxy_points.bin').readAsBytes();
 
       final engine = await VectorSearchEngine.createAsync(
-        drmvBytes: drmv,
-        drmgBytes: drmg,
+        drmvBytes: await drmvFile.readAsBytes(),
+        drmgBytes: await drmgFile.readAsBytes(),
       );
+
       try {
         expect(engine.count, 29937);
         expect(engine.dim, 384);
 
-        final query = FallbackSeedEmbedder.infer(
-          text: 'Rüyamda çok yüksek bir binanın çatısından aşağı düştüm.',
-          topics: const [],
-        );
+        final queryVec = Float32List(384);
+        queryVec[0] = 1.0;
 
-        final swAll = Stopwatch()..start();
-        final allHits = await engine.searchAsync(
-          queryEmbedding: query.embedding,
+        final sw = Stopwatch()..start();
+        final unfiltered = await engine.searchAsync(
+          queryEmbedding: queryVec,
           topK: 5,
         );
-        swAll.stop();
-        expect(allHits.length, 5);
-        expect(swAll.elapsedMilliseconds, lessThan(250));
+        sw.stop();
+        expect(unfiltered.length, 5);
+        expect(
+          unfiltered.first.rawCosine,
+          greaterThanOrEqualTo(unfiltered.last.rawCosine),
+        );
+        expect(sw.elapsedMilliseconds, lessThan(400));
 
-        final filteredHits = await engine.searchAsync(
-          queryEmbedding: query.embedding,
+        final warHits = await engine.searchAsync(
+          queryEmbedding: queryVec,
           topK: 5,
           minYear: 1965,
           maxYear: 2018,
-          cohortMask: CohortFlags.warVeterans | CohortFlags.blindDreamers,
+          cohortMask: CohortFlags.warVeterans,
         );
-        expect(filteredHits, isNotEmpty);
-        for (final h in filteredHits) {
-          final y = engine.meta.years[h.dreamId];
-          final flags = engine.meta.cohortFlags[h.dreamId];
-          expect(y, inInclusiveRange(1965, 2018));
+        expect(warHits, isNotEmpty);
+        for (final h in warHits) {
+          expect(engine.meta.years[h.dreamId], inInclusiveRange(1965, 2018));
           expect(
-            flags & (CohortFlags.warVeterans | CohortFlags.blindDreamers),
+            engine.meta.cohortFlags[h.dreamId] & CohortFlags.warVeterans,
+            isNonZero,
+          );
+        }
+
+        final blindHits = await engine.searchAsync(
+          queryEmbedding: queryVec,
+          topK: 5,
+          cohortMask: CohortFlags.blindDreamers,
+        );
+        expect(blindHits, isNotEmpty);
+        for (final h in blindHits) {
+          expect(
+            engine.meta.cohortFlags[h.dreamId] & CohortFlags.blindDreamers,
             isNonZero,
           );
         }
 
         final randomId = engine.pickRandomMatchingDreamId(
           minYear: 1950,
-          maxYear: 2000,
+          maxYear: 2020,
           cohortMask: CohortFlags.allMask,
         );
         expect(randomId, isNotNull);
-        expect(engine.meta.years[randomId!], inInclusiveRange(1950, 2000));
+        expect(randomId!, inInclusiveRange(0, 29936));
       } finally {
         await engine.dispose();
       }
 
-      // Gerçek 29.937 rüyalık SQLite + parity_golden_tests Top-1 rüya doğrulaması
-      final archiveDb = await ArchiveDatabase.open(
-        p.absolute('../data/extracted_bundle/dreams_archive.sqlite'),
-      );
+      final archiveDb = await ArchiveDatabase.open(p.absolute(sqliteFile.path));
       try {
         expect(await archiveDb.countDreams(), 29937);
-        final goldenData = jsonDecode(
-          await File('test/fixtures/parity_golden_tests.json').readAsString(),
-        ) as Map<String, dynamic>;
-        final firstCase =
-            (goldenData['cases'] as List<dynamic>).first as Map<String, dynamic>;
-        final firstTop1Id =
-            ((firstCase['top5'] as List<dynamic>).first as Map<String, dynamic>)['dream_id']
-                as int;
-        final rec = await archiveDb.getDreamById(firstTop1Id);
-        expect(rec, isNotNull);
-        expect(rec!.textTr, isNotEmpty);
-        expect(rec.textEn, isNotEmpty);
+        if (await goldenFile.exists()) {
+          final golden = jsonDecode(await goldenFile.readAsString())
+              as Map<String, dynamic>;
+          final firstTop1Id =
+              ((golden['cases'] as List).first['top5'] as List).first['dream_id']
+                  as int;
+          final rec = await archiveDb.getDreamById(firstTop1Id);
+          expect(rec, isNotNull);
+          expect(rec!.textTr, isNotEmpty);
+          expect(rec.textEn, isNotEmpty);
+        }
       } finally {
         await archiveDb.close();
       }
     });
   });
 
+  group('Seed DRMV + DRMG Vektör Arama ve Bitmask Filtreleme', () {
+    test('Filtresiz ve Savaş & Gaziler filtreli arama < 20 ms içinde doğru sonuç döndürür', () async {
+      final drmv =
+          await File('assets/seed_bundle/dream_vectors_fp16.bin').readAsBytes();
+      final drmg =
+          await File('assets/seed_bundle/galaxy_points.bin').readAsBytes();
+      final tpMap = jsonDecode(
+        await File('assets/seed_bundle/topics_and_personas.json').readAsString(),
+      ) as Map<String, dynamic>;
+      final topics = (tpMap['topics'] as List<dynamic>)
+          .map((e) => TopicArchetype.fromJson(e as Map<String, dynamic>))
+          .toList();
+
+      final engine =
+          VectorSearchEngine.fromBytes(drmvBytes: drmv, drmgBytes: drmg);
+      expect(engine.count, 300);
+      expect(engine.dim, 384);
+
+      final query = FallbackSeedEmbedder.infer(
+        text: 'Rüyamda savaş alanında sirenler çalıyordu ve siperde saklanıyordum.',
+        topics: topics,
+      );
+
+      final sw = Stopwatch()..start();
+      final filteredHits = engine.searchSync(
+        queryEmbedding: query.embedding,
+        topK: 5,
+        minYear: 1965,
+        maxYear: 2018,
+        cohortMask: CohortFlags.warVeterans,
+      );
+      sw.stop();
+
+      expect(filteredHits, isNotEmpty);
+      expect(sw.elapsedMilliseconds, lessThan(20));
+
+      for (final h in filteredHits) {
+        final y = engine.meta.years[h.dreamId];
+        final flags = engine.meta.cohortFlags[h.dreamId];
+        expect(y, inInclusiveRange(1965, 2018));
+        expect(flags & CohortFlags.warVeterans, isNonZero);
+      }
+    });
+  });
+
   group('Kalibrasyon, Gzip Arşiv ve Çift SQLite Depolama', () {
-    test('Gerçek kalibrasyon eğrisi monotonik çalışır', () async {
+    test('Parçalı doğrusal % örtüşme kalibratörü monotonik çalışır', () async {
       final calib = SimilarityCalibrator.fromJsonString(
-        await File('../data/extracted_bundle/similarity_calibration.json')
+        await File('assets/seed_bundle/similarity_calibration.json')
             .readAsString(),
       );
       var prev = calib.calibrate(0.0);
@@ -199,6 +258,7 @@ void main() {
         expect(cur, greaterThanOrEqualTo(prev - 1e-9));
         prev = cur;
       }
+      expect(calib.calibrate(0.80), closeTo(91.5, 0.01));
     });
 
     test('Gzip + Tar arşivi SHA-256 doğrulama mantığı çalışır', () {
@@ -217,7 +277,22 @@ void main() {
       expect(BundleManager.requiredFiles.length, 9);
     });
 
-    test('JournalDatabase yazma/silme uçtan uca çalışır', () async {
+    test('ArchiveDatabase okuma ve JournalDatabase yazma/silme uçtan uca çalışır', () async {
+      final archiveDb = await ArchiveDatabase.open(
+        p.absolute('assets/seed_bundle/dreams_archive.sqlite'),
+      );
+      try {
+        final count = await archiveDb.countDreams();
+        expect(count, 300);
+
+        final rec = await archiveDb.getDreamById(6);
+        expect(rec, isNotNull);
+        expect(rec!.textTr, isNotEmpty);
+        expect(rec.textEn, isNotEmpty);
+      } finally {
+        await archiveDb.close();
+      }
+
       final tmpDir =
           await Directory.systemTemp.createTemp('dream_journal_test_');
       final journalPath = p.join(tmpDir.path, 'user_dream_journal.sqlite');

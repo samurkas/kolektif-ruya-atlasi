@@ -1,30 +1,32 @@
-# Python & Colab caches
-__pycache__/
-*.py[cod]
-*$py.class
-.ipynb_checkpoints/
-
-# Large intermediate / duplicate data artifacts (compressed mobile bundle is kept in mobile_app/assets/atlas_bundle/)
-data/extracted_bundle/
-data/dream_atlas_mobile_bundle_v1.tar.gz
-
-# Flutter & Dart build artifacts
+# Build & Flutter artifacts
+mobile_app/build/
 mobile_app/.dart_tool/
 mobile_app/.flutter-plugins
 mobile_app/.flutter-plugins-dependencies
-mobile_app/build/
 mobile_app/.idea/
 mobile_app/*.iml
 mobile_app/android/.gradle/
 mobile_app/android/local.properties
-mobile_app/android/captures/
-mobile_app/android/gradlew.bat.bak
+mobile_app/android/*.iml
+mobile_app/android/app/debug/
+mobile_app/android/app/profile/
+mobile_app/android/app/release/
 mobile_app/ios/Pods/
 mobile_app/ios/.symlinks/
 mobile_app/ios/Flutter/ephemeral/
 
-# Signing keys & secrets (NEVER commit)
+# Signing secrets (NEVER commit)
 mobile_app/android/key.properties
 *.jks
 *.keystore
-.env
+*.p12
+
+# Large duplicate raw/archive data (canonical compressed bundle is in mobile_app/assets/atlas_bundle/)
+data/extracted_bundle/
+data/dream_atlas_mobile_bundle_v1.tar.gz
+
+# Python & OS
+**/__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

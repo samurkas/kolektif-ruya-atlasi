@@ -65,7 +65,7 @@ class _PersonalJournalScreenState extends ConsumerState<PersonalJournalScreen> {
         emoAvg[k] = (sum / state.journalEntries.length).clamp(0.0, 1.0);
       }
     }
-    var topEmo = '—';
+    String topEmo = '—';
     var topEmoVal = -1.0;
     for (final entry in emoAvg.entries) {
       if (entry.value > topEmoVal) {
@@ -93,12 +93,12 @@ class _PersonalJournalScreenState extends ConsumerState<PersonalJournalScreen> {
       ),
       body: SafeArea(
         child: state.journalEntries.isEmpty
-            ? const Center(
+            ? Center(
                 child: Padding(
-                  padding: EdgeInsets.all(28),
+                  padding: const EdgeInsets.all(28),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
-                    children: [
+                    children: const [
                       Icon(
                         Icons.nights_stay_outlined,
                         size: 56,
@@ -129,6 +129,7 @@ class _PersonalJournalScreenState extends ConsumerState<PersonalJournalScreen> {
             : ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
+                  // Özet istatistik kartları
                   Row(
                     children: [
                       Expanded(
@@ -193,69 +194,6 @@ class _PersonalJournalScreenState extends ConsumerState<PersonalJournalScreen> {
                   ),
                   const SizedBox(height: 14),
 
-                  // Tekrarlayan Arketipler
-                  if (sortedTopics.isNotEmpty)
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(14),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              'Tekrarlayan Sembolik Arketipler',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w700,
-                                fontSize: 13.5,
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            for (final tc in sortedTopics.take(4))
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 7),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        Expanded(
-                                          child: Text(
-                                            state.topicForId(tc.key)?.titleTr ??
-                                                'Rüya Kümesi #${tc.key}',
-                                            style: const TextStyle(
-                                              fontSize: 11.5,
-                                            ),
-                                          ),
-                                        ),
-                                        Text(
-                                          '${tc.value} rüya',
-                                          style: const TextStyle(
-                                            fontSize: 11,
-                                            color: CosmicTheme.cosmicCyan,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 3),
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.circular(4),
-                                      child: LinearProgressIndicator(
-                                        value: tc.value /
-                                            state.journalEntries.length,
-                                        minHeight: 6,
-                                        backgroundColor: Colors.white10,
-                                        color: CosmicTheme.cosmicCyan,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  const SizedBox(height: 12),
-
                   // Ortalama Duygu Profili
                   Card(
                     child: Padding(
@@ -312,6 +250,71 @@ class _PersonalJournalScreenState extends ConsumerState<PersonalJournalScreen> {
                       ),
                     ),
                   ),
+
+                  // Tekrarlayan Arketipler
+                  if (sortedTopics.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(14),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Tekrarlayan Arketiplerin',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13.5,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            for (final item in sortedTopics.take(4))
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 7),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            state.topicForId(item.key)?.titleTr ??
+                                                'Arketip #${item.key}',
+                                            style: const TextStyle(
+                                              fontSize: 11.5,
+                                            ),
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                        Text(
+                                          '${item.value} rüya',
+                                          style: const TextStyle(
+                                            fontSize: 11,
+                                            color: CosmicTheme.cosmicCyan,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 3),
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(4),
+                                      child: LinearProgressIndicator(
+                                        value: item.value /
+                                            state.journalEntries.length,
+                                        minHeight: 6,
+                                        backgroundColor: Colors.white10,
+                                        color: CosmicTheme.softViolet,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 14),
 
                   TextField(
@@ -329,7 +332,11 @@ class _PersonalJournalScreenState extends ConsumerState<PersonalJournalScreen> {
                       entry: entry,
                       topicTitle:
                           state.topicForId(entry.topicId)?.titleTr ?? 'Rüya',
-                      onTap: () => _openEntryOptions(context, entry),
+                      onTap: () => _openEntryDetailSheet(
+                        context,
+                        entry,
+                        state.topicForId(entry.topicId)?.titleTr ?? 'Rüya',
+                      ),
                       onDelete: entry.id == null
                           ? null
                           : () => notifier.deleteJournalEntry(entry.id!),
@@ -340,34 +347,72 @@ class _PersonalJournalScreenState extends ConsumerState<PersonalJournalScreen> {
     );
   }
 
-  Future<void> _openEntryOptions(
+  Future<void> _openEntryDetailSheet(
     BuildContext context,
     JournalEntry entry,
+    String topicTitle,
   ) async {
-    await showModalBottomSheet<void>(
+    final d = entry.createdAt;
+    final dateStr =
+        '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year}';
+
+    final goTwin = await showModalBottomSheet<bool>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: CosmicTheme.nebulaSurface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (ctx) {
         return Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
+                '$dateStr · $topicTitle',
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: CosmicTheme.cosmicCyan,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
                 entry.title,
                 style: const TextStyle(
-                  fontSize: 16.5,
+                  fontSize: 18,
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 10),
               Text(
                 entry.dreamText,
-                style: const TextStyle(fontSize: 13.5, height: 1.45),
+                style: const TextStyle(fontSize: 14, height: 1.5),
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: CosmicTheme.starGold.withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      'Tarihsel İkiz Örtüşmesi: %${entry.matchPercent.toStringAsFixed(0)}',
+                      style: const TextStyle(
+                        color: CosmicTheme.starGold,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 16),
               ElevatedButton.icon(
@@ -375,22 +420,26 @@ class _PersonalJournalScreenState extends ConsumerState<PersonalJournalScreen> {
                   backgroundColor: CosmicTheme.starGold,
                   foregroundColor: CosmicTheme.deepSpace,
                   padding: const EdgeInsets.symmetric(vertical: 13),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
                 ),
-                icon: const Icon(Icons.explore),
+                icon: const Icon(Icons.auto_awesome),
                 label: const Text(
-                  'Tarihsel Rüya İkizine Odaklan',
+                  'Tarihsel İkiz Yıldızına Git',
                   style: TextStyle(fontWeight: FontWeight.w700),
                 ),
-                onPressed: () {
-                  Navigator.of(ctx).pop();
-                  Navigator.of(context).pop(entry.bestTwinDreamId);
-                },
+                onPressed: () => Navigator.of(ctx).pop(true),
               ),
             ],
           ),
         );
       },
     );
+
+    if (goTwin == true && context.mounted) {
+      Navigator.of(context).pop(entry.bestTwinDreamId);
+    }
   }
 }
 

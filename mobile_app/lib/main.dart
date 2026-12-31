@@ -24,53 +24,107 @@ class KolektifRuyaAtlasiApp extends ConsumerWidget {
 
     Widget home;
     if (state.isInitializing && state.bundleStatus == null) {
-      final prog = state.initProgress.clamp(0.0, 1.0);
+      final pct = (state.initProgress * 100).round().clamp(0, 100);
       home = Scaffold(
         backgroundColor: CosmicTheme.deepSpace,
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 36),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: Image.asset(
-                    'assets/images/app_logo.png',
-                    width: 104,
-                    height: 104,
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                const SizedBox(height: 22),
-                const Text(
-                  'Kolektif Rüya Atlası',
-                  style: TextStyle(
-                    fontSize: 21,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.3,
-                  ),
-                ),
-                const SizedBox(height: 18),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: LinearProgressIndicator(
-                    value: prog > 0.01 ? prog : null,
-                    minHeight: 6,
-                    backgroundColor: Colors.white12,
-                    color: CosmicTheme.starGold,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  state.statusMessage ?? '29.937 rüya arşivi hazırlanıyor...',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: CosmicTheme.mutedText,
-                    fontSize: 12.5,
-                  ),
-                ),
+        body: DecoratedBox(
+          decoration: const BoxDecoration(
+            gradient: RadialGradient(
+              center: Alignment(0, -0.2),
+              radius: 1.0,
+              colors: [
+                Color(0xFF172047),
+                CosmicTheme.deepSpace,
               ],
+            ),
+          ),
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 36),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(3),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(28),
+                      border: Border.all(
+                        color: CosmicTheme.starGold.withValues(alpha: 0.45),
+                        width: 1.5,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: CosmicTheme.starGold.withValues(alpha: 0.18),
+                          blurRadius: 28,
+                          spreadRadius: 2,
+                        ),
+                      ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(24),
+                      child: Image.asset(
+                        'assets/images/app_logo.png',
+                        width: 104,
+                        height: 104,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 22),
+                  const Text(
+                    'Kolektif Rüya Atlası',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  const Text(
+                    '29.937 Tarihsel Rüya · %100 Cihaz İçi',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: CosmicTheme.cosmicCyan,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 22),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: LinearProgressIndicator(
+                      value: state.initProgress > 0 ? state.initProgress : null,
+                      minHeight: 7,
+                      backgroundColor: Colors.white12,
+                      color: CosmicTheme.starGold,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          state.statusMessage ?? 'Kozmos hazırlanıyor...',
+                          style: const TextStyle(
+                            color: CosmicTheme.mutedText,
+                            fontSize: 12,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        '%$pct',
+                        style: const TextStyle(
+                          color: CosmicTheme.starGold,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),

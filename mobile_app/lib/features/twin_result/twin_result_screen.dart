@@ -44,28 +44,41 @@ class _TwinResultScreenState extends ConsumerState<TwinResultScreen> {
     _isSaved = widget.initiallySaved;
   }
 
-  String _buildWhyMatchedText(
+  String _buildWhyMatchedSummary(
     DreamRecord dream,
     TopicArchetype? topic,
-    TopicArchetype? userTopic,
   ) {
     final userEmo = widget.analysis.inference.emotions;
+    final twinEmo = dream.emotions;
     var bestAxis = EmotionAxes.keys.first;
-    var bestScore = -1.0;
+    var bestJoint = -1.0;
     for (final k in EmotionAxes.keys) {
-      final combined = (userEmo[k] ?? 0.0) + (dream.emotions[k] ?? 0.0);
-      if (combined > bestScore) {
-        bestScore = combined;
+      final joint = (userEmo[k] ?? 0.0) * (twinEmo[k] ?? 0.0);
+      if (joint > bestJoint) {
+        bestJoint = joint;
         bestAxis = k;
       }
     }
-    final emoLabel = EmotionAxes.labelsTr[bestAxis] ?? bestAxis;
-    final archLabel = topic?.titleTr ?? userTopic?.titleTr ?? 'Kolektif Arketip';
-    final symList = dream.symbols.take(3).map((s) => '#$s').join(', ');
-    final symPart = symList.isNotEmpty
-        ? ' ve ortak $symList imgeleri'
-        : '';
-    return 'İki rüya da "$archLabel" sembolik kümesinde buluşuyor; baskın "$emoLabel" duygusu$symPart üzerinden 384 boyutlu semantik uzayda yüksek yakınlık kuruyor.';
+    final axisLabel = EmotionAxes.labelsTr[bestAxis] ?? bestAxis;
+    final topicLabel = topic?.titleTr ?? 'kolektif sembol alanı';
+    final syms = dream.symbols.take(3).map((s) => '"$s"').join(', ');
+    if (syms.isNotEmpty) {
+      return 'Her iki rüya da özellikle $axisLabel ekseninde güçlü bir rezonans paylaşıyor ve "$topicLabel" kümesinde ($syms) ortak sembolik motifler etrafında buluşuyor.';
+    }
+    return 'Her iki rüya da $axisLabel duygusal tonu ve "$topicLabel" arketipi ekseninde yakın semantik bağ kuruyor.';
+  }
+
+  Future<void> _copyShareSummary(TwinMatchResult match) async {
+    final text =
+        "Kolektif Rüya Atlası'nda sabah rüyam, ${match.dream.personaSentenceTr} rüyasıyla %${match.matchPercent.toStringAsFixed(0)} örtüştü!";
+    await Clipboard.setData(ClipboardData(text: text));
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Paylaşılabilir rüya ikizi özeti panoya kopyalandı.'),
+        ),
+      );
+    }
   }
 
   @override
@@ -74,28 +87,16 @@ class _TwinResultScreenState extends ConsumerState<TwinResultScreen> {
     final match = widget.analysis.matches[_selectedIdx];
     final dream = match.dream;
     final topic = state.topicForId(dream.topicId);
-    final userTopic =
-        state.topicForId(widget.analysis.inference.predictedTopicId);
+    final userTopic = state.topicForId(widget.analysis.inference.predictedTopicId);
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Tarihsel Rüya İkizi'),
         actions: [
           IconButton(
-            tooltip: 'Paylaşılabilir Özeti Kopyala',
+            tooltip: 'Özeti Kopyala',
             icon: const Icon(Icons.copy_all_outlined),
-            onPressed: () async {
-              final summary =
-                  'Kolektif Rüya Atlası: Rüyam, ${dream.personaSentenceTr} rüyasıyla %${match.matchPercent.toStringAsFixed(0)} örtüşüyor! (${dream.yearDisplay} · ${topic?.titleTr ?? "Rüya Arketipi"})';
-              await Clipboard.setData(ClipboardData(text: summary));
-              if (mounted) {
-                ScaffoldMessenger.of(this.context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Rüya İkizi özeti panoya kopyalandı.'),
-                  ),
-                );
-              }
-            },
+            onPressed: () => _copyShareSummary(match),
           ),
         ],
       ),
@@ -108,7 +109,7 @@ class _TwinResultScreenState extends ConsumerState<TwinResultScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // 1. Manşet Örtüşme Kartı (animasyonlu sayaç)
+                    // 1. Manşet Örtüşme Kartı (Animasyonlu Sayaç)
                     Container(
                       padding: const EdgeInsets.all(18),
                       decoration: BoxDecoration(
@@ -145,16 +146,18 @@ class _TwinResultScreenState extends ConsumerState<TwinResultScreen> {
                                   begin: 0,
                                   end: match.matchPercent,
                                 ),
-                                duration: const Duration(milliseconds: 700),
+                                duration: const Duration(milliseconds: 850),
                                 curve: Curves.easeOutCubic,
-                                builder: (_, val, _) => Text(
-                                  '%${val.toStringAsFixed(0)}',
-                                  style: const TextStyle(
-                                    fontSize: 28,
-                                    fontWeight: FontWeight.w800,
-                                    color: CosmicTheme.starGold,
-                                  ),
-                                ),
+                                builder: (context, val, _) {
+                                  return Text(
+                                    '%${val.toStringAsFixed(0)}',
+                                    style: const TextStyle(
+                                      fontSize: 28,
+                                      fontWeight: FontWeight.w800,
+                                      color: CosmicTheme.starGold,
+                                    ),
+                                  );
+                                },
                               ),
                             ),
                           ),
@@ -180,9 +183,7 @@ class _TwinResultScreenState extends ConsumerState<TwinResultScreen> {
                               ),
                               _MetaBadge(
                                 icon: Icons.group_outlined,
-                                text: CohortFlags.describeFlags(
-                                  dream.cohortFlags,
-                                ),
+                                text: CohortFlags.describeFlags(dream.cohortFlags),
                               ),
                               _MetaBadge(
                                 icon: Icons.bolt,
@@ -196,32 +197,46 @@ class _TwinResultScreenState extends ConsumerState<TwinResultScreen> {
                     ),
                     const SizedBox(height: 12),
 
-                    // Neden Örtüşüyor? semantik açıklaması
+                    // Neden Örtüşüyor? Cihaz içi semantik özet kartı
                     Container(
-                      padding: const EdgeInsets.all(13),
+                      padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: CosmicTheme.cosmicCyan.withValues(alpha: 0.09),
+                        color: CosmicTheme.cosmicCyan.withValues(alpha: 0.10),
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: CosmicTheme.cosmicCyan.withValues(alpha: 0.3),
+                          color: CosmicTheme.cosmicCyan.withValues(alpha: 0.35),
                         ),
                       ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Icon(
-                            Icons.hub_outlined,
-                            size: 18,
+                            Icons.psychology_alt_outlined,
                             color: CosmicTheme.cosmicCyan,
+                            size: 20,
                           ),
-                          const SizedBox(width: 9),
+                          const SizedBox(width: 10),
                           Expanded(
-                            child: Text(
-                              _buildWhyMatchedText(dream, topic, userTopic),
-                              style: const TextStyle(
-                                fontSize: 12,
-                                height: 1.4,
-                              ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'Neden Örtüşüyor?',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 13,
+                                    color: CosmicTheme.cosmicCyan,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  _buildWhyMatchedSummary(dream, topic ?? userTopic),
+                                  style: const TextStyle(
+                                    fontSize: 12.5,
+                                    height: 1.4,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],

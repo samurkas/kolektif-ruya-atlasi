@@ -1,80 +1,80 @@
 <p align="center">
-  <img src="mobile_app/store_assets/play_store_icon_512.png" alt="Kolektif Rüya Atlası Logo" width="140" />
+  <img src="mobile_app/store_assets/play_store_icon_512.png" width="140" alt="Kolektif Rüya Atlası Logo" />
 </p>
 
-<h1 align="center">Kolektif Rüya Atlası (DreamBank)</h1>
+<h1 align="center">Kolektif Rüya Atlası</h1>
 
 <p align="center">
-  UC Santa Cruz <strong>DreamBank</strong> arşivindeki 1930'lardan günümüze <strong>29.937 gerçek insan rüyasını</strong> cep telefonunda 3B semantik bir galakside haritalayan, <strong>%100 cihaz içi (internetsiz)</strong> çalışan Flutter mobil uygulaması.
+  <strong>UC Santa Cruz DreamBank (29.937 gerçek insan rüyası) · %100 Cihaz İçi Yapay Zeka · 3B Semantik Galaksi</strong>
 </p>
 
 ---
 
-## Ne Yapar?
+## Nedir?
 
-- **Tarihsel Rüya İkizi:** Sabah yazdığınız Türkçe (veya İngilizce) rüyayı telefonun kendi işlemcisinde vektörleştirir ve *"Senin rüyan, 1964'te yaşamış 22 yaşındaki bir üniversite öğrencisinin rüyasıyla %91 örtüşüyor"* şeklinde tarihsel rüya ikizinizi bulur.
-- **3B Semantik Galaksi (Three.js + Özel GLSL Shader):** 29.937 rüya yıldızını tek *draw call* ile 60/120 FPS'te 3B uzayda çizer; rüya ikizinizle aranızda akan altın ışık köprüsü kurar.
-- **Dönem & Kohort Filtreleri:** 1910–2020 yıl aralığı sürgüsü ve 6 kohort (*Savaş & Gaziler, Görme Engelliler, 40+ Yıllık Günlükler, Öğrenciler & Gençler, Bilim & Sanat, Tümü*).
-- **Sembolik Arketipler & 5 Eksenli Duygu Radarı:** `BERTopic` sembol kümeleri, Türkçe/İngilizce arşiv metni geçişi ve 5 eksenli karşılaştırmalı duygu radar grafiği (*Korku/Kaygı, Hayret/Merak, Hüzün/Özlem, Öfke/Çatışma, Huzur/Neşe*).
-- **Kişisel Rüya Günlüğü & Takımyıldızı:** Kendi sabah rüyalarınızı cihaz içi SQLite'ta saklar ve 3B uzayda kendi yıldız takımyıldızınızı oluşturur.
-- **%100 Gizlilik & Sıfır API Maliyeti:** Tüm 29.937 rüya arşivi ve INT8 ONNX modelleri uygulamanın içine gömülüdür (Seçenek B); hiçbir rüya metni sunucuya çıkmaz.
+**Kolektif Rüya Atlası**, 1930'lardan günümüze farklı yaş, meslek ve dönemlerden insanların uyandıkları anda kaleme aldığı **29.937 gerçek rüyayı** cep telefonunda **3B interaktif bir uzaya** haritalayan çevrimdışı Flutter mobil uygulamasıdır.
+
+Kullanıcı sabah uyandığında gördüğü rüyayı Türkçe yazar. Telefonun kendi işlemcisi (INT8 ONNX + arka plan Isolate SIMD vektör arama) milisaniyeler içinde rüyayı 3B semantik uzaya yerleştirir ve tarihsel rüya ikizini bulur:
+
+> *"Senin rüyan, 1947–1950'de yaşamış 20'li yaşlarında bir üniversite öğrencisi erkeğinin rüyasıyla **%87 örtüşüyor**."*
+
+### Öne Çıkan Özellikler
+- **%100 Çevrimdışı & Sıfır API Maliyeti:** Tüm yapay zeka modelleri ve 29.937 rüya arşivi (`71 MB` gzip sıkıştırılmış gömülü paket) doğrudan uygulamanın içindedir. Rüyalar asla telefonda dışarı çıkmaz.
+- **3B Three.js WebGL Galaksi:** Özel GLSL shader ile 29.937 yıldızı tek *draw call*'da 60/120 FPS çizer; altın Bezier bağ ışını, akan enerji parçacıkları, seçili yıldız halkası ve kamera uçuşu içerir.
+- **Tarihsel Dönem & Kohort Filtreleri:** 1910–2020 yıl sürgüsü ve 6 kohort filtresi (*Savaş & Gaziler, Görme Engelliler, 40+ Yıllık Günlükler, Öğrenciler & Gençler, Bilim & Sanat, Tümü*).
+- **Sembolik Arketip & 5 Eksenli Duygu Radarı:** BERTopic ile çıkarılmış sembol kümeleri, TR/EN orijinal metin geçişi, *"Neden Örtüşüyor?"* özeti ve 5 eksenli karşılaştırmalı duygu radar grafiği.
+- **Kişisel Rüya Günlüğü & Takımyıldızı:** Kullanıcının kendi sabah rüyaları yerel SQLite veritabanında tutulur ve 3B galakside kişisel takımyıldızı olarak izlenir.
 
 ---
 
-## Mimari ve Dizin Yapısı
+## Proje Mimarisi
 
 ```text
 DreamBank/
-├── PLAN.md                              # Uçtan uca teknik mimari ve yol haritası
+├── colab/                               # Google Colab eğitim fabrikası (G4 / A100 uyumlu)
+│   ├── 00_TEK_TIKLA_COLAB_EGITIM.ipynb  # Tek tıkla tüm eğitim + paketleme
+│   ├── 01_data_prep_and_translation.ipynb
+│   ├── 02_bge_m3_distillation_and_onnx.ipynb
+│   ├── 03_bertopic_archetypes_and_emotions.ipynb
+│   ├── 04_umap3d_faiss_and_calibration.ipynb
+│   ├── 05_mobile_bundle_export.ipynb
+│   ├── build_notebooks.py
+│   └── verify_pipeline_specs.py
 ├── data/
-│   └── series_personas.json             # 89 DreamBank serisi için Türkçe persona & kohort sözlüğü
-├── colab/
-│   ├── 00_TEK_TIKLA_COLAB_EGITIM.ipynb  # Tek tıkla G4/A100 GPU Colab eğitim defteri
-│   ├── 01_..05_*.ipynb                  # Modüler veri, BGE-M3 damıtma, BERTopic, UMAP & paketleme defterleri
-│   ├── build_notebooks.py               # Notebook üretici
-│   └── verify_pipeline_specs.py         # AST, sözdizimi ve ikili format doğrulayıcı
+│   └── series_personas.json             # 89 DreamBank serisi için Türkçe persona sözlüğü
 ├── scripts/
-│   ├── package_embedded_bundle.py       # 29.937 rüyalık Colab paketini mobile_app/assets/atlas_bundle içine gömer
-│   ├── generate_seed_bundle.py          # Test/geliştirme tohum paketi ve parity fikstürü üretici
-│   └── generate_app_icons.py            # Yedek vektör/piksel ikon üretici
-└── mobile_app/                          # Flutter uygulaması (Öncelikli: Google Play Android v1.0)
-    ├── assets/atlas_bundle/             # Gömülü 29.937 rüya (.gz): ONNX, FP16 vektörler, DRMG, SQLite
-    ├── assets/galaxy_viewer/            # Çevrimdışı Three.js + GLSL 3B galaksi motoru
-    ├── lib/ml/                          # Saf Dart Viterbi Tokenizer, ONNX Runtime, kalıcı Isolate arama
-    ├── lib/features/                    # Onboarding, 3B Galaksi, Sabah Rüyası, İkiz Analiz & Günlük
-    ├── PRIVACY_POLICY_TR.md             # Google Play gizlilik politikası
-    └── GOOGLE_PLAY_RELEASE_GUIDE.md     # Upload keystore ve Play Console çıkış rehberi
+│   ├── package_embedded_bundle.py       # 29.937 rüyalık .gz gömülü paket hazırlayıcı
+│   ├── generate_seed_bundle.py          # Birim test fikstürü üreticisi
+│   └── generate_app_icons.py
+└── mobile_app/                          # Flutter (Öncelik: Google Play Android v1.0)
+    ├── assets/atlas_bundle/             # Gömülü 29.937 rüyalık sıkıştırılmış paket (71 MB)
+    ├── assets/galaxy_viewer/            # Çevrimdışı Three.js + GLSL shader
+    ├── lib/
+    │   ├── core/                        # Tema, kohort sabitleri, akışlı BundleManager
+    │   ├── data/                        # Modeller + salt-okunur arşiv & kişisel günlük SQLite
+    │   ├── galaxy_3d/                   # WebView köprüsü & Riverpod durum kontrolcüsü
+    │   ├── ml/                          # Saf Dart Viterbi Tokenizer, ONNX, kalıcı Isolate arama
+    │   └── features/                    # Onboarding, 3B Galaksi, Rüya Girişi, İkiz & Radar, Günlük
+    └── test/                            # Python <-> Dart %100 parity & SQLite & widget testleri
 ```
 
 ---
 
-## Yapay Zeka & Veri Hattı
+## Geliştirme ve Derleme
 
-1. **Veri Kaynakları:** `DReAMy-lib/DreamBank-dreams-en` + `gustavecortal/DreamBank-annotated` -> temizleme ve MinHash tekilleştirme sonrası **29.937 benzersiz rüya**.
-2. **Önceden Türkçe Çeviri:** `facebook/nllb-200-distilled-600M` (`CTranslate2`) ile tüm arşiv Colab'da önceden Türkçeye çevrilir (mobilde 0 ms çeviri gecikmesi).
-3. **Çapraz Dil Damıtma & Budama:** `BAAI/bge-m3` öğretmen modelden damıtılmış, TR+EN 45.000 token'a budanmış INT8 ONNX (`dream_encoder_int8.onnx`, ~39.4 MB açık / ~25.6 MB gzip).
-4. **Arketip, Duygu & 3B Uzay:** `BERTopic` sembolik kümeleri, `dream_heads.onnx` (5 duygu + arketip) ve `umap_3d_projector.onnx` (384-d → 3B `(x, y, z)`).
-5. **Cihaz İçi Arama:** Kalıcı arka plan Dart `Isolate` üzerinde Float16 lookup tablosu ve `uint16` kohort bitmask ile **< 20 ms** arama.
-
----
-
-## Yerel Geliştirme ve Derleme
-
-### Testler ve Statik Analiz
-
+### 1. Test ve Statik Analiz
 ```powershell
 cd mobile_app
 flutter --no-version-check analyze
 flutter --no-version-check test
 ```
 
-### Android Release APK ve Google Play App Bundle (`.aab`) Derleme
-
+### 2. Android APK / Google Play App Bundle (`.aab`) Derleme
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 cd mobile_app
-flutter --no-version-check build appbundle --release
 flutter --no-version-check build apk --release
+flutter --no-version-check build appbundle --release
 ```
 
-Mağaza imzalama (`key.properties`) ve Google Play Console *Data Safety* adımları için [GOOGLE_PLAY_RELEASE_GUIDE.md](mobile_app/GOOGLE_PLAY_RELEASE_GUIDE.md) dosyasına bakın.
+Ayrıntılı mağaza yayın adımları için [GOOGLE_PLAY_RELEASE_GUIDE.md](mobile_app/GOOGLE_PLAY_RELEASE_GUIDE.md) ve [PRIVACY_POLICY_TR.md](mobile_app/PRIVACY_POLICY_TR.md) dosyalarına bakın.

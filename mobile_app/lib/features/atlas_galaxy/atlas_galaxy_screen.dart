@@ -108,23 +108,21 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                                   children: [
                                     const Text(
                                       'Kolektif Rüya Atlası',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                         fontWeight: FontWeight.w700,
                                         fontSize: 13,
                                       ),
+                                      overflow: TextOverflow.ellipsis,
                                     ),
                                     Text(
                                       status == null
                                           ? 'Kozmos yükleniyor...'
-                                          : '${status.dreamCount} Rüya · ${status.hasOnnxModels ? "Cihaz İçi ONNX" : "Demo"}',
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
+                                          : '${status.dreamCount} Rüya · Cihaz İçi ONNX',
                                       style: const TextStyle(
-                                        fontSize: 10.5,
+                                        fontSize: 10,
                                         color: CosmicTheme.mutedText,
                                       ),
+                                      overflow: TextOverflow.ellipsis,
                                     ),
                                   ],
                                 ),
@@ -136,8 +134,8 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                       const SizedBox(width: 5),
                       _IconCircleBtn(
                         tooltip: 'Rastgele Tarihsel Rüya Keşfet',
-                        icon: Icons.auto_fix_high,
-                        onTap: () => _pickRandomDream(notifier),
+                        icon: Icons.shuffle,
+                        onTap: () => _pickRandomAndFly(notifier),
                       ),
                       const SizedBox(width: 5),
                       _IconCircleBtn(
@@ -169,7 +167,7 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                       const SizedBox(width: 5),
                       _IconCircleBtn(
                         tooltip: 'Kozmos Paketi & Gizlilik',
-                        icon: Icons.settings_outlined,
+                        icon: Icons.tune,
                         onTap: () {
                           Navigator.of(context).push(
                             MaterialPageRoute<void>(
@@ -243,7 +241,7 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 if (state.selectedDream != null)
-                  _buildSelectedDreamCard(context, state, notifier),
+                  _buildSelectedDreamCard(state, notifier),
                 if (state.selectedDream != null) const SizedBox(height: 10),
                 _GlassPanel(
                   padding: const EdgeInsets.symmetric(
@@ -310,7 +308,7 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
             ),
           ),
 
-          // 5. İşlem Göstergesi
+          // 5. Yükleme / İşlem Göstergesi
           if (state.isInitializing || state.isBusy)
             Positioned.fill(
               child: ColoredBox(
@@ -364,7 +362,6 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
   }
 
   Widget _buildSelectedDreamCard(
-    BuildContext context,
     AtlasRuntimeState state,
     AtlasController notifier,
   ) {
@@ -495,13 +492,13 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
     );
   }
 
-  Future<void> _pickRandomDream(AtlasController notifier) async {
+  Future<void> _pickRandomAndFly(AtlasController notifier) async {
     final dream = await notifier.pickRandomDream();
     if (dream == null) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Bu filtre aralığında yıldız bulunamadı.'),
+            content: Text('Aktif dönem/kohort filtresinde rüya bulunamadı.'),
           ),
         );
       }
@@ -517,7 +514,7 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
     DreamRecord dream,
     TopicArchetype? topic,
   ) async {
-    var showEn = _showEnglish;
+    var sheetEnglish = _showEnglish;
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -527,20 +524,20 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
       ),
       builder: (ctx) {
         return StatefulBuilder(
-          builder: (ctx, setModalState) {
+          builder: (ctx, setSheetState) {
             return DraggableScrollableSheet(
-              initialChildSize: 0.68,
-              maxChildSize: 0.9,
+              initialChildSize: 0.72,
               minChildSize: 0.45,
+              maxChildSize: 0.92,
               expand: false,
               builder: (_, scrollCtrl) {
                 return ListView(
                   controller: scrollCtrl,
-                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
                   children: [
                     Center(
                       child: Container(
-                        width: 40,
+                        width: 42,
                         height: 4,
                         decoration: BoxDecoration(
                           color: Colors.white24,
@@ -553,7 +550,7 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                       children: [
                         Expanded(
                           child: Text(
-                            '${dream.yearDisplay} · ${topic?.titleTr ?? "Arketip"}',
+                            '${dream.yearDisplay} · ${topic?.titleTr ?? "Arşiv Rüyası"}',
                             style: const TextStyle(
                               color: CosmicTheme.cosmicCyan,
                               fontWeight: FontWeight.w700,
@@ -562,15 +559,17 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                           ),
                         ),
                         ChoiceChip(
-                          label: const Text('TR'),
-                          selected: !showEn,
-                          onSelected: (_) => setModalState(() => showEn = false),
+                          label: const Text('Türkçe'),
+                          selected: !sheetEnglish,
+                          onSelected: (_) =>
+                              setSheetState(() => sheetEnglish = false),
                         ),
                         const SizedBox(width: 6),
                         ChoiceChip(
                           label: const Text('EN'),
-                          selected: showEn,
-                          onSelected: (_) => setModalState(() => showEn = true),
+                          selected: sheetEnglish,
+                          onSelected: (_) =>
+                              setSheetState(() => sheetEnglish = true),
                         ),
                       ],
                     ),
@@ -579,20 +578,20 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                       '${dream.personaSentenceTr} rüyası',
                       style: const TextStyle(
                         fontWeight: FontWeight.w700,
-                        fontSize: 15,
+                        fontSize: 16,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 12),
                     Text(
-                      showEn ? dream.textEn : dream.textTr,
-                      style: const TextStyle(fontSize: 14, height: 1.5),
+                      sheetEnglish ? dream.textEn : dream.textTr,
+                      style: const TextStyle(fontSize: 14.5, height: 1.55),
                     ),
                     const SizedBox(height: 14),
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: CosmicTheme.deepSpace.withValues(alpha: 0.7),
-                        borderRadius: BorderRadius.circular(12),
+                        color: CosmicTheme.deepSpace.withValues(alpha: 0.65),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                       child: Text(
                         dream.historicalBioTr,
@@ -603,7 +602,7 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 16),
                     const Text(
                       '5 Eksenli Duygu Profili',
                       style: TextStyle(
@@ -611,7 +610,7 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                         fontSize: 13.5,
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 10),
                     for (final k in EmotionAxes.keys)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 7),
@@ -627,7 +626,7 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                                   ),
                                 ),
                                 Text(
-                                  '%${((dream.emotions[k] ?? 0) * 100).round()}',
+                                  '%${((dream.emotions[k] ?? 0.0) * 100).round()}',
                                   style: const TextStyle(
                                     fontSize: 11,
                                     color: CosmicTheme.starGold,
@@ -640,7 +639,8 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                             ClipRRect(
                               borderRadius: BorderRadius.circular(4),
                               child: LinearProgressIndicator(
-                                value: (dream.emotions[k] ?? 0).clamp(0.0, 1.0),
+                                value:
+                                    (dream.emotions[k] ?? 0.0).clamp(0.0, 1.0),
                                 minHeight: 6,
                                 backgroundColor: Colors.white10,
                                 color: CosmicTheme.cosmicCyan,
