@@ -12,6 +12,7 @@ class GalaxyBridge {
     required this.onViewerReady,
     required this.onStarTapped,
     this.onGalaxyLoaded,
+    this.onError,
   }) {
     controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
@@ -29,6 +30,7 @@ class GalaxyBridge {
   final void Function() onViewerReady;
   final void Function(int dreamId) onStarTapped;
   final void Function(int count)? onGalaxyLoaded;
+  final void Function(String message)? onError;
 
   bool _isReady = false;
   bool get isReady => _isReady;
@@ -48,42 +50,52 @@ class GalaxyBridge {
       } else if (type == 'galaxy_loaded') {
         final count = (data['count'] as num?)?.toInt() ?? 0;
         onGalaxyLoaded?.call(count);
+      } else if (type == 'js_error') {
+        final message = data['message']?.toString() ?? 'WebGL sahne hatası';
+        onError?.call(message);
       }
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('GalaxyBridge mesaj parse hatası: $e');
+    }
   }
 
   Future<void> loadBinaryGalaxy(
     Uint8List drmgBytes,
     List<TopicArchetype> topics,
   ) async {
-    final b64 = base64Encode(drmgBytes);
-    final topicsJson = jsonEncode(topics.map((t) => t.toJson()).toList());
+    try {
+      final b64 = base64Encode(drmgBytes);
+      final topicsJson = jsonEncode(topics.map((t) => t.toJson()).toList());
 
-    // 29.937+ yıldızda ~800 KB Base64 tek IPC çağrısında Android Binder
-    // sınırını (1 MB) zorlamasın diye 64 KB'lık parçalarla aktarılır.
-    const chunkSize = 65536;
-    if (b64.length <= chunkSize) {
-      await controller.runJavaScript(
-        "window.DreamGalaxy && window.DreamGalaxy.loadBinaryBase64('$b64', $topicsJson);",
-      );
-      return;
-    }
+      // 29.937+ yıldızda ~800 KB Base64 tek IPC çağrısında Android Binder
+      // sınırını (1 MB) zorlamasın diye 48 KB'lık parçalarla aktarılır.
+      const chunkSize = 49152;
+      if (b64.length <= chunkSize) {
+        await controller.runJavaScript(
+          "window.DreamGalaxy && window.DreamGalaxy.loadBinaryBase64('$b64', $topicsJson);",
+        );
+        return;
+      }
 
-    await controller.runJavaScript(
-      'window.DreamGalaxy && window.DreamGalaxy.beginBinaryLoad();',
-    );
-    for (var offset = 0; offset < b64.length; offset += chunkSize) {
-      final end = (offset + chunkSize < b64.length)
-          ? offset + chunkSize
-          : b64.length;
-      final chunk = b64.substring(offset, end);
       await controller.runJavaScript(
-        "window.DreamGalaxy && window.DreamGalaxy.appendBinaryChunk('$chunk');",
+        'window.DreamGalaxy && window.DreamGalaxy.beginBinaryLoad();',
       );
+      for (var offset = 0; offset < b64.length; offset += chunkSize) {
+        final end = (offset + chunkSize < b64.length)
+            ? offset + chunkSize
+            : b64.length;
+        final chunk = b64.substring(offset, end);
+        await controller.runJavaScript(
+          "window.DreamGalaxy && window.DreamGalaxy.appendBinaryChunk('$chunk');",
+        );
+      }
+      await controller.runJavaScript(
+        'window.DreamGalaxy && window.DreamGalaxy.finishBinaryLoad($topicsJson);',
+      );
+    } catch (e) {
+      debugPrint('GalaxyBridge loadBinaryGalaxy hatası: $e');
+      onError?.call('3B galaksi yüklenemedi: $e');
     }
-    await controller.runJavaScript(
-      'window.DreamGalaxy && window.DreamGalaxy.finishBinaryLoad($topicsJson);',
-    );
   }
 
   Future<void> applyFilter(GalaxyFilterState filter) async {

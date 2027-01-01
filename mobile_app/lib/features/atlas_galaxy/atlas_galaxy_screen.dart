@@ -4,6 +4,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../core/constants/cohort_flags.dart';
 import '../../core/theme/cosmic_theme.dart';
+import '../../core/utils/tr_format.dart';
 import '../../data/models/dream_models.dart';
 import '../../galaxy_3d/galaxy_bridge.dart';
 import '../../galaxy_3d/galaxy_controller.dart';
@@ -21,6 +22,8 @@ class AtlasGalaxyScreen extends ConsumerStatefulWidget {
 class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
   late final GalaxyBridge _bridge;
   bool _galaxyUploaded = false;
+  bool _galaxyLoaded = false;
+  String? _jsError;
   bool _showEnglish = false;
 
   @override
@@ -28,6 +31,19 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
     super.initState();
     _bridge = GalaxyBridge(
       onViewerReady: _tryUploadGalaxyData,
+      onGalaxyLoaded: (_) {
+        if (mounted) {
+          setState(() {
+            _galaxyLoaded = true;
+            _jsError = null;
+          });
+        }
+      },
+      onError: (msg) {
+        if (mounted) {
+          setState(() => _jsError = msg);
+        }
+      },
       onStarTapped: (dreamId) {
         ref.read(atlasControllerProvider.notifier).selectDreamById(dreamId);
       },
@@ -77,10 +93,12 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
 
           // 2. Üst Kontrol & Arşiv Durum Barı
           SafeArea(
+            bottom: false,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Row(
                     children: [
@@ -88,7 +106,7 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                         child: _GlassPanel(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 10,
-                            vertical: 7,
+                            vertical: 8,
                           ),
                           child: Row(
                             children: [
@@ -96,12 +114,12 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                                 borderRadius: BorderRadius.circular(8),
                                 child: Image.asset(
                                   'assets/images/app_logo.png',
-                                  width: 28,
-                                  height: 28,
+                                  width: 30,
+                                  height: 30,
                                   fit: BoxFit.cover,
                                 ),
                               ),
-                              const SizedBox(width: 8),
+                              const SizedBox(width: 9),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -110,18 +128,22 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                                       'Kolektif Rüya Atlası',
                                       style: TextStyle(
                                         fontWeight: FontWeight.w700,
-                                        fontSize: 13,
+                                        fontSize: 13.5,
                                       ),
+                                      maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                     Text(
                                       status == null
                                           ? 'Kozmos yükleniyor...'
-                                          : '${status.dreamCount} Rüya · Cihaz İçi ONNX',
+                                          : !_galaxyLoaded
+                                              ? '${formatTrInt(status.dreamCount)} Yıldız Hazırlanıyor...'
+                                              : '${formatTrInt(status.dreamCount)} Tarihsel Rüya · Çevrimdışı',
                                       style: const TextStyle(
-                                        fontSize: 10,
+                                        fontSize: 10.5,
                                         color: CosmicTheme.mutedText,
                                       ),
+                                      maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                   ],
@@ -131,43 +153,17 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 5),
-                      _IconCircleBtn(
-                        tooltip: 'Rastgele Tarihsel Rüya Keşfet',
-                        icon: Icons.shuffle,
-                        onTap: () => _pickRandomAndFly(notifier),
-                      ),
-                      const SizedBox(width: 5),
+                      const SizedBox(width: 8),
                       _IconCircleBtn(
                         tooltip: 'Kişisel Rüya Günlüğüm',
                         icon: Icons.auto_stories_outlined,
+                        badgeCount: state.journalEntries.length,
                         onTap: () => _openJournal(context),
                       ),
-                      const SizedBox(width: 5),
-                      _IconCircleBtn(
-                        tooltip: state.filter.colorByEra
-                            ? 'Arketip Rengine Geç'
-                            : 'Dönem Rengine Geç',
-                        icon: state.filter.colorByEra
-                            ? Icons.palette
-                            : Icons.timeline,
-                        active: state.filter.colorByEra,
-                        onTap: () => notifier.updateFilter(
-                          state.filter.copyWith(
-                            colorByEra: !state.filter.colorByEra,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 5),
-                      _IconCircleBtn(
-                        tooltip: 'Kamerayı Sıfırla',
-                        icon: Icons.center_focus_strong,
-                        onTap: _bridge.resetCamera,
-                      ),
-                      const SizedBox(width: 5),
+                      const SizedBox(width: 8),
                       _IconCircleBtn(
                         tooltip: 'Kozmos Paketi & Gizlilik',
-                        icon: Icons.tune,
+                        icon: Icons.settings_outlined,
                         onTap: () {
                           Navigator.of(context).push(
                             MaterialPageRoute<void>(
@@ -184,7 +180,7 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
 
                   // 3. Kohort Filtre Çipleri
                   SizedBox(
-                    height: 36,
+                    height: 44,
                     child: ListView(
                       scrollDirection: Axis.horizontal,
                       children: [
@@ -192,6 +188,7 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                           Padding(
                             padding: const EdgeInsets.only(right: 6),
                             child: ChoiceChip(
+                              showCheckmark: false,
                               label: Text(chip.shortTr),
                               selected: !state.filter.personalConstellationOnly &&
                                   state.filter.cohortMask == chip.mask,
@@ -206,9 +203,10 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                             ),
                           ),
                         ChoiceChip(
+                          showCheckmark: false,
                           avatar: const Icon(
                             Icons.auto_graph,
-                            size: 14,
+                            size: 15,
                             color: CosmicTheme.cosmicCyan,
                           ),
                           label: Text(
@@ -226,6 +224,46 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                       ],
                     ),
                   ),
+                  const SizedBox(height: 6),
+
+                  // 3b. 3B Sahne Kontrol Hapları (Net etiketli, 360dp uyumlu)
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _MiniActionPill(
+                            icon: Icons.shuffle,
+                            label: 'Rastgele',
+                            onTap: () => _pickRandomAndFly(notifier),
+                          ),
+                          const SizedBox(width: 6),
+                          _MiniActionPill(
+                            icon: state.filter.colorByEra
+                                ? Icons.palette_outlined
+                                : Icons.timeline,
+                            label: state.filter.colorByEra
+                                ? 'Arketip Rengi'
+                                : 'Dönem Rengi',
+                            active: state.filter.colorByEra,
+                            onTap: () => notifier.updateFilter(
+                              state.filter.copyWith(
+                                colorByEra: !state.filter.colorByEra,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          _MiniActionPill(
+                            icon: Icons.center_focus_strong,
+                            label: 'Sıfırla',
+                            onTap: _bridge.resetCamera,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -235,76 +273,79 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
           Positioned(
             left: 12,
             right: 12,
-            bottom: 16,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (state.selectedDream != null)
-                  _buildSelectedDreamCard(state, notifier),
-                if (state.selectedDream != null) const SizedBox(height: 10),
-                _GlassPanel(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 6,
-                  ),
-                  child: Row(
-                    children: [
-                      Text(
-                        '${state.filter.minYear}',
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: CosmicTheme.starGold,
-                        ),
-                      ),
-                      Expanded(
-                        child: RangeSlider(
-                          min: 1910,
-                          max: 2020,
-                          divisions: 22,
-                          values: RangeValues(
-                            state.filter.minYear.toDouble().clamp(1910, 2020),
-                            state.filter.maxYear.toDouble().clamp(1910, 2020),
-                          ),
-                          onChanged: (values) {
-                            notifier.updateFilter(
-                              state.filter.copyWith(
-                                minYear: values.start.round(),
-                                maxYear: values.end.round(),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-                      Text(
-                        '${state.filter.maxYear}',
-                        style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: CosmicTheme.starGold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: FloatingActionButton.extended(
-                    backgroundColor: CosmicTheme.starGold,
-                    foregroundColor: CosmicTheme.deepSpace,
-                    icon: const Icon(Icons.edit_note),
-                    label: const Text(
-                      'Rüyamı Haritala',
-                      style: TextStyle(fontWeight: FontWeight.w700),
+            bottom: 12,
+            child: SafeArea(
+              top: false,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (state.selectedDream != null)
+                    _buildSelectedDreamCard(state, notifier),
+                  if (state.selectedDream != null) const SizedBox(height: 10),
+                  _GlassPanel(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 4,
                     ),
-                    onPressed: state.isInitializing || state.isBusy
-                        ? null
-                        : () => _openDreamInput(context),
+                    child: Row(
+                      children: [
+                        Text(
+                          '${state.filter.minYear}',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: CosmicTheme.starGold,
+                          ),
+                        ),
+                        Expanded(
+                          child: RangeSlider(
+                            min: 1900,
+                            max: 2020,
+                            divisions: 24,
+                            values: RangeValues(
+                              state.filter.minYear.toDouble().clamp(1900, 2020),
+                              state.filter.maxYear.toDouble().clamp(1900, 2020),
+                            ),
+                            onChanged: (values) {
+                              notifier.updateFilter(
+                                state.filter.copyWith(
+                                  minYear: values.start.round(),
+                                  maxYear: values.end.round(),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                        Text(
+                          '${state.filter.maxYear}',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: CosmicTheme.starGold,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 10),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: FloatingActionButton.extended(
+                      backgroundColor: CosmicTheme.starGold,
+                      foregroundColor: CosmicTheme.deepSpace,
+                      icon: const Icon(Icons.edit_note),
+                      label: const Text(
+                        'Rüyamı Haritala',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      onPressed: state.isInitializing || state.isBusy
+                          ? null
+                          : () => _openDreamInput(context),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
 
@@ -335,11 +376,11 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
             ),
 
           // 6. Hata Şeridi
-          if (state.errorMessage != null)
+          if (state.errorMessage != null || _jsError != null)
             Positioned(
               left: 16,
               right: 16,
-              top: 132,
+              top: 158,
               child: _GlassPanel(
                 padding: const EdgeInsets.all(12),
                 child: Row(
@@ -348,7 +389,7 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        state.errorMessage!,
+                        state.errorMessage ?? _jsError!,
                         style: const TextStyle(fontSize: 12),
                       ),
                     ),
@@ -429,7 +470,7 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
             ],
           ),
           Text(
-            '${dream.personaSentenceTr} rüyası',
+            '${capitalizeTr(dream.personaSentenceTr)} rüyası',
             style: const TextStyle(
               fontWeight: FontWeight.w600,
               fontSize: 12.5,
@@ -531,56 +572,60 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
               maxChildSize: 0.92,
               expand: false,
               builder: (_, scrollCtrl) {
-                return ListView(
-                  controller: scrollCtrl,
-                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
-                  children: [
-                    Center(
-                      child: Container(
-                        width: 42,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: Colors.white24,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            '${dream.yearDisplay} · ${topic?.titleTr ?? "Arşiv Rüyası"}',
-                            style: const TextStyle(
-                              color: CosmicTheme.cosmicCyan,
-                              fontWeight: FontWeight.w700,
-                              fontSize: 13.5,
-                            ),
+                return SafeArea(
+                  top: false,
+                  child: ListView(
+                    controller: scrollCtrl,
+                    padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+                    children: [
+                      Center(
+                        child: Container(
+                          width: 42,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: Colors.white24,
+                            borderRadius: BorderRadius.circular(2),
                           ),
                         ),
-                        ChoiceChip(
-                          label: const Text('Türkçe'),
-                          selected: !sheetEnglish,
-                          onSelected: (_) =>
-                              setSheetState(() => sheetEnglish = false),
-                        ),
-                        const SizedBox(width: 6),
-                        ChoiceChip(
-                          label: const Text('EN'),
-                          selected: sheetEnglish,
-                          onSelected: (_) =>
-                              setSheetState(() => sheetEnglish = true),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      '${dream.personaSentenceTr} rüyası',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 16,
                       ),
-                    ),
+                      const SizedBox(height: 14),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              '${dream.yearDisplay} · ${topic?.titleTr ?? "Arşiv Rüyası"}',
+                              style: const TextStyle(
+                                color: CosmicTheme.cosmicCyan,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13.5,
+                              ),
+                            ),
+                          ),
+                          ChoiceChip(
+                            showCheckmark: false,
+                            label: const Text('Türkçe'),
+                            selected: !sheetEnglish,
+                            onSelected: (_) =>
+                                setSheetState(() => sheetEnglish = false),
+                          ),
+                          const SizedBox(width: 6),
+                          ChoiceChip(
+                            showCheckmark: false,
+                            label: const Text('EN'),
+                            selected: sheetEnglish,
+                            onSelected: (_) =>
+                                setSheetState(() => sheetEnglish = true),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        '${capitalizeTr(dream.personaSentenceTr)} rüyası',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 16,
+                        ),
+                      ),
                     const SizedBox(height: 12),
                     Text(
                       sheetEnglish ? dream.textEn : dream.textTr,
@@ -650,6 +695,7 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                         ),
                       ),
                   ],
+                  ),
                 );
               },
             );
@@ -718,13 +764,13 @@ class _IconCircleBtn extends StatelessWidget {
     required this.icon,
     required this.tooltip,
     required this.onTap,
-    this.active = false,
+    this.badgeCount = 0,
   });
 
   final IconData icon;
   final String tooltip;
   final VoidCallback onTap;
-  final bool active;
+  final int badgeCount;
 
   @override
   Widget build(BuildContext context) {
@@ -733,23 +779,100 @@ class _IconCircleBtn extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(22),
-        child: Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(
-            color: active
-                ? CosmicTheme.starGold.withValues(alpha: 0.25)
-                : CosmicTheme.nebulaPurple.withValues(alpha: 0.78),
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: active ? CosmicTheme.starGold : CosmicTheme.borderGlass,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: CosmicTheme.nebulaPurple.withValues(alpha: 0.82),
+                shape: BoxShape.circle,
+                border: Border.all(color: CosmicTheme.borderGlass),
+              ),
+              child: Icon(
+                icon,
+                size: 19,
+                color: Colors.white,
+              ),
             ),
+            if (badgeCount > 0)
+              Positioned(
+                right: -2,
+                top: -2,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 5,
+                    vertical: 1.5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: CosmicTheme.starGold,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    badgeCount > 99 ? '99+' : '$badgeCount',
+                    style: const TextStyle(
+                      color: CosmicTheme.deepSpace,
+                      fontSize: 9.5,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MiniActionPill extends StatelessWidget {
+  const _MiniActionPill({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.active = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(18),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: active
+              ? CosmicTheme.starGold.withValues(alpha: 0.24)
+              : CosmicTheme.nebulaPurple.withValues(alpha: 0.78),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: active ? CosmicTheme.starGold : CosmicTheme.borderGlass,
           ),
-          child: Icon(
-            icon,
-            size: 17,
-            color: active ? CosmicTheme.starGold : Colors.white,
-          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              size: 14,
+              color: active ? CosmicTheme.starGold : Colors.white,
+            ),
+            const SizedBox(width: 5),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: active ? CosmicTheme.starGold : Colors.white,
+              ),
+            ),
+          ],
         ),
       ),
     );

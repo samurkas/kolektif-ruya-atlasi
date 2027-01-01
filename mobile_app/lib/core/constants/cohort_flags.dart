@@ -21,11 +21,11 @@ class CohortFlags {
 
   static const List<CohortChipDef> filterChips = [
     CohortChipDef(mask: allMask, labelTr: 'Tümü', shortTr: 'Tümü'),
-    CohortChipDef(mask: warVeterans, labelTr: 'Savaş & Gaziler', shortTr: 'Gaziler'),
-    CohortChipDef(mask: blindDreamers, labelTr: 'Görme Engelliler', shortTr: 'Görme Eng.'),
+    CohortChipDef(mask: warVeterans, labelTr: 'Savaş & Gaziler', shortTr: 'Savaş Gazileri'),
+    CohortChipDef(mask: blindDreamers, labelTr: 'Görme Engelliler', shortTr: 'Görme Engelliler'),
     CohortChipDef(mask: longitudinal40Yr, labelTr: '40+ Yıllık Günlükler', shortTr: '40+ Yıl'),
     CohortChipDef(mask: studentsYouth, labelTr: 'Öğrenciler & Gençler', shortTr: 'Öğrenciler'),
-    CohortChipDef(mask: scientistsArtists, labelTr: 'Bilim & Sanat', shortTr: 'Bilim/Sanat'),
+    CohortChipDef(mask: scientistsArtists, labelTr: 'Bilim & Sanat', shortTr: 'Bilim & Sanat'),
   ];
 
   static String describeFlags(int flags) {

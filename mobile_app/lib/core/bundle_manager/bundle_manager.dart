@@ -60,27 +60,33 @@ class BundleManager {
     return p.join(support.path, journalDbName);
   }
 
-  /// İlk açılışta (veya önceki Demo sürümden yükseltmede) gömülü 29.937 rüyalık
+  /// İlk açılışta (veya önceki sürümden yükseltmede) gömülü 29.937 rüyalık
   /// gerçek Colab paketini tek seferlik düşük bellekli akışla diske açar.
+  /// Sürüm yükseltmelerinde yalnızca değişen/eksik dosyaları artımlı günceller.
   static Future<BundleStatus> ensureInitialized({
     void Function(double progress, String label)? onProgress,
   }) async {
     final dir = await getActiveBundleDir();
-    if (await _isCompleteBundle(dir)) {
+    onProgress?.call(0.02, 'Kozmos paketi kontrol ediliyor...');
+
+    final manifestStr = await rootBundle.loadString(
+      '$embeddedBundleAssetDir/manifest.json',
+    );
+    final embeddedManifest = jsonDecode(manifestStr) as Map<String, dynamic>;
+    final embeddedVersion =
+        embeddedManifest['bundle_version'] as String? ?? '1.0.0';
+    final files = embeddedManifest['files'] as List<dynamic>? ?? const [];
+    final total = files.isEmpty ? 1 : files.length;
+
+    if (await _isCompleteBundle(dir, embeddedVersion, files)) {
       onProgress?.call(1.0, 'Kozmos hazır!');
       return readStatus(dir);
     }
 
-    onProgress?.call(0.02, 'Kozmos paketi hazırlanıyor...');
-    final manifestStr = await rootBundle.loadString(
-      '$embeddedBundleAssetDir/manifest.json',
-    );
-    final manifest = jsonDecode(manifestStr) as Map<String, dynamic>;
-    final files = manifest['files'] as List<dynamic>? ?? const [];
-    final total = files.isEmpty ? 1 : files.length;
-
+    final installedHashes = await _readInstalledHashes(dir);
     final support = await getApplicationSupportDirectory();
-    final stagingDir = Directory(p.join(support.path, 'dream_atlas_embedded_staging'));
+    final stagingDir =
+        Directory(p.join(support.path, 'dream_atlas_embedded_staging'));
     if (await stagingDir.exists()) {
       await stagingDir.delete(recursive: true);
     }
@@ -91,6 +97,19 @@ class BundleManager {
         final entry = files[i] as Map<String, dynamic>;
         final name = entry['name'] as String;
         final gzName = entry['compressed_name'] as String;
+        final expectedSha = entry['raw_sha256'] as String? ?? '';
+        final expectedSize = (entry['raw_size_bytes'] as num?)?.toInt();
+
+        final existingFile = File(p.join(dir.path, name));
+        final canReuseExisting = await existingFile.exists() &&
+            installedHashes[name]?.toLowerCase() == expectedSha.toLowerCase() &&
+            (expectedSize == null || await existingFile.length() == expectedSize);
+
+        if (canReuseExisting) {
+          onProgress?.call((i + 1) / total, 'Mevcut $name korunuyor...');
+          continue;
+        }
+
         final label = _fileProgressLabelsTr[name] ?? '$name kuruluyor...';
         onProgress?.call(i / total, label);
 
@@ -109,21 +128,25 @@ class BundleManager {
         } finally {
           await sink.close();
         }
+
+        if (expectedSha.isNotEmpty) {
+          final digest = await sha256.bind(outFile.openRead()).first;
+          if (digest.toString().toLowerCase() != expectedSha.toLowerCase()) {
+            throw FormatException('SHA-256 doğrulama hatası: $name');
+          }
+        }
       }
 
-      await File(p.join(stagingDir.path, 'manifest.json'))
-          .writeAsString(manifestStr, flush: true);
-
-      onProgress?.call(0.95, 'Dosya bütünlüğü doğrulanıyor (SHA-256)...');
-      await _verifyStagingIntegrity(stagingDir);
-
-      onProgress?.call(0.98, 'Kozmos etkinleştiriliyor...');
+      onProgress?.call(0.96, 'Kozmos etkinleştiriliyor...');
       for (final entity in stagingDir.listSync()) {
         if (entity is File) {
           final destPath = p.join(dir.path, p.basename(entity.path));
           await entity.copy(destPath);
         }
       }
+      await File(p.join(dir.path, 'manifest.json'))
+          .writeAsString(manifestStr, flush: true);
+
       onProgress?.call(1.0, 'Kozmos hazır!');
     } finally {
       if (await stagingDir.exists()) {
@@ -134,15 +157,40 @@ class BundleManager {
     return readStatus(dir);
   }
 
-  static Future<bool> _isCompleteBundle(Directory dir) async {
+  static Future<Map<String, String>> _readInstalledHashes(Directory dir) async {
+    final result = <String, String>{};
+    final manifestFile = File(p.join(dir.path, 'manifest.json'));
+    if (!await manifestFile.exists()) return result;
+    try {
+      final manifest =
+          jsonDecode(await manifestFile.readAsString()) as Map<String, dynamic>;
+      final entries = manifest['files'] as List<dynamic>? ?? const [];
+      for (final raw in entries) {
+        final entry = raw as Map<String, dynamic>;
+        final fname = entry['name'] as String?;
+        final sha = entry['raw_sha256'] as String?;
+        if (fname != null && sha != null) {
+          result[fname] = sha;
+        }
+      }
+    } catch (_) {}
+    return result;
+  }
+
+  static Future<bool> _isCompleteBundle(
+    Directory dir,
+    String expectedVersion,
+    List<dynamic> expectedFiles,
+  ) async {
     final manifestFile = File(p.join(dir.path, 'manifest.json'));
     if (!await manifestFile.exists()) return false;
     try {
       final manifest =
           jsonDecode(await manifestFile.readAsString()) as Map<String, dynamic>;
-      final entries = manifest['files'] as List<dynamic>? ?? const [];
-      if (entries.isEmpty) return false;
-      for (final raw in entries) {
+      final installedVersion = manifest['bundle_version'] as String? ?? '';
+      if (installedVersion != expectedVersion) return false;
+      if (expectedFiles.isEmpty) return false;
+      for (final raw in expectedFiles) {
         final entry = raw as Map<String, dynamic>;
         final fname = entry['name'] as String;
         final expectedSize = (entry['raw_size_bytes'] as num?)?.toInt();

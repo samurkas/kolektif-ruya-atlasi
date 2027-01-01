@@ -1,11 +1,11 @@
 {
-  "bundle_version": "1.0.0",
+  "bundle_version": "1.1.0",
   "compression": "gzip",
   "dream_count": 29937,
   "embedding_dim": 384,
   "galaxy_stride_bytes": 20,
-  "total_raw_bytes": 140747332,
-  "total_compressed_bytes": 70996142,
+  "total_raw_bytes": 141390695,
+  "total_compressed_bytes": 71135037,
   "files": [
     {
       "name": "dream_encoder_int8.onnx",
@@ -14,7 +14,7 @@
       "raw_size_bytes": 39398363,
       "compressed_size_bytes": 25646733,
       "raw_sha256": "3ce9d31f8e488aca7ccec5265c59c967eb673868b67f411dba1448140233c51f",
-      "compressed_sha256": "928c0bbf849892fd95e0760877816b65eac9d6a2de1c37fc15e1abd707cfdd1a"
+      "compressed_sha256": "cbca742c004e6d8dabdd4528d4941fbc5e8a7cc09b8280729853f686ed2460f6"
     },
     {
       "name": "mobile_tokenizer.json",
@@ -23,7 +23,7 @@
       "raw_size_bytes": 1521070,
       "compressed_size_bytes": 560661,
       "raw_sha256": "11079e57b9e48772049d15fe009376135d5a2470a8a1064dcb5dbc115bee31c0",
-      "compressed_sha256": "59b5500ca538ca59707e956c8da53ab522550a658c05616a3848063f531e0210"
+      "compressed_sha256": "0f231259f529774ee3d3978ec75d4d5632f1baf8849f8ab38ac92ccf4e215684"
     },
     {
       "name": "umap_3d_projector.onnx",
@@ -32,7 +32,7 @@
       "raw_size_bytes": 534909,
       "compressed_size_bytes": 494708,
       "raw_sha256": "210fc5c0e85f2d316379c42609cf0286f3d56c1bba440e209ba8389c64ecf0c2",
-      "compressed_sha256": "283ea25d57439555058e0dd54d7882963d968173b9c82fb2a915caa9297533c6"
+      "compressed_sha256": "5955be51fe70ad01991ba3e0b3ec8302a2e693dca2e46eca0c128d2f1496f898"
     },
     {
       "name": "dream_heads.onnx",
@@ -41,7 +41,7 @@
       "raw_size_bytes": 432962,
       "compressed_size_bytes": 398982,
       "raw_sha256": "3b62ee4434814b826db1bdc0cc1bebd011a805d049b620c03f39fecb15a5920f",
-      "compressed_sha256": "76c51d5f00d0347b6a242b71d5424874af6ae7c7043f40a7c340fbb12e37aaf9"
+      "compressed_sha256": "3e3e800839f2b4e70c30e0f61c0adb6b86c04bb5831e45af135e5e5fcd8a2c18"
     },
     {
       "name": "dream_vectors_fp16.bin",
@@ -50,34 +50,34 @@
       "raw_size_bytes": 22991632,
       "compressed_size_bytes": 21349337,
       "raw_sha256": "39f9d4cd32762da85afe7190bf9016f0cdcac7a9c87377db427e331047f858c7",
-      "compressed_sha256": "88aa0d6c37e8e252558fb871aff024dadfe5ea723735837ac7247b6e43ab1fcc"
+      "compressed_sha256": "e52355f00c45c78b6a605f3ed9fb57940f4fc6408db97149878118aadcbf4ee5"
     },
     {
       "name": "galaxy_points.bin",
       "compressed_name": "galaxy_points.bin.gz",
       "compression": "gzip",
       "raw_size_bytes": 598756,
-      "compressed_size_bytes": 397517,
-      "raw_sha256": "0f192cc15a8654c6335ef6ae5a565b553c6ce25d6646cf681ff0aeb2e1d066a4",
-      "compressed_sha256": "43e318607c7445c7e82780c1f92c5cbffb044a17310a4a61f5ddeef18c00eab4"
+      "compressed_size_bytes": 397963,
+      "raw_sha256": "78ada689d5af517336eb374808fc96c3b4b0c9118edab94c3ba53045c28cac03",
+      "compressed_sha256": "a8dc84e8c008dfc3b7ff5969ee4f15895a9e0490760c700f837d94be9327a239"
     },
     {
       "name": "dreams_archive.sqlite",
       "compressed_name": "dreams_archive.sqlite.gz",
       "compression": "gzip",
-      "raw_size_bytes": 75206656,
-      "compressed_size_bytes": 22138151,
-      "raw_sha256": "c668c8f92729b803636ba8d47bb5ebdfa11b14062fc747bda24b61843479553f",
-      "compressed_sha256": "2c77ec671dff4ed32a3719ec7ac2d1d7a46923406d1d75809a62d424d0ace8ba"
+      "raw_size_bytes": 75837440,
+      "compressed_size_bytes": 22274796,
+      "raw_sha256": "21db69cab84c7a2f5744da355a8ee31ff7a8ec7ea607bd420be2327293903e05",
+      "compressed_sha256": "77820a58d07d4100bf88cfffa539c6182bad3835855a842bd3cc46c4406a0896"
     },
     {
       "name": "topics_and_personas.json",
       "compressed_name": "topics_and_personas.json.gz",
       "compression": "gzip",
-      "raw_size_bytes": 61937,
-      "compressed_size_bytes": 9574,
-      "raw_sha256": "77d992c50b19304728e8b8a1cf1add1ca9f39594d78e4eac85f8261613a305d2",
-      "compressed_sha256": "298adeb624edb6943037f0d27520cb9f114b420da7629d53d265e164679de3db"
+      "raw_size_bytes": 74516,
+      "compressed_size_bytes": 11378,
+      "raw_sha256": "40aae7784db1a6b946618f99dfcd1a8cd76555fbf44e408811641a16e10bbda5",
+      "compressed_sha256": "4a44a4879efbd55b43da1f497c2498cd8ed71838aa3af2b3e470b720b000d45b"
     },
     {
       "name": "similarity_calibration.json",
@@ -86,7 +86,7 @@
       "raw_size_bytes": 1047,
       "compressed_size_bytes": 479,
       "raw_sha256": "313acbd1c54d6d74c2ff96351ce613c90613d61c5161f07589fdcdb56367e139",
-      "compressed_sha256": "161dbe9a4fd32827be9726664e8a9b52f91f788991efb789db75b88ce71af92e"
+      "compressed_sha256": "cf35cd67b0aa0df22daa1d403c32e164248227b11f26b2cabf82856800002e13"
     }
   ]
 }

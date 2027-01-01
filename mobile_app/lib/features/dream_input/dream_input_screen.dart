@@ -107,10 +107,20 @@ class _DreamInputScreenState extends ConsumerState<DreamInputScreen> {
                       maxLines: 8,
                       minLines: 6,
                       onChanged: (_) => setState(() {}),
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         hintText:
                             'Rüyamda kendimi nerede buldum, kimler vardı, ne hissettim...',
                         alignLabelWithHint: true,
+                        suffixIcon: _textCtrl.text.isEmpty
+                            ? null
+                            : IconButton(
+                                tooltip: 'Metni Temizle',
+                                icon: const Icon(Icons.close, size: 18),
+                                onPressed: () {
+                                  _textCtrl.clear();
+                                  setState(() {});
+                                },
+                              ),
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -170,12 +180,14 @@ class _DreamInputScreenState extends ConsumerState<DreamInputScreen> {
                               runSpacing: 8,
                               children: [
                                 ChoiceChip(
+                                  showCheckmark: false,
                                   label: const Text('Tüm Arşiv (1900–2020)'),
                                   selected: !_useActiveFilter,
                                   onSelected: (_) =>
                                       setState(() => _useActiveFilter = false),
                                 ),
                                 ChoiceChip(
+                                  showCheckmark: false,
                                   label: const Text('Aktif Galaksi Filtresi'),
                                   selected: _useActiveFilter,
                                   onSelected: (_) =>
@@ -246,6 +258,7 @@ class _DreamInputScreenState extends ConsumerState<DreamInputScreen> {
                     _isAnalyzing
                         ? 'Semantik İkiz Aranıyor...'
                         : 'Tarihsel Rüya İkizimi Bul',
+                    textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontWeight: FontWeight.w800,
                       fontSize: 15,

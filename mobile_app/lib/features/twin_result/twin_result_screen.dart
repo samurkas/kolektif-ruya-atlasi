@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/cohort_flags.dart';
 import '../../core/theme/cosmic_theme.dart';
+import '../../core/utils/tr_format.dart';
 import '../../data/models/dream_models.dart';
 import '../../galaxy_3d/galaxy_controller.dart';
 import '../dream_input/dream_input_screen.dart';
@@ -163,7 +164,7 @@ class _TwinResultScreenState extends ConsumerState<TwinResultScreen> {
                           ),
                           const SizedBox(height: 12),
                           Text(
-                            'Senin rüyan, ${dream.personaSentenceTr} rüyasıyla %${match.matchPercent.toStringAsFixed(0)} örtüşüyor.',
+                            'Senin rüyan, ${lowercaseLeadWordTr(dream.personaSentenceTr)} rüyasıyla %${match.matchPercent.toStringAsFixed(0)} örtüşüyor.',
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               fontSize: 16.5,
@@ -263,6 +264,7 @@ class _TwinResultScreenState extends ConsumerState<TwinResultScreen> {
                                   ),
                                 ),
                                 ChoiceChip(
+                                  showCheckmark: false,
                                   label: const Text('Türkçe'),
                                   selected: !_showEnglish,
                                   onSelected: (_) =>
@@ -270,6 +272,7 @@ class _TwinResultScreenState extends ConsumerState<TwinResultScreen> {
                                 ),
                                 const SizedBox(width: 6),
                                 ChoiceChip(
+                                  showCheckmark: false,
                                   label: const Text('EN'),
                                   selected: _showEnglish,
                                   onSelected: (_) =>
@@ -469,12 +472,23 @@ class _TwinResultScreenState extends ConsumerState<TwinResultScreen> {
               child: Row(
                 children: [
                   Expanded(
+                    flex: 2,
                     child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 13,
+                        ),
+                      ),
                       icon: Icon(
                         _isSaved ? Icons.check : Icons.bookmark_add_outlined,
                         size: 18,
                       ),
-                      label: Text(_isSaved ? 'Kayıtlı' : 'Günlüğe Kaydet'),
+                      label: Text(
+                        _isSaved ? 'Kayıtlı' : 'Kaydet',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                       onPressed: _isSaved
                           ? null
                           : () async {
@@ -499,19 +513,24 @@ class _TwinResultScreenState extends ConsumerState<TwinResultScreen> {
                   ),
                   const SizedBox(width: 10),
                   Expanded(
-                    flex: 2,
+                    flex: 3,
                     child: ElevatedButton.icon(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: CosmicTheme.starGold,
                         foregroundColor: CosmicTheme.deepSpace,
-                        padding: const EdgeInsets.symmetric(vertical: 13),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 13,
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
                       icon: const Icon(Icons.auto_awesome, size: 18),
                       label: const Text(
-                        '3B Galakside Işını Göster',
+                        'Galakside Göster',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(fontWeight: FontWeight.w700),
                       ),
                       onPressed: () {

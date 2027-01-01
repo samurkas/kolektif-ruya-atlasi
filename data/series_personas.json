@@ -47,23 +47,23 @@
       "estimated_age_tr": "yetişkin",
       "role_genitive_tr": "bir Vietnam Savaşı gazisinin",
       "persona_sentence_tr": "1970–2008 arasında rüyalarını kaydeden bir Vietnam Savaşı gazisinin",
-      "historical_bio_tr": "Vietnam Savaşı'nın ardından onlarca yıl boyunca travmatik ve çatışma temalı rüyalarını düzenli olarak kaleme alan bir gazinin günlüğünden.",
+      "historical_bio_tr": "Vietnam Savaşı'nın ardından yıllar boyunca çatışma ve anı temalı rüyalarını kaydeden bir gazinin günlüğünden.",
       "cohort_flags": 5
     },
     "vietnam_vet2": {
       "decade": 2010,
       "year_display": "2015",
       "estimated_age_tr": "60'lı yaşlarında",
-      "role_genitive_tr": "bir Vietnam Savaşı gazisinin",
+      "role_genitive_tr": "60'lı yaşlarında bir Vietnam Savaşı gazisinin",
       "persona_sentence_tr": "2015'te rüyalarını kaydeden 60'lı yaşlarındaki bir Vietnam Savaşı gazisinin",
-      "historical_bio_tr": "Aynı Vietnam Savaşı gazisinin 2015 yılında tuttuğu devam rüya kayıtlarından.",
+      "historical_bio_tr": "Vietnam Savaşı gazisinin 2015 yılında kaleme aldığı devam rüya kayıtlarından.",
       "cohort_flags": 1
     },
     "vietnam_vet3": {
       "decade": 2010,
       "year_display": "2016–2017",
       "estimated_age_tr": "60'lı yaşlarında",
-      "role_genitive_tr": "bir Vietnam Savaşı gazisinin",
+      "role_genitive_tr": "60'lı yaşlarında bir Vietnam Savaşı gazisinin",
       "persona_sentence_tr": "2016–2017'de rüyalarını kaydeden 60'lı yaşlarındaki bir Vietnam Savaşı gazisinin",
       "historical_bio_tr": "Vietnam Savaşı gazisinin 2016–2017 yıllarında kaleme aldığı sonraki dönem rüya serisinden.",
       "cohort_flags": 1
@@ -74,7 +74,7 @@
       "estimated_age_tr": "yetişkin",
       "role_genitive_tr": "görme engelli bir kadının",
       "persona_sentence_tr": "1950'lerde yaşamış görme engelli bir kadının",
-      "historical_bio_tr": "Doğuştan veya erken yaşta görme kaybı yaşamış kadınların duyusal deneyimlerini araştırmak için toplanan DreamBank serisinden.",
+      "historical_bio_tr": "Görme engelli kadınların işitsel, dokunsal ve mekânsal rüya deneyimleri serisinden.",
       "cohort_flags": 2
     },
     "blind-m": {
@@ -83,7 +83,7 @@
       "estimated_age_tr": "yetişkin",
       "role_genitive_tr": "görme engelli bir erkeğin",
       "persona_sentence_tr": "1950'lerde yaşamış görme engelli bir erkeğin",
-      "historical_bio_tr": "Görme engelli erkeklerin ses, dokunma ve mekân algısı ağırlıklı rüyalarını içeren araştırma koleksiyonundan.",
+      "historical_bio_tr": "Görme engelli erkeklerin işitsel, dokunsal ve mekânsal rüya deneyimleri serisinden.",
       "cohort_flags": 2
     },
     "blind_f": {
@@ -108,27 +108,27 @@
       "decade": 1990,
       "year_display": "1990'lar",
       "estimated_age_tr": "yetişkin",
-      "role_genitive_tr": "görme engelli bir kadının",
+      "role_genitive_tr": "görme engelli bir kadının (Edna)",
       "persona_sentence_tr": "1990'larda yaşamış görme engelli bir kadının (Edna)",
-      "historical_bio_tr": "Edna takma adlı görme engelli bir kadının ses ve sezgisel atmosfer açısından zengin kişisel rüya raporlarından.",
+      "historical_bio_tr": "Edna takma adlı görme engelli bir kadının ses ve sezgi ağırlıklı rüya günlüğünden.",
       "cohort_flags": 2
     },
     "dorothea": {
       "decade": 1930,
       "year_display": "1912–1965",
       "estimated_age_tr": "hayatının farklı evrelerindeki",
-      "role_genitive_tr": "bir kadının (Dorothea, 53 yıllık günlük)",
+      "role_genitive_tr": "53 yıllık günlük tutan bir kadının (Dorothea)",
       "persona_sentence_tr": "1912–1965 arasında 53 yıl boyunca rüyalarını tutan bir kadının (Dorothea)",
-      "historical_bio_tr": "1887–1965 yılları arasında yaşamış Dorothea'nın yarım yüzyılı aşkın süreyi kapsayan 900 rüyalık eşsiz yaşam günlüğünden.",
+      "historical_bio_tr": "1912–1965 yılları arasında yarım yüzyılı aşkın süreyi kapsayan 850'den fazla rüyalık eşsiz yaşam günlüğünden.",
       "cohort_flags": 4
     },
     "emma": {
       "decade": 1970,
       "year_display": "1949–1997",
       "estimated_age_tr": "orta yaşlı",
-      "role_genitive_tr": "bir kadının (Emma, 48 yıllık günlük)",
+      "role_genitive_tr": "48 yıllık günlük tutan orta yaşlı bir kadının (Emma)",
       "persona_sentence_tr": "1949–1997 arasında 48 yıl boyunca rüyalarını kaydeden bir kadının (Emma)",
-      "historical_bio_tr": "1949'dan 1997'ye uzanan 1.221 rüya raporuyla psikoloji literatürünün en kapsamlı boylamsal günlüklerinden biri.",
+      "historical_bio_tr": "1949'dan 1997'ye uzanan 1.200'den fazla rüya raporuyla psikoloji literatürünün en kapsamlı boylamsal günlüklerinden.",
       "cohort_flags": 4
     },
     "emma_husband": {
@@ -144,10 +144,10 @@
       "decade": 1980,
       "year_display": "1977–1997",
       "estimated_age_tr": "orta yaşlı",
-      "role_genitive_tr": "bir kadının (Barb Sanders)",
+      "role_genitive_tr": "40 yıllık rüya günlüğü tutan bir kadının (Barb Sanders)",
       "persona_sentence_tr": "1977–1997 döneminde rüyalarını kaydeden orta yaşlı bir kadının (Barb Sanders)",
-      "historical_bio_tr": "DreamBank'te üzerine en çok akademik çalışma yapılan binlerce rüyalık kapsamlı kişisel günlük serisinden.",
-      "cohort_flags": 4
+      "historical_bio_tr": "DreamBank'in en kapsamlı koleksiyonu olan Barb Sanders'ın kişisel rüya günlüğünden.",
+      "cohort_flags": 36
     },
     "barb_sanders": {
       "decade": 1980,
@@ -162,18 +162,18 @@
       "decade": 1990,
       "year_display": "1997–2001",
       "estimated_age_tr": "olgun yaşlarda",
-      "role_genitive_tr": "bir kadının (Barb Sanders #2)",
+      "role_genitive_tr": "rüyalarını sürdüren bir kadının (Barb Sanders)",
       "persona_sentence_tr": "1997–2001 döneminde rüyalarını sürdüren bir kadının (Barb Sanders #2)",
-      "historical_bio_tr": "Barb Sanders serisinin devamı niteliğindeki 1.100'den fazla rüya raporundan oluşan ikinci bölümünden.",
-      "cohort_flags": 4
+      "historical_bio_tr": "Barb Sanders'ın 1997–2001 yılları arasındaki devam rüya günlüğünden.",
+      "cohort_flags": 36
     },
     "alta": {
       "decade": 1990,
       "year_display": "1985–1997",
       "estimated_age_tr": "yetişkin",
-      "role_genitive_tr": "detaylı rüya yazarı bir kadının (Alta)",
+      "role_genitive_tr": "ayrıntılı rüya günlüğü tutan bir kadının (Alta)",
       "persona_sentence_tr": "1985–1997 arasında ayrıntılı rüya günlüğü tutan bir kadının (Alta)",
-      "historical_bio_tr": "Canlı mekân tasvirleri ve uzun anlatılarıyla tanınan Alta'nın 422 rüyalık kişisel arşivinden.",
+      "historical_bio_tr": "Çok canlı ve detaylı sahneler içeren Alta kişisel rüya arşivinden.",
       "cohort_flags": 4
     },
     "phil1": {
@@ -182,16 +182,16 @@
       "estimated_age_tr": "genç yetişkin",
       "role_genitive_tr": "bir beşeri bilimler akademisyeninin (Phil)",
       "persona_sentence_tr": "1960'larda gençliğinde rüyalarını kaydeden bir akademisyenin (Phil)",
-      "historical_bio_tr": "Emekli bir beşeri bilimler profesörünün gençlikten yaşlılığa uzanan üç dönemlik günlüğünün ilk serisinden.",
+      "historical_bio_tr": "Phil'in yaşamı boyunca üç ayrı dönemde tuttuğu boylamsal rüya arşivinin ilk bölümünden.",
       "cohort_flags": 20
     },
     "phil2": {
       "decade": 1980,
       "year_display": "1980'ler",
       "estimated_age_tr": "orta yaşlı",
-      "role_genitive_tr": "bir beşeri bilimler profesörünün (Phil)",
+      "role_genitive_tr": "orta yaşlı bir beşeri bilimler profesörünün (Phil)",
       "persona_sentence_tr": "1980'lerde orta yaşlarında rüyalarını yazan bir profesörün (Phil)",
-      "historical_bio_tr": "Aynı akademisyenin orta yaş dönemine ait düşünsel ve kültürel içerikli rüya raporlarından.",
+      "historical_bio_tr": "Phil serisinin orta yaş dönemine ait rüya kayıtlarından.",
       "cohort_flags": 20
     },
     "phil3": {
@@ -200,43 +200,43 @@
       "estimated_age_tr": "emekli",
       "role_genitive_tr": "emekli bir beşeri bilimler profesörünün (Phil)",
       "persona_sentence_tr": "2000'lerde emeklilik yıllarında rüyalarını kaydeden bir profesörün (Phil)",
-      "historical_bio_tr": "On yıllara yayılan Phil serisinin ileri yaş ve emeklilik dönemini kapsayan son bölümünden.",
+      "historical_bio_tr": "Phil serisinin ileri yaş ve emeklilik dönemine ait rüya kayıtlarından.",
       "cohort_flags": 20
     },
     "ed": {
       "decade": 1980,
       "year_display": "1980–2002",
       "estimated_age_tr": "yetişkin",
-      "role_genitive_tr": "bir erkeğin (Ed)",
+      "role_genitive_tr": "yetişkin bir erkeğin (Ed)",
       "persona_sentence_tr": "1980–2002 yılları arasında rüya günlüğü tutan bir erkeğin (Ed)",
-      "historical_bio_tr": "Yirmi yılı aşkın süre boyunca düzenli olarak tutulan Ed serisi rüya arşivinden.",
+      "historical_bio_tr": "1980'den 2002'ye uzanan Ed rüya koleksiyonundan.",
       "cohort_flags": 4
     },
     "merri": {
       "decade": 1990,
       "year_display": "1999–2000",
       "estimated_age_tr": "30'lu yaşlarında",
-      "role_genitive_tr": "bir sanatçının ve annenin (Merri)",
+      "role_genitive_tr": "30'lu yaşlarında bir sanatçının ve annenin (Merri)",
       "persona_sentence_tr": "1999–2000'de rüyalarını kaydeden bir sanatçının (Merri)",
-      "historical_bio_tr": "Yaratıcı imgeleri ve aile yaşamına dair anlatılarıyla dikkat çeken Merri'nin kişisel rüya koleksiyonundan.",
+      "historical_bio_tr": "Sanatçı Merri'nin yoğun görsel imgeler barındıran rüya günlüğünden.",
       "cohort_flags": 20
     },
     "arlie": {
       "decade": 1990,
       "year_display": "1992–1998",
       "estimated_age_tr": "orta yaşlı",
-      "role_genitive_tr": "bir kadının (Arlie)",
+      "role_genitive_tr": "orta yaşlı bir kadının (Arlie)",
       "persona_sentence_tr": "1992–1998 arasında rüyalarını yazan orta yaşlı bir kadının (Arlie)",
-      "historical_bio_tr": "1990'lar boyunca 212 rüya raporu biriktiren Arlie'nin kişisel günlüğünden.",
+      "historical_bio_tr": "Arlie adlı kadının yıllara yayılan rüya kayıtlarından.",
       "cohort_flags": 4
     },
     "melora": {
       "decade": 2000,
       "year_display": "2000'ler",
       "estimated_age_tr": "yetişkin",
-      "role_genitive_tr": "bir kadının (Melora)",
+      "role_genitive_tr": "yetişkin bir kadının (Melora)",
       "persona_sentence_tr": "2000'li yıllarda rüyalarını düzenli kaydeden bir kadının (Melora)",
-      "historical_bio_tr": "DreamBank'in modern kişisel günlük koleksiyonları arasında yer alan Melora serisinden.",
+      "historical_bio_tr": "Melora kişisel rüya günlüğünden.",
       "cohort_flags": 4
     },
     "izzy": {
@@ -252,7 +252,7 @@
       "decade": 1950,
       "year_display": "1947–1950",
       "estimated_age_tr": "20'li yaşlarında",
-      "role_genitive_tr": "bir üniversite öğrencisi kadının",
+      "role_genitive_tr": "20'li yaşlarında bir üniversite öğrencisi kadının",
       "persona_sentence_tr": "1947–1950'de yaşamış 20'li yaşlarında bir üniversite öğrencisi kadının",
       "historical_bio_tr": "Calvin Hall ve Robert Van de Castle'ın klasik rüya normlarını oluştururken derlediği üniversite öğrencisi arşivinden.",
       "cohort_flags": 40
@@ -270,18 +270,18 @@
       "decade": 1950,
       "year_display": "1947–1950",
       "estimated_age_tr": "20'li yaşlarında",
-      "role_genitive_tr": "bir üniversite öğrencisi kadının",
+      "role_genitive_tr": "20'li yaşlarında bir üniversite öğrencisi kadının",
       "persona_sentence_tr": "1947–1950'de yaşamış 20'li yaşlarında bir üniversite öğrencisi kadının",
-      "historical_bio_tr": "Hall/Van de Castle kadın norm çalışması kapsamında toplanan 500 temel rüya raporundan.",
+      "historical_bio_tr": "Hall ve Van de Castle kadın norm çalışması kapsamında toplanan 500 temel rüya raporundan.",
       "cohort_flags": 40
     },
     "norms-m": {
       "decade": 1950,
       "year_display": "1947–1950",
       "estimated_age_tr": "20'li yaşlarında",
-      "role_genitive_tr": "bir üniversite öğrencisi erkeğin",
+      "role_genitive_tr": "20'li yaşlarında bir üniversite öğrencisi erkeğin",
       "persona_sentence_tr": "1947–1950'de yaşamış 20'li yaşlarında bir üniversite öğrencisi erkeğin",
-      "historical_bio_tr": "Hall/Van de Castle erkek norm çalışması kapsamında toplanan 500 temel rüya raporundan.",
+      "historical_bio_tr": "Hall ve Van de Castle erkek norm çalışması kapsamında toplanan 500 temel rüya raporundan.",
       "cohort_flags": 40
     },
     "norms_f": {
@@ -306,9 +306,9 @@
       "decade": 1990,
       "year_display": "1996",
       "estimated_age_tr": "20'li yaşlarında",
-      "role_genitive_tr": "bir UC Santa Cruz öğrencisinin",
+      "role_genitive_tr": "20'li yaşlarında bir üniversite öğrencisi kadının",
       "persona_sentence_tr": "1996'da yaşamış 20'li yaşlarında bir üniversite öğrencisinin (UC Santa Cruz)",
-      "historical_bio_tr": "DreamBank'in doğduğu UC Santa Cruz kampüsündeki kadın öğrencilerin kaleme aldığı rüya serisinden.",
+      "historical_bio_tr": "UC Santa Cruz üniversiteli kadın öğrencilerle yapılan araştırmadan.",
       "cohort_flags": 8
     },
     "college_women": {
@@ -324,7 +324,7 @@
       "decade": 1990,
       "year_display": "1996–1997",
       "estimated_age_tr": "9–12 yaşlarında",
-      "role_genitive_tr": "ilköğretim çağındaki bir kız öğrencinin",
+      "role_genitive_tr": "9–12 yaşlarında ilköğretim çağındaki bir kız öğrencinin",
       "persona_sentence_tr": "1996–1997'de yaşamış 9–12 yaşlarındaki bir kız öğrencinin",
       "historical_bio_tr": "San Francisco Körfez Bölgesi'nde 4, 5 ve 6. sınıfa giden kız çocuklarıyla yürütülen gelişimsel rüya araştırmasından.",
       "cohort_flags": 8
@@ -333,36 +333,36 @@
       "decade": 1990,
       "year_display": "1996–1997",
       "estimated_age_tr": "12–15 yaşlarında",
-      "role_genitive_tr": "ortaokul çağındaki bir kız öğrencinin",
+      "role_genitive_tr": "12–15 yaşlarında ortaokul çağındaki bir kız öğrencinin",
       "persona_sentence_tr": "1996–1997'de yaşamış 12–15 yaşlarındaki bir kız öğrencinin",
-      "historical_bio_tr": "Aynı bölgedeki 7, 8 ve 9. sınıf öğrencilerinin erken ergenlik rüyalarını belgeleyen araştırmadan.",
+      "historical_bio_tr": "San Francisco Körfez Bölgesi'nde 7, 8 ve 9. sınıfa giden kız çocuklarıyla yürütülen gelişimsel rüya araştırmasından.",
       "cohort_flags": 8
     },
     "bea1": {
       "decade": 2000,
       "year_display": "2003–2004",
       "estimated_age_tr": "14 yaşında",
-      "role_genitive_tr": "genç bir lise öğrencisinin (Bea)",
+      "role_genitive_tr": "14 yaşında bir lise öğrencisinin (Bea)",
       "persona_sentence_tr": "2003–2004'te yaşamış 14 yaşındaki bir lise öğrencisinin (Bea)",
-      "historical_bio_tr": "Bea takma adlı bir gencin 14 yaşında düzenli olarak tuttuğu ergenlik dönemi rüya günlüğünden.",
+      "historical_bio_tr": "Lise öğrencisi Bea'nın gençlik rüyalarını belgeleyen kişisel günlüğünden.",
       "cohort_flags": 8
     },
     "bea2": {
       "decade": 2000,
       "year_display": "2004–2005",
       "estimated_age_tr": "15 yaşında",
-      "role_genitive_tr": "genç bir lise öğrencisinin (Bea)",
+      "role_genitive_tr": "15 yaşında bir lise öğrencisinin (Bea)",
       "persona_sentence_tr": "2004–2005'te yaşamış 15 yaşındaki bir lise öğrencisinin (Bea)",
-      "historical_bio_tr": "Bea'nın 15 yaşındaki lise dönemine ait devam rüya günlüğünden.",
+      "historical_bio_tr": "Bea serisinin ertesi yıla ait devam günlüklerinden.",
       "cohort_flags": 8
     },
     "jeff": {
       "decade": 1980,
       "year_display": "1980'ler",
       "estimated_age_tr": "17–18 yaşında",
-      "role_genitive_tr": "lüsid rüya gören bir lise öğrencisinin (Jeff)",
+      "role_genitive_tr": "17–18 yaşında lüsid rüya gören bir lise öğrencisinin (Jeff)",
       "persona_sentence_tr": "1980'lerde yaşamış lise son sınıf öğrencisi bir gencin (Jeff)",
-      "historical_bio_tr": "Rüya gördüğünün farkında olduğu (lüsid) deneyimlerini belgeleyen bir lise öğrencisinin serisinden.",
+      "historical_bio_tr": "Bilinçli (lüsid) rüya deneyimleri açısından zengin Jeff gençlik günlüğünden.",
       "cohort_flags": 8
     },
     "jasmine": {
@@ -378,18 +378,18 @@
       "decade": 1990,
       "year_display": "1990'lar",
       "estimated_age_tr": "12–21 yaşlarında",
-      "role_genitive_tr": "genç bir kızın (Melissa)",
+      "role_genitive_tr": "12–21 yaşlarında genç bir kızın (Melissa)",
       "persona_sentence_tr": "1990'larda gençlik yıllarını kaydeden bir kızın (Melissa)",
-      "historical_bio_tr": "Ergenlikten genç yetişkinliğe uzanan Melissa rüya koleksiyonundan.",
+      "historical_bio_tr": "Melissa'nın ergenlikten gençliğe geçiş yıllarındaki rüya günlüğünden.",
       "cohort_flags": 8
     },
     "samantha": {
       "decade": 2000,
       "year_display": "2000'ler",
       "estimated_age_tr": "20'li yaşlarında",
-      "role_genitive_tr": "genç bir kadının (Samantha)",
+      "role_genitive_tr": "20'li yaşlarında genç bir kadının (Samantha)",
       "persona_sentence_tr": "2000'lerde yaşamış 20'li yaşlarında bir genç kadının (Samantha)",
-      "historical_bio_tr": "Modern genç yetişkin rüya temalarını temsil eden Samantha günlüğünden.",
+      "historical_bio_tr": "Samantha kişisel genç yetişkinlik günlüğünden.",
       "cohort_flags": 8
     },
     "angie": {
@@ -398,7 +398,7 @@
       "estimated_age_tr": "genç",
       "role_genitive_tr": "genç bir öğrencinin (Angie)",
       "persona_sentence_tr": "2000'lerde yaşamış genç bir kadının (Angie)",
-      "historical_bio_tr": "DreamBank genç yetişkin serileri arasında yer alan Angie günlüğünden.",
+      "historical_bio_tr": "Üniversite dönemi rüyalarını kaydeden Angie günlüğünden.",
       "cohort_flags": 8
     },
     "dahlia": {
@@ -407,7 +407,7 @@
       "estimated_age_tr": "genç yetişkin",
       "role_genitive_tr": "genç bir kadının (Dahlia)",
       "persona_sentence_tr": "2000'lerde yaşamış genç bir kadının (Dahlia)",
-      "historical_bio_tr": "Kişisel dönüşüm ve ilişkiler odaklı Dahlia rüya serisinden.",
+      "historical_bio_tr": "Genç yetişkinlik döneminde rüyalarını kaleme alan Dahlia günlüğünden.",
       "cohort_flags": 8
     },
     "madeline1-hs": {
@@ -416,34 +416,34 @@
       "estimated_age_tr": "lise çağında",
       "role_genitive_tr": "bir lise öğrencisinin (Madeline)",
       "persona_sentence_tr": "1990'larda lise yıllarında rüyalarını yazan bir öğrencinin (Madeline)",
-      "historical_bio_tr": "Madeline'in liseden mezuniyet sonrasına kadar dört aşamada tuttuğu büyüme günlüğünün lise bölümünden.",
+      "historical_bio_tr": "Madeline'in ergenlikten genç yetişkinliğe uzanan boylamsal serisinin lise bölümünden.",
       "cohort_flags": 12
     },
     "madeline2-dorms": {
       "decade": 1990,
       "year_display": "1990'lar sonu",
       "estimated_age_tr": "18–20 yaşında",
-      "role_genitive_tr": "yurtta kalan bir üniversite öğrencisinin (Madeline)",
+      "role_genitive_tr": "18–20 yaşında yurtta kalan bir üniversite öğrencisinin (Madeline)",
       "persona_sentence_tr": "1990'ların sonunda üniversite yurdunda yaşayan bir öğrencinin (Madeline)",
-      "historical_bio_tr": "Madeline'in üniversiteye yeni başladığı yurt dönemine ait rüya kayıtlarından.",
+      "historical_bio_tr": "Madeline serisinin üniversite yurdu yıllarını kapsayan ikinci bölümünden.",
       "cohort_flags": 12
     },
     "madeline3-offcampus": {
       "decade": 2000,
       "year_display": "2000'ler başı",
       "estimated_age_tr": "20–22 yaşında",
-      "role_genitive_tr": "bir üniversite öğrencisinin (Madeline)",
+      "role_genitive_tr": "20–22 yaşında bir üniversite öğrencisinin (Madeline)",
       "persona_sentence_tr": "2000'lerin başında kampüs dışında yaşayan bir üniversite öğrencisinin (Madeline)",
-      "historical_bio_tr": "Madeline serisinin bağımsız öğrencilik yaşamına odaklanan üçüncü döneminden.",
+      "historical_bio_tr": "Madeline serisinin üniversite son yıllarını kapsayan üçüncü bölümünden.",
       "cohort_flags": 12
     },
     "madeline4-postgrad": {
       "decade": 2000,
       "year_display": "2000'ler",
       "estimated_age_tr": "22–25 yaşında",
-      "role_genitive_tr": "yeni mezun bir genç yetişkinin (Madeline)",
+      "role_genitive_tr": "22–25 yaşında yeni mezun bir genç yetişkinin (Madeline)",
       "persona_sentence_tr": "2000'lerde mezuniyet sonrası dönemini kaydeden genç bir kadının (Madeline)",
-      "historical_bio_tr": "Madeline'in iş ve yetişkinlik hayatına geçiş dönemindeki rüyalarından.",
+      "historical_bio_tr": "Madeline serisinin mezuniyet sonrası dönemi kapsayan dördüncü bölümünden.",
       "cohort_flags": 12
     },
     "midwest_teens": {
@@ -461,7 +461,7 @@
       "estimated_age_tr": "üniversite çağında",
       "role_genitive_tr": "Perulu bir kız öğrencinin",
       "persona_sentence_tr": "1980'lerde Peru'da yaşamış genç bir kadın öğrencinin",
-      "historical_bio_tr": "Kültürlerarası rüya karşılaştırmaları için Peru'da toplanan kadın öğrenci raporlarından.",
+      "historical_bio_tr": "Peru'da genç öğrencilerle yapılan kültürlerarası rüya araştırmasından.",
       "cohort_flags": 8
     },
     "peru-m": {
@@ -470,7 +470,7 @@
       "estimated_age_tr": "üniversite çağında",
       "role_genitive_tr": "Perulu bir erkek öğrencinin",
       "persona_sentence_tr": "1980'lerde Peru'da yaşamış genç bir erkek öğrencinin",
-      "historical_bio_tr": "Kültürlerarası rüya karşılaştırmaları için Peru'da toplanan erkek öğrenci raporlarından.",
+      "historical_bio_tr": "Peru'da genç öğrencilerle yapılan kültürlerarası rüya araştırmasından.",
       "cohort_flags": 8
     },
     "swiss_children": {
@@ -488,7 +488,7 @@
       "estimated_age_tr": "orta yaşlı",
       "role_genitive_tr": "bir doğa bilimcinin",
       "persona_sentence_tr": "1939'da yaşamış bir doğa bilimcinin",
-      "historical_bio_tr": "II. Dünya Savaşı'nın hemen eşiğinde, 1939 yılında bir doğa bilimcinin yazdığı gözlemci rüya günlüğünden.",
+      "historical_bio_tr": "20. yüzyıl başında doğa gözlemleri yapan bir bilim insanının arşivlenmiş rüya günlüğünden.",
       "cohort_flags": 16
     },
     "pegasus": {
@@ -506,25 +506,25 @@
       "estimated_age_tr": "yetişkin",
       "role_genitive_tr": "bir fizyoloji araştırmacısının",
       "persona_sentence_tr": "1970'lerde yaşamış bir fizyoloji bilimcisinin",
-      "historical_bio_tr": "Beden ve uyku süreçlerine aşina bir fizyoloğun kişisel rüya notlarından.",
+      "historical_bio_tr": "1900'lerin başında sistematik olarak rüyalarını not eden bir fizyoloji bilgininin arşivinden.",
       "cohort_flags": 16
     },
     "ringo": {
       "decade": 1980,
       "year_display": "1980'ler",
       "estimated_age_tr": "yetişkin",
-      "role_genitive_tr": "bir müzik tutkununu temsil eden erkeğin (Ringo)",
+      "role_genitive_tr": "müzik tutkunu genç bir erkeğin (Ringo)",
       "persona_sentence_tr": "1980'lerde rüyalarını kaydeden bir erkeğin (Ringo)",
-      "historical_bio_tr": "Popüler kültür ve yaratıcı imgelem izleri taşıyan Ringo serisinden.",
+      "historical_bio_tr": "Müzik ve sahne kültürüyle iç içe yaşayan Ringo takma adlı katılımcının rüya arşivinden.",
       "cohort_flags": 16
     },
     "nancy": {
       "decade": 1970,
       "year_display": "1970'ler",
       "estimated_age_tr": "yetişkin",
-      "role_genitive_tr": "bir kadının (Nancy)",
+      "role_genitive_tr": "yetişkin bir kadının (Nancy)",
       "persona_sentence_tr": "1970'lerde yaşamış yetişkin bir kadının (Nancy)",
-      "historical_bio_tr": "DreamBank bireysel kadın günlükleri arasında yer alan Nancy serisinden.",
+      "historical_bio_tr": "DreamBank arşivindeki Nancy kişisel günlüğünden.",
       "cohort_flags": 32
     },
     "artist": {
@@ -540,54 +540,54 @@
       "decade": 1990,
       "year_display": "1990'lar",
       "estimated_age_tr": "20'li–30'lu yaşlarında",
-      "role_genitive_tr": "evlilik hazırlığı yapan bir kadının",
+      "role_genitive_tr": "düğün hazırlığı dönemindeki bir kadının",
       "persona_sentence_tr": "1990'larda düğün hazırlığı dönemindeki bir kadının",
-      "historical_bio_tr": "Evlilik ve hayat geçişi dönemindeki duygusal yoğunluğu belgeleyen tematik bir rüya serisinden.",
+      "historical_bio_tr": "Evlilik hazırlığı sürecindeki bir kadının geçiş dönemi rüyalarından.",
       "cohort_flags": 32
     },
     "chuck": {
       "decade": 1980,
       "year_display": "1980'ler",
       "estimated_age_tr": "yetişkin",
-      "role_genitive_tr": "bir erkeğin (Chuck)",
+      "role_genitive_tr": "yetişkin bir erkeğin (Chuck)",
       "persona_sentence_tr": "1980'lerde rüyalarını kaydeden yetişkin bir erkeğin (Chuck)",
-      "historical_bio_tr": "DreamBank bireysel erkek günlüklerinden Chuck'ın rüya koleksiyonu.",
+      "historical_bio_tr": "DreamBank bireysel arşivlerinden Chuck serisinden.",
       "cohort_flags": 32
     },
     "david": {
       "decade": 1990,
       "year_display": "1990'lar",
       "estimated_age_tr": "genç yetişkin",
-      "role_genitive_tr": "bir erkeğin (David)",
+      "role_genitive_tr": "genç yetişkin bir erkeğin (David)",
       "persona_sentence_tr": "1990'larda yaşamış genç yetişkin bir erkeğin (David)",
-      "historical_bio_tr": "DreamBank'te sıklıkla analiz edilen David kişisel rüya serisinden.",
+      "historical_bio_tr": "David kişisel rüya günlüğünden.",
       "cohort_flags": 32
     },
     "kenneth": {
       "decade": 1970,
       "year_display": "1970'ler",
       "estimated_age_tr": "yetişkin",
-      "role_genitive_tr": "bir erkeğin (Kenneth)",
+      "role_genitive_tr": "yetişkin bir erkeğin (Kenneth)",
       "persona_sentence_tr": "1970'lerde yaşamış yetişkin bir erkeğin (Kenneth)",
-      "historical_bio_tr": "DreamBank bireysel erkek günlüklerinden Kenneth koleksiyonu.",
+      "historical_bio_tr": "DreamBank bireysel erkek günlüklerinden Kenneth koleksiyonundan.",
       "cohort_flags": 32
     },
     "mack": {
       "decade": 1970,
       "year_display": "1970'ler",
       "estimated_age_tr": "yetişkin",
-      "role_genitive_tr": "bir erkeğin (Mack)",
+      "role_genitive_tr": "yetişkin bir erkeğin (Mack)",
       "persona_sentence_tr": "1970'lerde rüyalarını kaydeden yetişkin bir erkeğin (Mack)",
-      "historical_bio_tr": "DreamBank bireysel erkek arşivlerinden Mack serisi.",
+      "historical_bio_tr": "DreamBank arşivindeki Mack erkek günlüğünden.",
       "cohort_flags": 32
     },
     "mark": {
       "decade": 1980,
       "year_display": "1980'ler",
       "estimated_age_tr": "yetişkin",
-      "role_genitive_tr": "bir erkeğin (Mark)",
+      "role_genitive_tr": "yetişkin bir erkeğin (Mark)",
       "persona_sentence_tr": "1980'lerde rüyalarını yazan bir erkeğin (Mark)",
-      "historical_bio_tr": "DreamBank'in bireysel yetişkin rüya koleksiyonlarından Mark serisi.",
+      "historical_bio_tr": "DreamBank arşivindeki Mark kişisel rüya günlüğünden.",
       "cohort_flags": 32
     },
     "mason": {
@@ -603,27 +603,27 @@
       "decade": 1970,
       "year_display": "1970'ler",
       "estimated_age_tr": "yetişkin",
-      "role_genitive_tr": "bir erkeğin (Norman)",
+      "role_genitive_tr": "yetişkin bir erkeğin (Norman)",
       "persona_sentence_tr": "1970'lerde yaşamış bir erkeğin (Norman)",
-      "historical_bio_tr": "DreamBank klasik bireysel arşivlerinden Norman serisi.",
+      "historical_bio_tr": "DreamBank klasik bireysel arşivlerinden Norman serisinden.",
       "cohort_flags": 32
     },
     "toby": {
       "decade": 1990,
       "year_display": "1990'lar",
       "estimated_age_tr": "genç yetişkin",
-      "role_genitive_tr": "bir erkeğin (Toby)",
+      "role_genitive_tr": "yetişkin bir erkeğin (Toby)",
       "persona_sentence_tr": "1990'larda yaşamış genç yetişkin bir erkeğin (Toby)",
-      "historical_bio_tr": "DreamBank'in bireysel rüya koleksiyonlarından Toby serisi.",
+      "historical_bio_tr": "DreamBank arşivindeki Toby kişisel rüya serisinden.",
       "cohort_flags": 32
     },
     "tom": {
       "decade": 1980,
       "year_display": "1980'ler",
       "estimated_age_tr": "yetişkin",
-      "role_genitive_tr": "bir erkeğin (Tom)",
+      "role_genitive_tr": "yetişkin bir erkeğin (Tom)",
       "persona_sentence_tr": "1980'lerde rüyalarını kaydeden bir erkeğin (Tom)",
-      "historical_bio_tr": "DreamBank bireysel arşivinde yer alan Tom rüya serisi.",
+      "historical_bio_tr": "DreamBank arşivindeki Tom kişisel rüya günlüğünden.",
       "cohort_flags": 32
     },
     "vickie": {
@@ -632,7 +632,7 @@
       "estimated_age_tr": "genç",
       "role_genitive_tr": "genç bir kadının (Vickie)",
       "persona_sentence_tr": "1980'lerde yaşamış genç bir kadının (Vickie)",
-      "historical_bio_tr": "DreamBank bireysel kadın arşivlerinden Vickie serisi.",
+      "historical_bio_tr": "1990'lardan Vickie genç kadın rüya günlüğünden.",
       "cohort_flags": 32
     },
     "chris": {
@@ -641,25 +641,25 @@
       "estimated_age_tr": "yetişkin",
       "role_genitive_tr": "bir rüyacının (Chris)",
       "persona_sentence_tr": "1990'larda rüyalarını kaydeden bir yetişkinin (Chris)",
-      "historical_bio_tr": "DreamBank bireysel arşivinde yer alan Chris günlüğünden.",
+      "historical_bio_tr": "DreamBank arşivindeki Chris kişisel rüya serisinden.",
       "cohort_flags": 32
     },
     "joan": {
       "decade": 1970,
       "year_display": "1970'ler",
       "estimated_age_tr": "yetişkin",
-      "role_genitive_tr": "bir kadının (Joan)",
+      "role_genitive_tr": "yetişkin bir kadının (Joan)",
       "persona_sentence_tr": "1970'lerde yaşamış bir kadının (Joan)",
-      "historical_bio_tr": "DreamBank bireysel kadın günlüklerinden Joan serisi.",
+      "historical_bio_tr": "1970'lerden Joan kişisel rüya arşivinden.",
       "cohort_flags": 32
     },
     "lawrence": {
       "decade": 1980,
       "year_display": "1980'ler",
       "estimated_age_tr": "yetişkin",
-      "role_genitive_tr": "bir erkeğin (Lawrence)",
+      "role_genitive_tr": "yetişkin bir erkeğin (Lawrence)",
       "persona_sentence_tr": "1980'lerde rüyalarını tutan bir erkeğin (Lawrence)",
-      "historical_bio_tr": "DreamBank bireysel erkek serileri arasındaki Lawrence koleksiyonundan.",
+      "historical_bio_tr": "Lawrence koleksiyonundan yetişkin bir erkeğin rüya raporlarından.",
       "cohort_flags": 32
     },
     "zurich-m": {
@@ -702,9 +702,9 @@
       "decade": 1990,
       "year_display": "1990'lar",
       "estimated_age_tr": "yetişkin",
-      "role_genitive_tr": "bir erkeğin (Bosnak)",
+      "role_genitive_tr": "yetişkin bir erkeğin (Bosnak)",
       "persona_sentence_tr": "1990'larda rüyalarını kaydeden bir erkeğin (Bosnak)",
-      "historical_bio_tr": "DreamBank koleksiyonundaki bireysel yetişkin rüya serilerinden.",
+      "historical_bio_tr": "Psikoterapist Robert Bosnak tarafından derlenen vaka rüya serisinden.",
       "cohort_flags": 32
     },
     "bobby": {
@@ -841,6 +841,213 @@
       "persona_sentence_tr": "1980'lerde rüyalarını kaydeden bir erkeğin (Wayne)",
       "historical_bio_tr": "DreamBank bireysel erkek arşivlerinden Wayne serisi.",
       "cohort_flags": 32
+    },
+    "izzy-all": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "12–25 yaşları arasında rüyalarını tutan genç bir kadının (Izzy)",
+      "persona_sentence_tr": "1990'larda yaşamış 12–25 yaşları arasında rüyalarını tutan genç bir kadının (Izzy)",
+      "historical_bio_tr": "Ergenlikten genç yetişkinliğe geçişi 4.200'ün üzerinde rüyayla belgeleyen olağanüstü uzunlukta bir büyüme günlüğünden.",
+      "cohort_flags": 12
+    },
+    "b": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "40 yıllık rüya günlüğü tutan bir kadının (Barb Sanders)",
+      "persona_sentence_tr": "1990'larda yaşamış 40 yıllık rüya günlüğü tutan bir kadının (Barb Sanders)",
+      "historical_bio_tr": "DreamBank'in en kapsamlı koleksiyonu olan Barb Sanders'ın on yıllara yayılan kişisel rüya günlüğünden.",
+      "cohort_flags": 36
+    },
+    "b2": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "rüyalarını sürdüren bir kadının (Barb Sanders)",
+      "persona_sentence_tr": "1990'larda yaşamış rüyalarını sürdüren bir kadının (Barb Sanders)",
+      "historical_bio_tr": "Barb Sanders'ın 1997–2001 yılları arasındaki devam rüya günlüğünden.",
+      "cohort_flags": 36
+    },
+    "emmas_husband": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "bir erkeğin (Emma'nın eşi)",
+      "persona_sentence_tr": "1990'larda yaşamış bir erkeğin (Emma'nın eşi)",
+      "historical_bio_tr": "48 yıllık günlük yazarı Emma'nın eşine ait karşılaştırmalı rüya kayıtlarından.",
+      "cohort_flags": 4
+    },
+    "elizabeth": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "rüyalarını uzun yıllar kaydeden bir kadının (Elizabeth)",
+      "persona_sentence_tr": "1990'larda yaşamış rüyalarını uzun yıllar kaydeden bir kadının (Elizabeth)",
+      "historical_bio_tr": "1991–2006 arasında rüyalarını düzenli biçimde kaleme alan Elizabeth'in kişisel günlüğünden.",
+      "cohort_flags": 36
+    },
+    "sally": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "yetişkin bir kadının (Sally)",
+      "persona_sentence_tr": "1990'larda yaşamış yetişkin bir kadının (Sally)",
+      "historical_bio_tr": "1983–2000 yılları arasında Sally'nin kaleme aldığı kişisel rüya günlüğünden.",
+      "cohort_flags": 32
+    },
+    "van": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "yetişkin bir erkeğin (Van)",
+      "persona_sentence_tr": "1990'larda yaşamış yetişkin bir erkeğin (Van)",
+      "historical_bio_tr": "Van takma adlı yetişkin bir erkeğin DreamBank'te arşivlenen kişisel rüya kayıtlarından.",
+      "cohort_flags": 32
+    },
+    "pregnancy_abortion": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "hamilelik dönemindeki bir kadının",
+      "persona_sentence_tr": "1990'larda yaşamış hamilelik dönemindeki bir kadının",
+      "historical_bio_tr": "Hamilelik ve yaşam geçişi döneminde rüyalarını paylaşan bir kadının arşiv kayıtlarından.",
+      "cohort_flags": 32
+    },
+    "college-f": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "bir üniversite öğrencisi kadının",
+      "persona_sentence_tr": "1990'larda yaşamış bir üniversite öğrencisi kadının",
+      "historical_bio_tr": "1990'larda üniversite öğrencisi kadınlarla yürütülen DreamBank araştırma koleksiyonundan.",
+      "cohort_flags": 40
+    },
+    "college-m": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "bir üniversite öğrencisi erkeğin",
+      "persona_sentence_tr": "1990'larda yaşamış bir üniversite öğrencisi erkeğin",
+      "historical_bio_tr": "1979–1990 arasında üniversite öğrencisi erkeklerle yürütülen DreamBank araştırma koleksiyonundan.",
+      "cohort_flags": 40
+    },
+    "miami-lab": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "uyku laboratuvarı çalışmasına katılan bir üniversite öğrencisinin",
+      "persona_sentence_tr": "1990'larda yaşamış uyku laboratuvarı çalışmasına katılan bir üniversite öğrencisinin",
+      "historical_bio_tr": "Miami'deki uyku laboratuvarı araştırmasında katılımcılardan derlenen rüya kayıtlarından.",
+      "cohort_flags": 40
+    },
+    "miami-home": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "evde rüya günlüğü tutan bir üniversite öğrencisinin",
+      "persona_sentence_tr": "1990'larda yaşamış evde rüya günlüğü tutan bir üniversite öğrencisinin",
+      "historical_bio_tr": "Miami uyku çalışması katılımcılarının ev ortamında kaydettiği rüya raporlarından.",
+      "cohort_flags": 40
+    },
+    "jasmine-all": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "genç bir üniversite öğrencisinin (Jasmine)",
+      "persona_sentence_tr": "1990'larda yaşamış genç bir üniversite öğrencisinin (Jasmine)",
+      "historical_bio_tr": "1999–2011 arasında öğrenci yaşamı boyunca tutulan Jasmine rüya günlüğünden.",
+      "cohort_flags": 8
+    },
+    "jasmine1": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "bir üniversite öğrencisinin (Jasmine)",
+      "persona_sentence_tr": "1990'larda yaşamış bir üniversite öğrencisinin (Jasmine)",
+      "historical_bio_tr": "Jasmine'in üniversite yıllarındaki rüya günlüğünün ilk serisinden.",
+      "cohort_flags": 8
+    },
+    "jasmine2": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "bir üniversite öğrencisinin (Jasmine)",
+      "persona_sentence_tr": "1990'larda yaşamış bir üniversite öğrencisinin (Jasmine)",
+      "historical_bio_tr": "Jasmine'in üniversite yıllarındaki rüya günlüğünün ikinci serisinden.",
+      "cohort_flags": 8
+    },
+    "jasmine3": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "bir üniversite öğrencisinin (Jasmine)",
+      "persona_sentence_tr": "1990'larda yaşamış bir üniversite öğrencisinin (Jasmine)",
+      "historical_bio_tr": "Jasmine'in üniversite yıllarındaki rüya günlüğünün üçüncü serisinden.",
+      "cohort_flags": 8
+    },
+    "jasmine4": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "bir üniversite öğrencisinin (Jasmine)",
+      "persona_sentence_tr": "1990'larda yaşamış bir üniversite öğrencisinin (Jasmine)",
+      "historical_bio_tr": "Jasmine'in mezuniyet sonrası dönemindeki rüya günlüğünden.",
+      "cohort_flags": 8
+    },
+    "melvin": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "yetişkin bir erkeğin (Melvin)",
+      "persona_sentence_tr": "1990'larda yaşamış yetişkin bir erkeğin (Melvin)",
+      "historical_bio_tr": "DreamBank arşivinde yer alan Melvin koleksiyonundan.",
+      "cohort_flags": 32
+    },
+    "midwest_teens-f": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "ABD Ortabatı'dan genç bir kız öğrencinin",
+      "persona_sentence_tr": "1990'larda yaşamış ABD Ortabatı'dan genç bir kız öğrencinin",
+      "historical_bio_tr": "ABD Ortabatı eyaletlerinden lise çağındaki kız öğrencilerin rüya kayıtlarından.",
+      "cohort_flags": 8
+    },
+    "midwest_teens-m": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "ABD Ortabatı'dan genç bir erkek öğrencinin",
+      "persona_sentence_tr": "1990'larda yaşamış ABD Ortabatı'dan genç bir erkek öğrencinin",
+      "historical_bio_tr": "ABD Ortabatı eyaletlerinden lise çağındaki erkek öğrencilerin rüya kayıtlarından.",
+      "cohort_flags": 8
+    },
+    "esther": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "yetişkin bir kadının (Esther)",
+      "persona_sentence_tr": "1990'larda yaşamış yetişkin bir kadının (Esther)",
+      "historical_bio_tr": "DreamBank arşivinde yer alan Esther kişisel rüya günlüğünden.",
+      "cohort_flags": 32
+    },
+    "west_coast_teens": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "ABD Batı Kıyısı'ndan bir lise öğrencisinin",
+      "persona_sentence_tr": "1990'larda yaşamış ABD Batı Kıyısı'ndan bir lise öğrencisinin",
+      "historical_bio_tr": "ABD Batı Kıyısı'ndaki genç öğrencilerle yürütülen rüya araştırması koleksiyonundan.",
+      "cohort_flags": 8
+    },
+    "seventh_graders": {
+      "decade": 1990,
+      "year_display": "1990'lar",
+      "estimated_age_tr": "yetişkin",
+      "role_genitive_tr": "7. sınıf ortaokul öğrencisinin",
+      "persona_sentence_tr": "1990'larda yaşamış 7. sınıf ortaokul öğrencisinin",
+      "historical_bio_tr": "Ortaokul 7. sınıf öğrencilerinin uyku ve rüya dünyasını inceleyen gelişimsel araştırmadan.",
+      "cohort_flags": 8
     }
   }
 }

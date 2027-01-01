@@ -34,10 +34,21 @@ class CosmicTheme {
         ),
       ),
       chipTheme: base.chipTheme.copyWith(
-        backgroundColor: nebulaPurple.withValues(alpha: 0.72),
+        backgroundColor: nebulaPurple.withValues(alpha: 0.76),
         selectedColor: starGold.withValues(alpha: 0.24),
+        showCheckmark: false,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         side: const BorderSide(color: borderGlass),
-        labelStyle: const TextStyle(color: Colors.white, fontSize: 12),
+        labelStyle: const TextStyle(
+          color: Colors.white,
+          fontSize: 12,
+          fontWeight: FontWeight.w500,
+        ),
+        secondaryLabelStyle: const TextStyle(
+          color: starGold,
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+        ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),

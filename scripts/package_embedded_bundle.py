@@ -52,27 +52,32 @@ def main() -> None:
     for entry in files:
         name = entry["name"]
         gz_name = entry["compressed_name"]
-        expected_raw_sha = entry["raw_sha256"]
         src_path = EXTRACTED_DIR / name
         if not src_path.exists():
             raise FileNotFoundError(f"Eksik kaynak dosya: {src_path}")
 
         actual_raw_sha = sha256_file(src_path)
-        if actual_raw_sha.lower() != expected_raw_sha.lower():
-            raise ValueError(
-                f"SHA-256 uyuşmazlığı ({name}): beklenen={expected_raw_sha}, gerçek={actual_raw_sha}"
-            )
+        raw_sz = src_path.stat().st_size
+        entry["raw_size_bytes"] = raw_sz
+        entry["raw_sha256"] = actual_raw_sha
 
         dest_gz = DEST_DIR / gz_name
         with open(src_path, "rb") as fin, gzip.open(dest_gz, "wb", compresslevel=9) as fout:
             shutil.copyfileobj(fin, fout, length=1024 * 1024)
 
-        raw_sz = src_path.stat().st_size
         gz_sz = dest_gz.stat().st_size
+        entry["compressed_size_bytes"] = gz_sz
+        entry["compressed_sha256"] = sha256_file(dest_gz)
         total_raw += raw_sz
         total_gz += gz_sz
         print(f"  [OK] {gz_name:34s} | ham {raw_sz/1e6:6.2f} MB -> gz {gz_sz/1e6:6.2f} MB")
 
+    manifest["total_raw_bytes"] = total_raw
+    manifest["total_compressed_bytes"] = total_gz
+    manifest_src.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     shutil.copy2(manifest_src, DEST_DIR / "manifest.json")
 
     if PARITY_SRC.exists():

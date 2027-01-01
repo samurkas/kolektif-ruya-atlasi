@@ -23,29 +23,39 @@ class EmotionRadarChart extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SizedBox(
-          width: size + 84,
-          height: size + 44,
-          child: CustomPaint(
-            painter: _RadarPainter(
-              userValues: EmotionAxes.keys
-                  .map((k) => (userEmotions[k] ?? 0.0).clamp(0.0, 1.0))
-                  .toList(growable: false),
-              twinValues: EmotionAxes.keys
-                  .map((k) => (twinEmotions[k] ?? 0.0).clamp(0.0, 1.0))
-                  .toList(growable: false),
-              labels: EmotionAxes.keys
-                  .map((k) => EmotionAxes.labelsTr[k] ?? k)
-                  .toList(growable: false),
-            ),
-          ),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final maxW = constraints.maxWidth.isFinite
+                ? constraints.maxWidth
+                : (size + 84);
+            final chartWidth = math.min(maxW, size + 84);
+            final chartHeight = math.max(180.0, chartWidth * 0.78);
+            return SizedBox(
+              width: chartWidth,
+              height: chartHeight,
+              child: CustomPaint(
+                painter: _RadarPainter(
+                  userValues: EmotionAxes.keys
+                      .map((k) => (userEmotions[k] ?? 0.0).clamp(0.0, 1.0))
+                      .toList(growable: false),
+                  twinValues: EmotionAxes.keys
+                      .map((k) => (twinEmotions[k] ?? 0.0).clamp(0.0, 1.0))
+                      .toList(growable: false),
+                  labels: EmotionAxes.keys
+                      .map((k) => EmotionAxes.labelsTr[k] ?? k)
+                      .toList(growable: false),
+                ),
+              ),
+            );
+          },
         ),
         const SizedBox(height: 8),
-        const Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        const Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 18,
+          runSpacing: 6,
           children: [
             _LegendDot(color: CosmicTheme.starGold, label: 'Senin Rüyan'),
-            SizedBox(width: 18),
             _LegendDot(
               color: CosmicTheme.cosmicCyan,
               label: 'Tarihsel Rüya İkizin',

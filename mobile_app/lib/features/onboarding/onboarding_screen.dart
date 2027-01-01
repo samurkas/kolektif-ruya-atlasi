@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/cosmic_theme.dart';
+import '../../core/utils/tr_format.dart';
 import '../../galaxy_3d/galaxy_controller.dart';
 
 /// Ekran 1 — Kozmos Kurulum, Paket Yönetimi ve %100 Cihaz İçi Gizlilik Ekranı.
@@ -103,7 +104,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    '1930\'lardan günümüze ${status?.dreamCount ?? 29937} gerçek insan rüyasını 3B uzayda keşfet ve sabah rüyanın tarihsel ikizini bul.',
+                    '1900\'den günümüze ${formatTrInt(status?.dreamCount ?? 29937)} gerçek insan rüyasını 3B uzayda keşfet ve sabah rüyanın tarihsel ikizini bul.',
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 13.5,
@@ -161,11 +162,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                               size: 20,
                             ),
                             const SizedBox(width: 8),
-                            const Text(
-                              'Aktif Kozmos Durumu',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w700,
-                                fontSize: 14.5,
+                            const Expanded(
+                              child: Text(
+                                'Aktif Kozmos Durumu',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 14.5,
+                                ),
                               ),
                             ),
                           ],
@@ -173,12 +176,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         const SizedBox(height: 10),
                         _StatusLine(
                           label: 'Yüklü Gerçek Rüya Sayısı',
-                          value: '${status?.dreamCount ?? 0} rüya',
+                          value: '${formatTrInt(status?.dreamCount ?? 0)} rüya',
                         ),
                         _StatusLine(
                           label: 'Yapay Zeka Motoru',
                           value: status?.hasOnnxModels == true
-                              ? 'INT8 ONNX (Tam Kalite · Çevrimdışı)'
+                              ? 'Çevrimdışı Yapay Zeka'
                               : 'Hazırlanıyor',
                         ),
                         _StatusLine(
@@ -206,9 +209,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     widget.isModalSettings
                         ? 'Galaksiye Dön'
                         : 'Kozmosu Keşfetmeye Başla',
+                    textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontWeight: FontWeight.w800,
-                      fontSize: 15.5,
+                      fontSize: 15,
                     ),
                   ),
                   onPressed: state.isBusy
@@ -258,73 +262,72 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   const SizedBox(height: 8),
                 ],
 
-                // Gelişmiş harici paket güncelleme
-                Card(
-                  child: ExpansionTile(
-                    initiallyExpanded: false,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18),
-                    ),
-                    collapsedShape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18),
-                    ),
-                    title: const Text(
-                      'Gelişmiş: Harici Paket Güncelleme (.tar.gz / URL)',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
+                // Gelişmiş harici paket güncelleme (yalnızca Ayarlar içinde gösterilir)
+                if (widget.isModalSettings) ...[
+                  Card(
+                    child: ExpansionTile(
+                      initiallyExpanded: false,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18),
                       ),
-                    ),
-                    subtitle: const Text(
-                      'Özel Colab paketi yüklemek isterseniz açın',
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: CosmicTheme.mutedText,
+                      collapsedShape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(18),
                       ),
-                    ),
-                    childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                    children: [
-                      OutlinedButton.icon(
-                        icon: const Icon(Icons.folder_open),
-                        label: const Text('Telefondan .tar.gz Seç'),
-                        onPressed: state.isBusy
-                            ? null
-                            : () async {
-                                final picked = await FilePicker.pickFile(
-                                  dialogTitle:
-                                      'dream_atlas_mobile_bundle_v1.tar.gz seçin',
-                                  type: FileType.custom,
-                                  allowedExtensions: ['gz', 'tgz'],
-                                );
-                                if (picked?.path == null) return;
-                                await notifier.importBundleTarGz(picked!.path!);
-                              },
-                      ),
-                      const SizedBox(height: 12),
-                      TextField(
-                        controller: _urlCtrl,
-                        decoration: const InputDecoration(
-                          hintText:
-                              'https://.../dream_atlas_mobile_bundle_v1.tar.gz',
+                      title: const Text(
+                        'Gelişmiş: Harici Paket Güncelleme',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      OutlinedButton.icon(
-                        icon: const Icon(Icons.cloud_download_outlined),
-                        label: const Text('URL\'den İndir ve SHA-256 Doğrula'),
-                        onPressed: state.isBusy
-                            ? null
-                            : () async {
-                                final url = _urlCtrl.text.trim();
-                                if (url.isEmpty) return;
-                                await notifier.downloadBundleUrl(url);
-                              },
+                      subtitle: const Text(
+                        'Özel .tar.gz paketi veya URL yüklemek isterseniz açın',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: CosmicTheme.mutedText,
+                        ),
                       ),
-                    ],
+                      childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                      children: [
+                        OutlinedButton.icon(
+                          icon: const Icon(Icons.folder_open),
+                          label: const Text('Telefondan .tar.gz Seç'),
+                          onPressed: state.isBusy
+                              ? null
+                              : () async {
+                                  final picked = await FilePicker.pickFile(
+                                    dialogTitle:
+                                        'dream_atlas_mobile_bundle_v1.tar.gz seçin',
+                                    type: FileType.custom,
+                                    allowedExtensions: ['gz', 'tgz'],
+                                  );
+                                  if (picked?.path == null) return;
+                                  await notifier.importBundleTarGz(picked!.path!);
+                                },
+                        ),
+                        const SizedBox(height: 12),
+                        TextField(
+                          controller: _urlCtrl,
+                          decoration: const InputDecoration(
+                            hintText:
+                                'https://.../dream_atlas_mobile_bundle_v1.tar.gz',
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        OutlinedButton.icon(
+                          icon: const Icon(Icons.cloud_download_outlined),
+                          label: const Text('URL\'den İndir ve Doğrula'),
+                          onPressed: state.isBusy
+                              ? null
+                              : () async {
+                                  final url = _urlCtrl.text.trim();
+                                  if (url.isEmpty) return;
+                                  await notifier.downloadBundleUrl(url);
+                                },
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-
-                if (widget.isModalSettings) ...[
                   const SizedBox(height: 20),
                   const Divider(color: Colors.white12),
                   const SizedBox(height: 8),
@@ -397,10 +400,12 @@ class _StatusLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
+      padding: const EdgeInsets.only(bottom: 8),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
+            flex: 5,
             child: Text(
               label,
               style: const TextStyle(
@@ -409,11 +414,16 @@ class _StatusLine extends StatelessWidget {
               ),
             ),
           ),
-          Text(
-            value,
-            style: const TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 12.5,
+          const SizedBox(width: 10),
+          Flexible(
+            flex: 5,
+            child: Text(
+              value,
+              textAlign: TextAlign.right,
+              style: const TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 12.5,
+              ),
             ),
           ),
         ],

@@ -4,13 +4,20 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kolektif_ruya_atlasi/core/bundle_manager/bundle_manager.dart';
 import 'package:kolektif_ruya_atlasi/core/constants/cohort_flags.dart';
+import 'package:kolektif_ruya_atlasi/core/theme/cosmic_theme.dart';
 import 'package:kolektif_ruya_atlasi/data/archive_db.dart';
 import 'package:kolektif_ruya_atlasi/data/journal_db.dart';
 import 'package:kolektif_ruya_atlasi/data/models/dream_models.dart';
+import 'package:kolektif_ruya_atlasi/features/dream_input/dream_input_screen.dart';
+import 'package:kolektif_ruya_atlasi/features/onboarding/onboarding_screen.dart';
+import 'package:kolektif_ruya_atlasi/features/personal_journal/personal_journal_screen.dart';
+import 'package:kolektif_ruya_atlasi/features/twin_result/twin_result_screen.dart';
 import 'package:kolektif_ruya_atlasi/features/twin_result/widgets/emotion_radar_chart.dart';
+import 'package:kolektif_ruya_atlasi/galaxy_3d/galaxy_controller.dart';
 import 'package:kolektif_ruya_atlasi/ml/onnx_dream_engine.dart';
 import 'package:kolektif_ruya_atlasi/ml/similarity_calibrator.dart';
 import 'package:kolektif_ruya_atlasi/ml/tokenizer_dart.dart';
@@ -370,5 +377,195 @@ void main() {
       expect(find.text('Korku / Kaygı'), findsOneWidget);
       expect(find.text('Huzur / Neşe'), findsOneWidget);
     });
+
+    test('54 arketip tamamen Türkçe, benzersiz ve sayı eklerinden arındırılmış', () async {
+      final tpFile = File('../data/extracted_bundle/topics_and_personas.json');
+      if (!await tpFile.exists()) return;
+      final tp = jsonDecode(await tpFile.readAsString()) as Map<String, dynamic>;
+      final topics = tp['topics'] as List<dynamic>;
+      expect(topics.length, 54);
+      final titles = <String>{};
+      final suffixRe = RegExp(r'#\d+');
+      for (final raw in topics) {
+        final t = raw as Map<String, dynamic>;
+        final titleTr = t['title_tr'] as String;
+        expect(titleTr, isNotEmpty);
+        expect(suffixRe.hasMatch(titleTr), isFalse, reason: titleTr);
+        expect(titleTr.toLowerCase(), isNot(contains('party')));
+        expect(titleTr.toLowerCase(), isNot(contains('bathtub')));
+        expect(titles.add(titleTr), isTrue, reason: 'Tekrarlayan başlık: $titleTr');
+      }
+    });
+
+    test('galaxy_shader.js gereken tüm köprü fonksiyonlarını dışa aktarır', () async {
+      final js = await File('assets/galaxy_viewer/galaxy_shader.js').readAsString();
+      for (final fn in [
+        'beginBinaryLoad',
+        'appendBinaryChunk',
+        'finishBinaryLoad',
+        'loadBinaryBase64',
+        'updateFilter',
+        'focusStar',
+        'showTwinConnection',
+        'setPersonalConstellation',
+        'resetCamera',
+      ]) {
+        expect(js, contains(fn), reason: '$fn galaxy_shader.js içinde eksik');
+      }
+    });
+
+    testWidgets('360x780 telefon ekranında tüm ana ekranlar sıfır taşma ile render olur',
+        (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(360, 780);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final sampleDream = DreamRecord(
+        id: 1,
+        seriesId: 'b',
+        year: 1994,
+        yearDisplay: '1994',
+        cohortFlags: 36,
+        topicId: 26,
+        x: 12.0,
+        y: -8.0,
+        z: 18.0,
+        personaSentenceTr:
+            '1994\'te yaşamış 40 yıllık rüya günlüğü tutan bir kadının (Barb Sanders)',
+        historicalBioTr: 'Barb Sanders rüya günlüğünden.',
+        textTr: 'Gökyüzünde süzülen büyük bir uçağın penceresinden bulutları izliyordum.',
+        textEn: 'I was watching clouds from a large airplane flying high in the sky.',
+        emotions: const {
+          'korku_kaygi': 0.2,
+          'hayret_merak': 0.85,
+          'huzun_ozlem': 0.15,
+          'ofke_catisma': 0.05,
+          'huzur_nese': 0.72,
+        },
+        symbols: const ['uçak', 'uçuş', 'gökyüzü'],
+        characters: const ['aile_tanidik'],
+      );
+
+      final fakeInference = DreamInferenceOutput(
+        embedding: Float32List(384),
+        x: 10.0,
+        y: -6.0,
+        z: 14.0,
+        emotions: sampleDream.emotions,
+        predictedTopicId: 26,
+        usedOnnx: true,
+      );
+
+      final sampleAnalysis = DreamAnalysisResponse(
+        inputText: 'Bulutların üzerinde uçuyordum.',
+        inference: fakeInference,
+        matches: [
+          TwinMatchResult(
+            dream: sampleDream,
+            rawCosine: 0.84,
+            matchPercent: 92.0,
+          ),
+        ],
+        latencyMs: 140,
+        searchMs: 32,
+      );
+
+      final sampleJournal = JournalEntry(
+        id: 1,
+        createdAt: DateTime(2027, 1, 1),
+        title: 'Bulutlarda Uçuş',
+        dreamText: 'Bulutların üzerinde uçuyordum.',
+        embedding: Float32List(384),
+        x: 10.0,
+        y: -6.0,
+        z: 14.0,
+        topicId: 26,
+        emotions: sampleDream.emotions,
+        bestTwinDreamId: 1,
+        matchPercent: 92.0,
+      );
+
+      final fakeState = AtlasRuntimeState(
+        isInitializing: false,
+        hasSeenOnboarding: true,
+        bundleStatus: const BundleStatus(
+          bundleDir: '/tmp',
+          dreamCount: 29937,
+          isDemoSeed: false,
+          hasOnnxModels: true,
+          version: '1.1.0',
+        ),
+        topics: const [
+          TopicArchetype(
+            topicId: 26,
+            titleTr: 'Uçaklar ve Gökyüzü Uçuşları',
+            titleEn: 'Airplane / Flight',
+            keywordsTr: ['uçak', 'uçuş', 'gökyüzü'],
+            keywordsEn: ['airplane', 'flight', 'sky'],
+            colorHex: '#f5c451',
+            count: 257,
+          ),
+        ],
+        journalEntries: [sampleJournal],
+      );
+
+      Widget wrap(Widget child) {
+        return ProviderScope(
+          overrides: [
+            atlasControllerProvider.overrideWith(() => _TestAtlasController(fakeState)),
+          ],
+          child: MaterialApp(
+            theme: CosmicTheme.darkTheme(),
+            home: child,
+          ),
+        );
+      }
+
+      await tester.pumpWidget(wrap(const OnboardingScreen()));
+      await tester.pump();
+      expect(find.text('29.937 rüya'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      await tester.pumpWidget(wrap(const DreamInputScreen()));
+      await tester.pump();
+      expect(find.text('Sabah Rüyası'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      await tester.pumpWidget(
+        wrap(
+          TwinResultScreen(
+            analysis: sampleAnalysis,
+            initiallySaved: true,
+            entryTitle: 'Bulutlarda Uçuş',
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 900));
+      expect(find.text('Galakside Göster'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      await tester.pumpWidget(wrap(const PersonalJournalScreen()));
+      await tester.pump();
+      expect(find.text('Kişisel Rüya Günlüğüm'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.scrollUntilVisible(
+        find.text('Bulutlarda Uçuş'),
+        220,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text('Bulutlarda Uçuş'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   });
+}
+
+class _TestAtlasController extends AtlasController {
+  _TestAtlasController(this._initial);
+  final AtlasRuntimeState _initial;
+
+  @override
+  AtlasRuntimeState build() => _initial;
 }

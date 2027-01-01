@@ -51,13 +51,22 @@
   scene.add(constellationGroup);
 
   const activeFilter = {
-    minYear: 1910,
+    minYear: 1900,
     maxYear: 2020,
     cohortMask: 63,
     colorByEra: 0.0,
     personalOnly: 0.0,
     selectedTopicId: -1,
   };
+
+  let pendingBase64Chunks = [];
+
+  window.addEventListener("error", (e) => {
+    postMessageToFlutter({
+      type: "js_error",
+      message: (e && e.message) ? String(e.message) : "WebGL sahne hatası",
+    });
+  });
 
   function postMessageToFlutter(payload) {
     try {
@@ -105,7 +114,7 @@
   }
 
   function eraToRgb(year) {
-    const t = Math.max(0, Math.min(1, (year - 1910) / 110.0));
+    const t = Math.max(0, Math.min(1, (year - 1900) / 120.0));
     if (t < 0.5) {
       const k = t * 2.0;
       return [0.42 + 0.08 * k, 0.38 + 0.5 * k, 0.96 - 0.05 * k];
@@ -168,9 +177,9 @@
       vAlpha = active > 0.5 ? (activeAlpha * twinkle) : (uPersonalOnly > 0.5 ? 0.025 : 0.035);
 
       float baseSize = active > 0.5
-        ? (mix(3.2, 6.2, uDensityScale) + 1.5 * aSeed)
-        : 2.0;
-      gl_PointSize = clamp((baseSize * uPixelRatio * 180.0) / dist, 1.5, 26.0);
+        ? (mix(4.2, 6.8, uDensityScale) + 1.6 * aSeed)
+        : 2.2;
+      gl_PointSize = clamp((baseSize * uPixelRatio * 200.0) / dist, 2.0, 28.0);
       gl_Position = projectionMatrix * mvPos;
     }
   `;
@@ -198,6 +207,22 @@
       out[i] = bin.charCodeAt(i);
     }
     return out;
+  }
+
+  function beginBinaryLoad() {
+    pendingBase64Chunks = [];
+  }
+
+  function appendBinaryChunk(chunk) {
+    if (chunk) {
+      pendingBase64Chunks.push(chunk);
+    }
+  }
+
+  function finishBinaryLoad(topicsList) {
+    const joined = pendingBase64Chunks.join("");
+    pendingBase64Chunks = [];
+    loadBinaryBase64(joined, topicsList);
   }
 
   function loadBinaryBase64(b64Drmg, topicsList) {
@@ -452,7 +477,7 @@
 
   // Ekran-uzayı hızlı yıldız seçici
   function pickStarAtScreen(clientX, clientY) {
-    if (!starPositions || starCount === 0) return -1;
+    if (!starPositions || starCount === 0 || activeFilter.personalOnly > 0.5) return -1;
     const width = window.innerWidth;
     const height = window.innerHeight;
     const proj = new THREE.Vector3();
@@ -580,7 +605,7 @@
     { passive: true }
   );
 
-  window.addEventListener("resize", () => {
+  function handleResize() {
     const w = window.innerWidth;
     const h = Math.max(window.innerHeight, 1);
     camera.aspect = w / h;
@@ -589,7 +614,10 @@
     if (pointsMaterial) {
       pointsMaterial.uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 2);
     }
-  });
+  }
+
+  window.addEventListener("resize", handleResize);
+  setTimeout(handleResize, 300);
 
   function animate(now) {
     requestAnimationFrame(animate);
@@ -634,6 +662,9 @@
   requestAnimationFrame(animate);
 
   window.DreamGalaxy = {
+    beginBinaryLoad,
+    appendBinaryChunk,
+    finishBinaryLoad,
     loadBinaryBase64,
     updateFilter,
     focusStar,

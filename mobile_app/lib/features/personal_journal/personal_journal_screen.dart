@@ -183,6 +183,7 @@ class _PersonalJournalScreenState extends ConsumerState<PersonalJournalScreen> {
                     icon: const Icon(Icons.auto_graph),
                     label: const Text(
                       'Galakside Sadece Takımyıldızımı Göster',
+                      textAlign: TextAlign.center,
                       style: TextStyle(fontWeight: FontWeight.w700),
                     ),
                     onPressed: () {
@@ -339,12 +340,46 @@ class _PersonalJournalScreenState extends ConsumerState<PersonalJournalScreen> {
                       ),
                       onDelete: entry.id == null
                           ? null
-                          : () => notifier.deleteJournalEntry(entry.id!),
+                          : () => _confirmDeleteEntry(context, notifier, entry),
                     ),
                 ],
               ),
       ),
     );
+  }
+
+  Future<void> _confirmDeleteEntry(
+    BuildContext context,
+    AtlasController notifier,
+    JournalEntry entry,
+  ) async {
+    final approved = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: CosmicTheme.nebulaSurface,
+        title: const Text('Rüya Kaydı Silinsin mi?'),
+        content: Text(
+          '"${entry.title}" rüyası kişisel günlüğünüzden ve Takımyıldızınızdan kalıcı olarak silinecek.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Vazgeç'),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.redAccent,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Sil'),
+          ),
+        ],
+      ),
+    );
+    if (approved == true && entry.id != null) {
+      await notifier.deleteJournalEntry(entry.id!);
+    }
   }
 
   Future<void> _openEntryDetailSheet(
@@ -364,74 +399,82 @@ class _PersonalJournalScreenState extends ConsumerState<PersonalJournalScreen> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (ctx) {
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                '$dateStr · $topicTitle',
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: CosmicTheme.cosmicCyan,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                entry.title,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                entry.dreamText,
-                style: const TextStyle(fontSize: 14, height: 1.5),
-              ),
-              const SizedBox(height: 14),
-              Row(
+        return SafeArea(
+          top: false,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(ctx).height * 0.82,
+            ),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
+                  Text(
+                    '$dateStr · $topicTitle',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: CosmicTheme.cosmicCyan,
+                      fontWeight: FontWeight.w600,
                     ),
-                    decoration: BoxDecoration(
-                      color: CosmicTheme.starGold.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(12),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    entry.title,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
                     ),
-                    child: Text(
-                      'Tarihsel İkiz Örtüşmesi: %${entry.matchPercent.toStringAsFixed(0)}',
-                      style: const TextStyle(
-                        color: CosmicTheme.starGold,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 12,
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    entry.dreamText,
+                    style: const TextStyle(fontSize: 14, height: 1.5),
+                  ),
+                  const SizedBox(height: 14),
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: CosmicTheme.starGold.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          'Tarihsel İkiz Örtüşmesi: %${entry.matchPercent.toStringAsFixed(0)}',
+                          style: const TextStyle(
+                            color: CosmicTheme.starGold,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: CosmicTheme.starGold,
+                      foregroundColor: CosmicTheme.deepSpace,
+                      padding: const EdgeInsets.symmetric(vertical: 13),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
                       ),
                     ),
+                    icon: const Icon(Icons.auto_awesome),
+                    label: const Text(
+                      'Tarihsel İkiz Yıldızına Git',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    onPressed: () => Navigator.of(ctx).pop(true),
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
-              ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: CosmicTheme.starGold,
-                  foregroundColor: CosmicTheme.deepSpace,
-                  padding: const EdgeInsets.symmetric(vertical: 13),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                icon: const Icon(Icons.auto_awesome),
-                label: const Text(
-                  'Tarihsel İkiz Yıldızına Git',
-                  style: TextStyle(fontWeight: FontWeight.w700),
-                ),
-                onPressed: () => Navigator.of(ctx).pop(true),
-              ),
-            ],
+            ),
           ),
         );
       },
