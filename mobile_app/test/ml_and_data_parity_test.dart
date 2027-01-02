@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kolektif_ruya_atlasi/core/bundle_manager/bundle_manager.dart';
 import 'package:kolektif_ruya_atlasi/core/constants/cohort_flags.dart';
 import 'package:kolektif_ruya_atlasi/core/theme/cosmic_theme.dart';
+import 'package:kolektif_ruya_atlasi/core/utils/dream_engagement.dart';
 import 'package:kolektif_ruya_atlasi/data/archive_db.dart';
 import 'package:kolektif_ruya_atlasi/data/journal_db.dart';
 import 'package:kolektif_ruya_atlasi/data/models/dream_models.dart';
@@ -16,6 +17,7 @@ import 'package:kolektif_ruya_atlasi/features/dream_input/dream_input_screen.dar
 import 'package:kolektif_ruya_atlasi/features/onboarding/onboarding_screen.dart';
 import 'package:kolektif_ruya_atlasi/features/personal_journal/personal_journal_screen.dart';
 import 'package:kolektif_ruya_atlasi/features/twin_result/twin_result_screen.dart';
+import 'package:kolektif_ruya_atlasi/features/twin_result/widgets/dream_twin_share_card.dart';
 import 'package:kolektif_ruya_atlasi/features/twin_result/widgets/emotion_radar_chart.dart';
 import 'package:kolektif_ruya_atlasi/galaxy_3d/galaxy_controller.dart';
 import 'package:kolektif_ruya_atlasi/ml/onnx_dream_engine.dart';
@@ -344,6 +346,48 @@ void main() {
     });
   });
 
+  group('Dream Bank Etkileşim & Keşif Rütbesi Yardımcıları', () {
+    test('pickDailyDreamId aynı gün için deterministik ve sınırlar içinde kalır', () {
+      const total = 29937;
+      final d1 = DateTime(2027, 1, 2, 8, 15);
+      final d1Night = DateTime(2027, 1, 2, 23, 50);
+      final d2 = DateTime(2027, 1, 3, 9, 0);
+
+      final idA = pickDailyDreamId(dreamCount: total, now: d1);
+      final idB = pickDailyDreamId(dreamCount: total, now: d1Night);
+      final idNext = pickDailyDreamId(dreamCount: total, now: d2);
+
+      expect(idA, inInclusiveRange(0, total - 1));
+      expect(idA, equals(idB));
+      expect(idNext, inInclusiveRange(0, total - 1));
+      expect(idNext, isNot(equals(idA)));
+      expect(pickDailyDreamId(dreamCount: 0, now: d1), equals(0));
+    });
+
+    test('computeExplorerRank 5 rütbe kademesini doğru hesaplar', () {
+      expect(
+        computeExplorerRank(dreamCount: 0, uniqueTopicCount: 0).titleTr,
+        'Kozmos Misafiri',
+      );
+      expect(
+        computeExplorerRank(dreamCount: 1, uniqueTopicCount: 1).titleTr,
+        'Yıldız Yolcusu',
+      );
+      expect(
+        computeExplorerRank(dreamCount: 3, uniqueTopicCount: 2).titleTr,
+        'Zaman Kaşifi',
+      );
+      expect(
+        computeExplorerRank(dreamCount: 7, uniqueTopicCount: 4).titleTr,
+        'Rüya Arşivcisi',
+      );
+      final top = computeExplorerRank(dreamCount: 15, uniqueTopicCount: 8);
+      expect(top.titleTr, 'Kozmik Kâhin');
+      expect(top.nextThreshold, isNull);
+      expect(top.progress, 1.0);
+    });
+  });
+
   group('UI Widget Render Testleri', () {
     testWidgets('EmotionRadarChart 5 eksenli karşılaştırmalı grafiği hatasız çizer',
         (WidgetTester tester) async {
@@ -542,6 +586,8 @@ void main() {
 
       await tester.pumpWidget(wrap(const OnboardingScreen()));
       await tester.pump();
+      expect(find.text('Dream Bank'), findsOneWidget);
+      expect(find.text('RÜYA İKİZİNİ BUL · 3B KOZMOS'), findsOneWidget);
       expect(find.text('29.937 rüya'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
@@ -561,11 +607,30 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 900));
       expect(find.text('Galakside Göster'), findsOneWidget);
+      expect(find.text('Rüya İkizi Kartını Paylaş'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      await tester.pumpWidget(
+        wrap(
+          Scaffold(
+            body: Center(
+              child: DreamTwinShareCard(
+                match: sampleAnalysis.matches.first,
+                topicTitle: 'Uçaklar ve Gökyüzü Uçuşları',
+                dominantEmotionLabel: 'Hayret / Merak',
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.text('DREAM BANK'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
       await tester.pumpWidget(wrap(const PersonalJournalScreen()));
       await tester.pump();
       expect(find.text('Kişisel Rüya Günlüğüm'), findsOneWidget);
+      expect(find.text('Yıldız Yolcusu'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.scrollUntilVisible(
         find.text('Bulutlarda Uçuş'),

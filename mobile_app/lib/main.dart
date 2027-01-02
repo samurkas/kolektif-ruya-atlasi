@@ -81,16 +81,17 @@ class KolektifRuyaAtlasiApp extends ConsumerWidget {
                   ),
                   const SizedBox(height: 22),
                   const Text(
-                    'Kolektif Rüya Atlası',
+                    'Dream Bank',
                     style: TextStyle(
-                      fontSize: 22,
+                      fontSize: 25,
                       fontWeight: FontWeight.w800,
+                      letterSpacing: -0.3,
                       color: Colors.white,
                     ),
                   ),
                   const SizedBox(height: 6),
                   const Text(
-                    '29.937 Tarihsel Rüya · %100 Cihaz İçi',
+                    'Rüya İkizini Bul · 29.937 Tarihsel Rüya',
                     style: TextStyle(
                       fontSize: 12,
                       color: CosmicTheme.cosmicCyan,
@@ -145,7 +146,7 @@ class KolektifRuyaAtlasiApp extends ConsumerWidget {
     }
 
     return MaterialApp(
-      title: 'Kolektif Rüya Atlası',
+      title: 'Dream Bank: Rüya İkizini Bul',
       debugShowCheckedModeBanner: false,
       theme: CosmicTheme.darkTheme(),
       home: home,

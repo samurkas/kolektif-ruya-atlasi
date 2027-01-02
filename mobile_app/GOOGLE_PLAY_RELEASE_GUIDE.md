@@ -1,6 +1,6 @@
-# Google Play (Android v1.0) Yayınlama Rehberi
+# Google Play (Android) Yayınlama Rehberi
 
-Bu rehber, **Kolektif Rüya Atlası** uygulamasını Google Play Console'a yüklemek için gereken tüm adımları sırayla özetler.
+Bu rehber, **Dream Bank: Rüya İkizini Bul** (`com.dreambank.kolektif_ruya_atlasi`) uygulamasını Google Play Console'a yüklemek için gereken tüm adımları sırasıyla özetler. Mağaza başlık, açıklama ve ASO metinleri için ayrıca [GOOGLE_PLAY_ASO_LISTING.md](GOOGLE_PLAY_ASO_LISTING.md) dosyasına bakın.
 
 ---
 

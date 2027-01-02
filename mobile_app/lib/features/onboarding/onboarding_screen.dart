@@ -92,19 +92,44 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 16),
                   const Text(
-                    'Kolektif Rüya Atlası',
+                    'Dream Bank',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 28,
+                      fontSize: 30,
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.4,
                     ),
                   ),
                   const SizedBox(height: 8),
+                  Center(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: CosmicTheme.starGold.withValues(alpha: 0.16),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: CosmicTheme.starGold.withValues(alpha: 0.65),
+                        ),
+                      ),
+                      child: const Text(
+                        'RÜYA İKİZİNİ BUL · 3B KOZMOS',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.7,
+                          color: CosmicTheme.starGold,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
                   Text(
-                    '1900\'den günümüze ${formatTrInt(status?.dreamCount ?? 29937)} gerçek insan rüyasını 3B uzayda keşfet ve sabah rüyanın tarihsel ikizini bul.',
+                    'Sabah gördüğün rüya, 1964\'te yaşamış birinin rüyasıyla %91 örtüşüyor olabilir. 1900\'den günümüze ${formatTrInt(status?.dreamCount ?? 29937)} gerçek insan rüyasını 3B uzayda keşfet.',
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 13.5,
@@ -112,7 +137,27 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       height: 1.45,
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: const [
+                      _CuriosityPill(
+                        icon: Icons.auto_awesome,
+                        label: 'Tarihsel Rüya İkizi',
+                      ),
+                      _CuriosityPill(
+                        icon: Icons.public,
+                        label: '3B Kozmos',
+                      ),
+                      _CuriosityPill(
+                        icon: Icons.lock_outline,
+                        label: '%100 Çevrimdışı',
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 18),
                 ],
 
                 // Gizlilik güvencesi rozeti
@@ -208,7 +253,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   label: Text(
                     widget.isModalSettings
                         ? 'Galaksiye Dön'
-                        : 'Kozmosu Keşfetmeye Başla',
+                        : 'Rüya İkizini Keşfet',
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontWeight: FontWeight.w800,
@@ -424,6 +469,43 @@ class _StatusLine extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 fontSize: 12.5,
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CuriosityPill extends StatelessWidget {
+  const _CuriosityPill({
+    required this.icon,
+    required this.label,
+  });
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: CosmicTheme.nebulaPurple.withValues(alpha: 0.72),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: CosmicTheme.borderGlass),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 13, color: CosmicTheme.cosmicCyan),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              color: Colors.white,
             ),
           ),
         ],

@@ -7,6 +7,7 @@ import 'package:path/path.dart' as p;
 
 import '../core/bundle_manager/bundle_manager.dart';
 import '../core/constants/cohort_flags.dart';
+import '../core/utils/dream_engagement.dart';
 import '../data/archive_db.dart';
 import '../data/journal_db.dart';
 import '../data/models/dream_models.dart';
@@ -219,6 +220,20 @@ class AtlasController extends Notifier<AtlasRuntimeState> {
       state = state.copyWith(selectedDream: rec);
     }
     return rec;
+  }
+
+  int? get dailyDreamId {
+    final count = _searchEngine?.count ?? state.bundleStatus?.dreamCount ?? 0;
+    if (count <= 0) return null;
+    return pickDailyDreamId(dreamCount: count);
+  }
+
+  Future<DreamRecord?> pickDailyDream({DateTime? now}) async {
+    final search = _searchEngine;
+    final db = _archiveDb;
+    if (search == null || db == null || search.count <= 0) return null;
+    final dreamId = pickDailyDreamId(dreamCount: search.count, now: now);
+    return selectDreamById(dreamId);
   }
 
   Future<DreamRecord?> pickRandomDream() async {

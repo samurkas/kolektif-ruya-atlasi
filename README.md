@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="mobile_app/store_assets/play_store_icon_512.png" width="140" alt="Kolektif Rüya Atlası Logo" />
+  <img src="mobile_app/store_assets/play_store_icon_512.png" width="140" alt="Dream Bank Logo" />
 </p>
 
-<h1 align="center">Kolektif Rüya Atlası</h1>
+<h1 align="center">Dream Bank — Rüya İkizini Bul</h1>
 
 <p align="center">
   <strong>UC Santa Cruz DreamBank (29.937 gerçek insan rüyası) · %100 Cihaz İçi Yapay Zeka · 3B Semantik Galaksi</strong>
@@ -12,7 +12,7 @@
 
 ## Nedir?
 
-**Kolektif Rüya Atlası**, 1930'lardan günümüze farklı yaş, meslek ve dönemlerden insanların uyandıkları anda kaleme aldığı **29.937 gerçek rüyayı** cep telefonunda **3B interaktif bir uzaya** haritalayan çevrimdışı Flutter mobil uygulamasıdır.
+**Dream Bank (Kolektif Rüya Atlası)**, 1900'den günümüze farklı yaş, meslek ve dönemlerden insanların uyandıkları anda kaleme aldığı **29.937 gerçek rüyayı** cep telefonunda **3B interaktif bir uzaya** haritalayan çevrimdışı Flutter mobil uygulamasıdır.
 
 Kullanıcı sabah uyandığında gördüğü rüyayı Türkçe yazar. Telefonun kendi işlemcisi (INT8 ONNX + arka plan Isolate SIMD vektör arama) milisaniyeler içinde rüyayı 3B semantik uzaya yerleştirir ve tarihsel rüya ikizini bulur:
 
@@ -77,4 +77,4 @@ flutter --no-version-check build apk --release
 flutter --no-version-check build appbundle --release
 ```
 
-Ayrıntılı mağaza yayın adımları için [GOOGLE_PLAY_RELEASE_GUIDE.md](mobile_app/GOOGLE_PLAY_RELEASE_GUIDE.md) ve [PRIVACY_POLICY_TR.md](mobile_app/PRIVACY_POLICY_TR.md) dosyalarına bakın.
+Ayrıntılı mağaza yayın adımları için [GOOGLE_PLAY_RELEASE_GUIDE.md](mobile_app/GOOGLE_PLAY_RELEASE_GUIDE.md), [GOOGLE_PLAY_ASO_LISTING.md](mobile_app/GOOGLE_PLAY_ASO_LISTING.md) ve [PRIVACY_POLICY_TR.md](mobile_app/PRIVACY_POLICY_TR.md) dosyalarına bakın.

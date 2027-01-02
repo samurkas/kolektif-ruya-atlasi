@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/cohort_flags.dart';
 import '../../core/theme/cosmic_theme.dart';
+import '../../core/utils/dream_engagement.dart';
 import '../../data/models/dream_models.dart';
 import '../../galaxy_3d/galaxy_controller.dart';
 
@@ -74,6 +75,11 @@ class _PersonalJournalScreenState extends ConsumerState<PersonalJournalScreen> {
       }
     }
 
+    final rank = computeExplorerRank(
+      dreamCount: state.journalEntries.length,
+      uniqueTopicCount: topicCounts.length,
+    );
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Kişisel Rüya Günlüğüm'),
@@ -106,7 +112,7 @@ class _PersonalJournalScreenState extends ConsumerState<PersonalJournalScreen> {
                       ),
                       SizedBox(height: 12),
                       Text(
-                        'Takımyıldızın Henüz Boş',
+                        'Dream Bank Takımyıldızın Boş',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
@@ -114,7 +120,7 @@ class _PersonalJournalScreenState extends ConsumerState<PersonalJournalScreen> {
                       ),
                       SizedBox(height: 6),
                       Text(
-                        'Ana ekrandaki "Rüyamı Haritala" butonundan ilk sabah rüyanı yaz; 3B uzayda kendi yıldızların bağlanmaya başlasın.',
+                        'Ana ekrandaki "Rüyamı Haritala" butonundan ilk sabah rüyanı yaz; "Yıldız Yolcusu" rozetini aç ve 3B uzayda kendi takımyıldızını başlat.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 13,
@@ -129,6 +135,8 @@ class _PersonalJournalScreenState extends ConsumerState<PersonalJournalScreen> {
             : ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
+                  _ExplorerRankCard(rank: rank),
+                  const SizedBox(height: 12),
                   // Özet istatistik kartları
                   Row(
                     children: [
@@ -527,6 +535,119 @@ class _StatCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _ExplorerRankCard extends StatelessWidget {
+  const _ExplorerRankCard({required this.rank});
+
+  final ExplorerRank rank;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            CosmicTheme.starGold.withValues(alpha: 0.18),
+            CosmicTheme.nebulaPurple.withValues(alpha: 0.90),
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+          color: CosmicTheme.starGold.withValues(alpha: 0.55),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.workspace_premium,
+                color: CosmicTheme.starGold,
+                size: 22,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Keşif Rütben',
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: CosmicTheme.mutedText,
+                      ),
+                    ),
+                    Text(
+                      rank.titleTr,
+                      style: const TextStyle(
+                        fontSize: 16.5,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                decoration: BoxDecoration(
+                  color: CosmicTheme.starGold.withValues(alpha: 0.2),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: CosmicTheme.starGold),
+                ),
+                child: Text(
+                  rank.badgeLabel,
+                  style: const TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w800,
+                    color: CosmicTheme.starGold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: LinearProgressIndicator(
+              value: rank.progress,
+              minHeight: 7,
+              backgroundColor: Colors.white12,
+              color: CosmicTheme.starGold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  rank.subtitleTr,
+                  style: const TextStyle(
+                    fontSize: 11.5,
+                    color: CosmicTheme.mutedText,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                '${rank.uniqueTopicCount} arketip',
+                style: const TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                  color: CosmicTheme.cosmicCyan,
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

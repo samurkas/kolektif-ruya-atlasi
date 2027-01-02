@@ -1,13 +1,18 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/cohort_flags.dart';
+import '../../core/services/native_share_service.dart';
 import '../../core/theme/cosmic_theme.dart';
 import '../../core/utils/tr_format.dart';
 import '../../data/models/dream_models.dart';
 import '../../galaxy_3d/galaxy_controller.dart';
 import '../dream_input/dream_input_screen.dart';
+import 'widgets/dream_twin_share_card.dart';
 import 'widgets/emotion_radar_chart.dart';
 
 /// Ekran 4 — Tarihsel Rüya İkizi & Sembolik Analiz Ekranı.
@@ -71,7 +76,7 @@ class _TwinResultScreenState extends ConsumerState<TwinResultScreen> {
 
   Future<void> _copyShareSummary(TwinMatchResult match) async {
     final text =
-        "Kolektif Rüya Atlası'nda sabah rüyam, ${match.dream.personaSentenceTr} rüyasıyla %${match.matchPercent.toStringAsFixed(0)} örtüştü!";
+        "Dream Bank'te sabah rüyam, ${lowercaseLeadWordTr(match.dream.personaSentenceTr)} rüyasıyla %${match.matchPercent.toStringAsFixed(0)} örtüştü! #DreamBank";
     await Clipboard.setData(ClipboardData(text: text));
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -80,6 +85,224 @@ class _TwinResultScreenState extends ConsumerState<TwinResultScreen> {
         ),
       );
     }
+  }
+
+  String _dominantEmotionLabel(DreamRecord dream) {
+    var bestKey = EmotionAxes.keys.first;
+    var bestVal = -1.0;
+    for (final k in EmotionAxes.keys) {
+      final v = dream.emotions[k] ?? 0.0;
+      if (v > bestVal) {
+        bestVal = v;
+        bestKey = k;
+      }
+    }
+    return EmotionAxes.labelsTr[bestKey] ?? bestKey;
+  }
+
+  Future<void> _openShareCardSheet(
+    BuildContext context,
+    TwinMatchResult match,
+    String topicTitle,
+  ) async {
+    final cardKey = GlobalKey();
+    final caption =
+        "Dream Bank'te sabah rüyam, ${lowercaseLeadWordTr(match.dream.personaSentenceTr)} rüyasıyla %${match.matchPercent.toStringAsFixed(0)} örtüştü! #DreamBank";
+
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: CosmicTheme.nebulaSurface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) {
+        var isExporting = false;
+        return StatefulBuilder(
+          builder: (ctx, setSheetState) {
+            return SafeArea(
+              top: false,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.sizeOf(ctx).height * 0.90,
+                ),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 22),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Center(
+                        child: Container(
+                          width: 42,
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: Colors.white24,
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Rüya İkizi Kartını Paylaş',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      const Text(
+                        'Kartını Instagram, WhatsApp veya X\'te paylaşarak arkadaşlarını da şaşırt!',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: CosmicTheme.mutedText,
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      Center(
+                        child: RepaintBoundary(
+                          key: cardKey,
+                          child: DreamTwinShareCard(
+                            match: match,
+                            topicTitle: topicTitle,
+                            dominantEmotionLabel:
+                                _dominantEmotionLabel(match.dream),
+                            showEnglish: _showEnglish,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: OutlinedButton.icon(
+                              style: OutlinedButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 13,
+                                ),
+                              ),
+                              icon: const Icon(Icons.copy, size: 17),
+                              label: const Text(
+                                'Metni Kopyala',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              onPressed: () async {
+                                await Clipboard.setData(
+                                  ClipboardData(text: caption),
+                                );
+                                if (ctx.mounted) {
+                                  Navigator.of(ctx).pop();
+                                }
+                                if (mounted) {
+                                  ScaffoldMessenger.of(this.context)
+                                      .showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                        'Rüya ikizi metni panoya kopyalandı.',
+                                      ),
+                                    ),
+                                  );
+                                }
+                              },
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            flex: 3,
+                            child: ElevatedButton.icon(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: CosmicTheme.starGold,
+                                foregroundColor: CosmicTheme.deepSpace,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 13,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(14),
+                                ),
+                              ),
+                              icon: isExporting
+                                  ? const SizedBox(
+                                      width: 16,
+                                      height: 16,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: CosmicTheme.deepSpace,
+                                      ),
+                                    )
+                                  : const Icon(Icons.share, size: 18),
+                              label: Text(
+                                isExporting
+                                    ? 'Hazırlanıyor...'
+                                    : 'Görsel Kartı Paylaş',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              onPressed: isExporting
+                                  ? null
+                                  : () async {
+                                      setSheetState(() => isExporting = true);
+                                      var shared = false;
+                                      try {
+                                        final boundary =
+                                            cardKey.currentContext
+                                                ?.findRenderObject()
+                                            as RenderRepaintBoundary?;
+                                        if (boundary != null) {
+                                          final img = await boundary.toImage(
+                                            pixelRatio: 3.0,
+                                          );
+                                          final byteData = await img.toByteData(
+                                            format: ui.ImageByteFormat.png,
+                                          );
+                                          if (byteData != null) {
+                                            shared = await NativeShareService
+                                                .sharePngBytes(
+                                              pngBytes: byteData.buffer
+                                                  .asUint8List(),
+                                              caption: caption,
+                                            );
+                                          }
+                                        }
+                                      } finally {
+                                        if (ctx.mounted) {
+                                          setSheetState(
+                                            () => isExporting = false,
+                                          );
+                                        }
+                                      }
+                                      if (!shared && mounted) {
+                                        ScaffoldMessenger.of(this.context)
+                                            .showSnackBar(
+                                          const SnackBar(
+                                            content: Text(
+                                              'Paylaşım penceresi açılamadı; "Metni Kopyala"yı kullanabilirsiniz.',
+                                            ),
+                                          ),
+                                        );
+                                      }
+                                    },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 
   @override
@@ -94,6 +317,15 @@ class _TwinResultScreenState extends ConsumerState<TwinResultScreen> {
       appBar: AppBar(
         title: const Text('Tarihsel Rüya İkizi'),
         actions: [
+          IconButton(
+            tooltip: 'Kartı Paylaş',
+            icon: const Icon(Icons.share_outlined, color: CosmicTheme.starGold),
+            onPressed: () => _openShareCardSheet(
+              context,
+              match,
+              topic?.titleTr ?? userTopic?.titleTr ?? 'Kolektif Arketip',
+            ),
+          ),
           IconButton(
             tooltip: 'Özeti Kopyala',
             icon: const Icon(Icons.copy_all_outlined),
@@ -173,7 +405,7 @@ class _TwinResultScreenState extends ConsumerState<TwinResultScreen> {
                             ),
                           ),
                           const SizedBox(height: 10),
-                          Wrap(
+                            Wrap(
                             spacing: 6,
                             runSpacing: 6,
                             alignment: WrapAlignment.center,
@@ -192,6 +424,38 @@ class _TwinResultScreenState extends ConsumerState<TwinResultScreen> {
                                     '${widget.analysis.latencyMs} ms · Cihaz İçi',
                               ),
                             ],
+                          ),
+                          const SizedBox(height: 12),
+                          OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: CosmicTheme.starGold,
+                              side: BorderSide(
+                                color:
+                                    CosmicTheme.starGold.withValues(alpha: 0.7),
+                              ),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 9,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                            ),
+                            icon: const Icon(Icons.share_outlined, size: 17),
+                            label: const Text(
+                              'Rüya İkizi Kartını Paylaş',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 12.5,
+                              ),
+                            ),
+                            onPressed: () => _openShareCardSheet(
+                              context,
+                              match,
+                              topic?.titleTr ??
+                                  userTopic?.titleTr ??
+                                  'Kolektif Arketip',
+                            ),
                           ),
                         ],
                       ),

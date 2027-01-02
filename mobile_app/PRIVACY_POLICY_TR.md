@@ -1,13 +1,13 @@
-# Gizlilik Politikası — Kolektif Rüya Atlası (Privacy Policy)
+# Gizlilik Politikası — Dream Bank: Rüya İkizini Bul (Privacy Policy)
 
-**Son güncelleme:** 28 Aralık 2026  
-**Geliştirici / Uygulama:** Kolektif Rüya Atlası (`com.dreambank.kolektif_ruya_atlasi`)
+**Son güncelleme:** 2 Ocak 2027  
+**Geliştirici / Uygulama:** Dream Bank: Rüya İkizini Bul (`com.dreambank.kolektif_ruya_atlasi`)
 
 ---
 
 ## Türkçe
 
-**Kolektif Rüya Atlası**, gizliliğinizi en temel ilke olarak kabul eder.
+**Dream Bank**, gizliliğinizi en temel ilke olarak kabul eder.
 
 1. **Veri Toplama Yok:** Uygulama hiçbir kişisel veri, ad, e-posta, konum, cihaz kimliği veya rüya metni **toplamaz, saklamaz, sunucuya göndermez ve üçüncü taraflarla paylaşmaz.**
 2. **%100 Cihaz İçi Yapay Zeka:** Yazdığınız tüm rüyalar yalnızca telefonunuzun kendi işlemcisinde (cihaz içi ONNX Runtime ve yerel SQLite veritabanı) analiz edilir ve yalnızca telefonunuzun yerel depolama alanında saklanır.
@@ -19,7 +19,7 @@
 
 ## English
 
-**Kolektif Rüya Atlası** (Collective Dream Atlas) is designed with strict privacy by default.
+**Dream Bank: Rüya İkizini Bul** (Dream Bank: Find Dream Twins) is designed with strict privacy by default.
 
 1. **No Data Collection:** The app does **not collect, transmit, store remotely, or share** any personal data, identifiers, location, analytics, or dream text.
 2. **100% On-Device Processing:** All dream embeddings, 3D semantic projections, emotion scores, and personal journal entries are processed and stored exclusively on your device using on-device ONNX Runtime and local SQLite storage.
