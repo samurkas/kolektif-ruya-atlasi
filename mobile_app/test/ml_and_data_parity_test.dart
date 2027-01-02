@@ -399,6 +399,7 @@ void main() {
 
     test('galaxy_shader.js gereken tüm köprü fonksiyonlarını dışa aktarır', () async {
       final js = await File('assets/galaxy_viewer/galaxy_shader.js').readAsString();
+      expect(js, contains('beginBinaryLoad'));
       for (final fn in [
         'beginBinaryLoad',
         'appendBinaryChunk',
@@ -412,6 +413,21 @@ void main() {
       ]) {
         expect(js, contains(fn), reason: '$fn galaxy_shader.js içinde eksik');
       }
+      expect(js, contains('ResizeObserver'));
+    });
+
+    test('AtlasGalaxyScreen tam ekran StackFit.expand ve Positioned üst bar kullanır', () async {
+      final code =
+          await File('lib/features/atlas_galaxy/atlas_galaxy_screen.dart')
+              .readAsString();
+      expect(
+        RegExp(r'Stack\(\s*fit:\s*StackFit\.expand,').hasMatch(code),
+        isTrue,
+      );
+      expect(
+        RegExp(r'Positioned\(\s*top:\s*0,').hasMatch(code),
+        isTrue,
+      );
     });
 
     testWidgets('360x780 telefon ekranında tüm ana ekranlar sıfır taşma ile render olur',

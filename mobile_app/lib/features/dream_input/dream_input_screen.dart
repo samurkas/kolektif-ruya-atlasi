@@ -107,32 +107,57 @@ class _DreamInputScreenState extends ConsumerState<DreamInputScreen> {
                       maxLines: 8,
                       minLines: 6,
                       onChanged: (_) => setState(() {}),
-                      decoration: InputDecoration(
+                      decoration: const InputDecoration(
                         hintText:
                             'Rüyamda kendimi nerede buldum, kimler vardı, ne hissettim...',
                         alignLabelWithHint: true,
-                        suffixIcon: _textCtrl.text.isEmpty
-                            ? null
-                            : IconButton(
-                                tooltip: 'Metni Temizle',
-                                icon: const Icon(Icons.close, size: 18),
-                                onPressed: () {
-                                  _textCtrl.clear();
-                                  setState(() {});
-                                },
-                              ),
                       ),
                     ),
                     const SizedBox(height: 6),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: Text(
-                        '$_wordCount kelime',
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: CosmicTheme.mutedText,
+                    Row(
+                      children: [
+                        if (_textCtrl.text.isNotEmpty)
+                          InkWell(
+                            borderRadius: BorderRadius.circular(10),
+                            onTap: () {
+                              _titleCtrl.clear();
+                              _textCtrl.clear();
+                              setState(() {});
+                            },
+                            child: const Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 3,
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.clear_all,
+                                    size: 14,
+                                    color: CosmicTheme.mutedText,
+                                  ),
+                                  SizedBox(width: 4),
+                                  Text(
+                                    'Temizle',
+                                    style: TextStyle(
+                                      fontSize: 11.5,
+                                      color: CosmicTheme.mutedText,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        const Spacer(),
+                        Text(
+                          '$_wordCount kelime',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: CosmicTheme.mutedText,
+                          ),
                         ),
-                      ),
+                      ],
                     ),
                     const SizedBox(height: 10),
                     const Text(

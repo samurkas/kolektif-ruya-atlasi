@@ -22,6 +22,7 @@ class AtlasGalaxyScreen extends ConsumerStatefulWidget {
 class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
   late final GalaxyBridge _bridge;
   bool _galaxyUploaded = false;
+  bool _isUploading = false;
   bool _galaxyLoaded = false;
   String? _jsError;
   bool _showEnglish = false;
@@ -54,11 +55,22 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
     final state = ref.read(atlasControllerProvider);
     final controller = ref.read(atlasControllerProvider.notifier);
     final drmg = controller.drmgBytes;
-    if (!_bridge.isReady || drmg == null || state.isInitializing) return;
-    _galaxyUploaded = true;
-    await _bridge.loadBinaryGalaxy(drmg, state.topics);
-    await _bridge.applyFilter(state.filter);
-    await _bridge.setPersonalConstellation(state.journalEntries);
+    if (!_bridge.isReady ||
+        drmg == null ||
+        state.isInitializing ||
+        _galaxyUploaded ||
+        _isUploading) {
+      return;
+    }
+    _isUploading = true;
+    try {
+      await _bridge.loadBinaryGalaxy(drmg, state.topics);
+      _galaxyUploaded = true;
+      await _bridge.applyFilter(state.filter);
+      await _bridge.setPersonalConstellation(state.journalEntries);
+    } finally {
+      _isUploading = false;
+    }
   }
 
   @override
@@ -67,9 +79,14 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
     final notifier = ref.read(atlasControllerProvider.notifier);
 
     ref.listen<AtlasRuntimeState>(atlasControllerProvider, (prev, next) {
-      if (prev?.bundleStatus?.bundleDir != next.bundleStatus?.bundleDir ||
-          prev?.bundleStatus?.dreamCount != next.bundleStatus?.dreamCount ||
-          (!next.isInitializing && !_galaxyUploaded)) {
+      final bundleChanged =
+          prev?.bundleStatus?.bundleDir != next.bundleStatus?.bundleDir ||
+              prev?.bundleStatus?.dreamCount != next.bundleStatus?.dreamCount ||
+              prev?.bundleStatus?.version != next.bundleStatus?.version;
+      if (bundleChanged) {
+        _galaxyUploaded = false;
+      }
+      if (bundleChanged || (!next.isInitializing && !_galaxyUploaded)) {
         _tryUploadGalaxyData();
       }
       if (prev?.filter != next.filter && _bridge.isReady) {
@@ -85,6 +102,7 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
 
     return Scaffold(
       body: Stack(
+        fit: StackFit.expand,
         children: [
           // 1. Tam ekran 3B Three.js WebGL Galaksi Sahnesi
           Positioned.fill(
@@ -92,14 +110,18 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
           ),
 
           // 2. Üst Kontrol & Arşiv Durum Barı
-          SafeArea(
-            bottom: false,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
                   Row(
                     children: [
                       Expanded(
@@ -258,13 +280,17 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                           _MiniActionPill(
                             icon: Icons.center_focus_strong,
                             label: 'Sıfırla',
-                            onTap: _bridge.resetCamera,
+                            onTap: () {
+                              notifier.clearSelectedDream();
+                              _bridge.resetCamera();
+                            },
                           ),
                         ],
                       ),
                     ),
                   ),
                 ],
+                ),
               ),
             ),
           ),
@@ -452,16 +478,32 @@ class _AtlasGalaxyScreenState extends ConsumerState<AtlasGalaxyScreen> {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              TextButton(
-                onPressed: () => setState(() => _showEnglish = !_showEnglish),
-                child: Text(
-                  _showEnglish ? 'TR' : 'EN',
-                  style: const TextStyle(
-                    color: CosmicTheme.starGold,
-                    fontSize: 11,
+              InkWell(
+                onTap: () => setState(() => _showEnglish = !_showEnglish),
+                borderRadius: BorderRadius.circular(12),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: CosmicTheme.starGold.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: CosmicTheme.starGold.withValues(alpha: 0.45),
+                    ),
+                  ),
+                  child: Text(
+                    _showEnglish ? 'TR' : 'EN',
+                    style: const TextStyle(
+                      color: CosmicTheme.starGold,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ),
+              const SizedBox(width: 4),
               IconButton(
                 icon: const Icon(Icons.close, size: 18),
                 visualDensity: VisualDensity.compact,
@@ -776,50 +818,53 @@ class _IconCircleBtn extends StatelessWidget {
   Widget build(BuildContext context) {
     return Tooltip(
       message: tooltip,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(22),
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: CosmicTheme.nebulaPurple.withValues(alpha: 0.82),
-                shape: BoxShape.circle,
-                border: Border.all(color: CosmicTheme.borderGlass),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(22),
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: CosmicTheme.nebulaPurple.withValues(alpha: 0.82),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: CosmicTheme.borderGlass),
+                ),
+                child: Icon(
+                  icon,
+                  size: 19,
+                  color: Colors.white,
+                ),
               ),
-              child: Icon(
-                icon,
-                size: 19,
-                color: Colors.white,
-              ),
-            ),
-            if (badgeCount > 0)
-              Positioned(
-                right: -2,
-                top: -2,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 5,
-                    vertical: 1.5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: CosmicTheme.starGold,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Text(
-                    badgeCount > 99 ? '99+' : '$badgeCount',
-                    style: const TextStyle(
-                      color: CosmicTheme.deepSpace,
-                      fontSize: 9.5,
-                      fontWeight: FontWeight.w800,
+              if (badgeCount > 0)
+                Positioned(
+                  right: -2,
+                  top: -2,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 5,
+                      vertical: 1.5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: CosmicTheme.starGold,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      badgeCount > 99 ? '99+' : '$badgeCount',
+                      style: const TextStyle(
+                        color: CosmicTheme.deepSpace,
+                        fontSize: 9.5,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -841,38 +886,41 @@ class _MiniActionPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(18),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: active
-              ? CosmicTheme.starGold.withValues(alpha: 0.24)
-              : CosmicTheme.nebulaPurple.withValues(alpha: 0.78),
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(
-            color: active ? CosmicTheme.starGold : CosmicTheme.borderGlass,
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              icon,
-              size: 14,
-              color: active ? CosmicTheme.starGold : Colors.white,
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          decoration: BoxDecoration(
+            color: active
+                ? CosmicTheme.starGold.withValues(alpha: 0.24)
+                : CosmicTheme.nebulaPurple.withValues(alpha: 0.78),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: active ? CosmicTheme.starGold : CosmicTheme.borderGlass,
             ),
-            const SizedBox(width: 5),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: 14,
                 color: active ? CosmicTheme.starGold : Colors.white,
               ),
-            ),
-          ],
+              const SizedBox(width: 5),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: active ? CosmicTheme.starGold : Colors.white,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

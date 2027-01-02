@@ -415,7 +415,7 @@ class _StatusLine extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          Flexible(
+          Expanded(
             flex: 5,
             child: Text(
               value,
